@@ -138,12 +138,11 @@ export function Hero() {
               {SITE_CONFIG.greeting}
             </motion.p>
 
-            <motion.h1
-              {...enterProps(0.14)}
-              className="font-serif text-hero-name font-medium text-foreground"
-            >
-              {SITE_CONFIG.name}
-            </motion.h1>
+            <h1 className="sr-only">{SITE_CONFIG.name}</h1>
+
+            <div className="mt-1 mb-2">
+              <PenAnimator />
+            </div>
 
             <motion.div
               {...enterProps(0.2)}
@@ -235,65 +234,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Signature Live-Writing Studio Sheet */}
-          <motion.div
-            {...enterProps(0.24)}
-            className="lg:col-span-5"
-          >
-            <div className="relative rounded-2xl border border-border bg-surface p-6 shadow-[0_24px_60px_rgba(37,37,37,0.06)] sm:p-8">
-              {/* Subtle corner registration marks */}
-              <span
-                className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-border"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-border"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-border"
-                aria-hidden="true"
-              />
-              <span
-                className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-border"
-                aria-hidden="true"
-              />
-
-              <div className="mb-4 flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-text-muted uppercase">
-                  Studio Sheet · 01
-                </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
-                  2026 Edition
-                </span>
-              </div>
-
-              {/* Signature Fountain Pen Live-Writing Canvas */}
-              <div className="py-6 sm:py-9">
-                <PenAnimator />
-              </div>
-
-              {/* Editorial Index Footnote inside the sheet */}
-              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border/80 pt-4">
-                <div>
-                  <div className="font-mono text-[10px] tracking-[0.14em] text-text-muted uppercase">
-                    Focus
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-foreground">
-                    Web × AI Products
-                  </div>
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] tracking-[0.14em] text-text-muted uppercase">
-                    Recognition
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-foreground">
-                    Top 1% · GSSoC &apos;26
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          {/* Right column intentionally left empty for upcoming content */}
         </div>
 
         {/* Subtle scroll cue */}

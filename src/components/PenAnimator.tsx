@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
-import { PORTFOLIO_STROKES } from "@/lib/animations";
+import { NEELABH_SHUKLA_STROKES } from "@/lib/animations";
 import { FountainPenSvg } from "@/components/FountainPenSvg";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const VIEWBOX_W = 540;
-const VIEWBOX_H = 135;
+const VIEWBOX_W = 750;
+const VIEWBOX_H = 128;
 // Nib tip inside FountainPenSvg viewBox (144x144) is at (12, 132)
 const NIB_TIP_RATIO_X = 12 / 144;
 const NIB_TIP_RATIO_Y = 132 / 144;
@@ -24,8 +23,6 @@ export function PenAnimator({ className }: PenAnimatorProps) {
   const reducedMotion = useReducedMotion();
 
   const [isWriting, setIsWriting] = useState(false);
-  const [hasCompleted, setHasCompleted] = useState(false);
-  const [replayCount, setReplayCount] = useState(0);
 
   const showStaticCompleted = useCallback(() => {
     pathRefs.current.forEach((pathEl) => {
@@ -35,13 +32,12 @@ export function PenAnimator({ className }: PenAnimatorProps) {
       pathEl.style.opacity = "1";
     });
     if (penWrapperRef.current) {
-      penWrapperRef.current.style.left = "92%";
-      penWrapperRef.current.style.top = "78%";
-      penWrapperRef.current.style.transform = `translate(-${NIB_TIP_RATIO_X * 100}%, -${NIB_TIP_RATIO_Y * 100}%) rotate(6deg) scale(0.92)`;
+      penWrapperRef.current.style.left = "97.5%";
+      penWrapperRef.current.style.top = "84%";
+      penWrapperRef.current.style.transform = `translate(-${NIB_TIP_RATIO_X * 100}%, -${NIB_TIP_RATIO_Y * 100}%) rotate(6deg) scale(0.9)`;
       penWrapperRef.current.style.opacity = "1";
     }
     setIsWriting(false);
-    setHasCompleted(true);
   }, []);
 
   useEffect(() => {
@@ -54,7 +50,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
     const lengths: number[] = [];
 
     // Prepare every stroke hidden
-    PORTFOLIO_STROKES.forEach((stroke, idx) => {
+    NEELABH_SHUKLA_STROKES.forEach((stroke, idx) => {
       const el = pathRefs.current[idx];
       if (!el) {
         lengths.push(0);
@@ -70,25 +66,24 @@ export function PenAnimator({ className }: PenAnimatorProps) {
     const penEl = penWrapperRef.current;
     if (penEl) {
       penEl.style.opacity = "0";
-      penEl.style.left = "74%";
-      penEl.style.top = "12%";
+      penEl.style.left = "58%";
+      penEl.style.top = "10%";
       penEl.style.transform = `translate(-${NIB_TIP_RATIO_X * 100}%, -${NIB_TIP_RATIO_Y * 100}%) rotate(10deg) scale(0.96)`;
     }
 
     setIsWriting(false);
-    setHasCompleted(false);
 
-    const lastStroke = PORTFOLIO_STROKES[PORTFOLIO_STROKES.length - 1];
+    const lastStroke = NEELABH_SHUKLA_STROKES[NEELABH_SHUKLA_STROKES.length - 1];
     const totalWriteDuration = lastStroke.delay + lastStroke.duration;
     const entryDuration = 480;
     const settleDuration = 650;
     const startTime = performance.now();
 
-    const firstStartPt = pathRefs.current[0]?.getPointAtLength(0) ?? { x: 28, y: 104 };
+    const firstStartPt = pathRefs.current[0]?.getPointAtLength(0) ?? { x: 12, y: 86 };
     const finalEndPt =
-      pathRefs.current[PORTFOLIO_STROKES.length - 1]?.getPointAtLength(
-        lengths[PORTFOLIO_STROKES.length - 1] || 0
-      ) ?? { x: 466, y: 113 };
+      pathRefs.current[NEELABH_SHUKLA_STROKES.length - 1]?.getPointAtLength(
+        lengths[NEELABH_SHUKLA_STROKES.length - 1] || 0
+      ) ?? { x: 728, y: 109 };
 
     const easeInOutCubic = (t: number) =>
       t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -126,8 +121,8 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         let tipY = finalEndPt.y;
         let liftOffset = 0;
 
-        for (let i = 0; i < PORTFOLIO_STROKES.length; i++) {
-          const stroke = PORTFOLIO_STROKES[i];
+        for (let i = 0; i < NEELABH_SHUKLA_STROKES.length; i++) {
+          const stroke = NEELABH_SHUKLA_STROKES[i];
           const el = pathRefs.current[i];
           const len = lengths[i];
           if (!el || len === 0) continue;
@@ -154,8 +149,8 @@ export function PenAnimator({ className }: PenAnimatorProps) {
           let prevEndTime = 0;
           let nextStartTime = totalWriteDuration;
 
-          for (let i = 0; i < PORTFOLIO_STROKES.length; i++) {
-            const s = PORTFOLIO_STROKES[i];
+          for (let i = 0; i < NEELABH_SHUKLA_STROKES.length; i++) {
+            const s = NEELABH_SHUKLA_STROKES[i];
             const el = pathRefs.current[i];
             if (!el) continue;
             if (s.delay + s.duration <= writeElapsed) {
@@ -190,7 +185,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
       }
 
       // Phase 3: Ensure every stroke is crisp & rest pen gracefully aside
-      PORTFOLIO_STROKES.forEach((_, idx) => {
+      NEELABH_SHUKLA_STROKES.forEach((_, idx) => {
         const el = pathRefs.current[idx];
         if (el) el.style.strokeDashoffset = "0";
       });
@@ -201,8 +196,8 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         const sp = easeOutQuart(settleElapsed / settleDuration);
         const startX = (finalEndPt.x / VIEWBOX_W) * 100;
         const startY = (finalEndPt.y / VIEWBOX_H) * 100;
-        const endX = 93;
-        const endY = 76;
+        const endX = 97.5;
+        const endY = 84;
 
         if (penEl) {
           penEl.style.left = `${startX + (endX - startX) * sp}%`;
@@ -229,17 +224,13 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [reducedMotion, replayCount, showStaticCompleted]);
-
-  const handleReplay = () => {
-    setReplayCount((c) => c + 1);
-  };
+  }, [reducedMotion, showStaticCompleted]);
 
   return (
     <div className={className}>
-      <div className="relative w-full max-w-[540px] select-none">
+      <div className="relative w-full max-w-[750px] select-none">
         {/* Accessible text fallback for screen readers & SEO */}
-        <span className="sr-only">Portfolio.</span>
+        <span className="sr-only">Neelabh Shukla.</span>
 
         {/* Handwritten SVG Canvas */}
         <svg
@@ -250,17 +241,17 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         >
           {/* Faint editorial drafting baseline */}
           <line
-            x1="12"
-            y1="103"
-            x2="510"
-            y2="103"
+            x1="6"
+            y1="92"
+            x2="736"
+            y2="92"
             stroke="#DEDAD1"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
 
           {/* Faint ghost calligraphy guide so layout never feels empty before stroke completes */}
-          {PORTFOLIO_STROKES.map((stroke) => (
+          {NEELABH_SHUKLA_STROKES.map((stroke) => (
             <path
               key={`guide-${stroke.id}`}
               d={stroke.d}
@@ -273,7 +264,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
           ))}
 
           {/* Animated ink strokes */}
-          {PORTFOLIO_STROKES.map((stroke, idx) => {
+          {NEELABH_SHUKLA_STROKES.map((stroke, idx) => {
             const isOrangeAccent =
               stroke.id === "stroke-dot" || stroke.id === "stroke-underline";
             return (
@@ -286,9 +277,9 @@ export function PenAnimator({ className }: PenAnimatorProps) {
                 stroke={isOrangeAccent ? "#D97745" : "#252525"}
                 strokeWidth={
                   stroke.id === "stroke-dot"
-                    ? 7.2
+                    ? 6.5
                     : stroke.id === "stroke-underline"
-                      ? 2.2
+                      ? 2.4
                       : 4.9
                 }
                 strokeLinecap="round"
@@ -301,35 +292,17 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         {/* Animated 3D-styled Fountain Pen tracking the exact nib position */}
         <div
           ref={penWrapperRef}
-          className="pointer-events-none absolute z-20 hidden w-[clamp(5.25rem,11vw,7.75rem)] will-change-transform sm:block"
+          className="pointer-events-none absolute z-20 hidden w-[clamp(4.25rem,8vw,6.25rem)] will-change-transform sm:block"
           style={{
-            left: "92%",
-            top: "76%",
-            transform: `translate(-${NIB_TIP_RATIO_X * 100}%, -${NIB_TIP_RATIO_Y * 100}%) rotate(6deg) scale(0.92)`,
+            left: "97.5%",
+            top: "84%",
+            transform: `translate(-${NIB_TIP_RATIO_X * 100}%, -${NIB_TIP_RATIO_Y * 100}%) rotate(6deg) scale(0.9)`,
             opacity: reducedMotion ? 1 : 0,
           }}
           aria-hidden="true"
         >
           <FountainPenSvg isWriting={isWriting} className="h-auto w-full" />
         </div>
-      </div>
-
-      {/* Subtle replay trigger once writing completes */}
-      <div className="mt-1 flex items-center gap-3 pl-1">
-        <span className="font-hand text-text-secondary text-lg md:text-xl">
-          signed in warm ink
-        </span>
-        {hasCompleted && !reducedMotion && (
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="text-text-muted hover:text-accent inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors"
-            aria-label="Replay Portfolio handwriting animation"
-          >
-            <RotateCcw className="h-3 w-3" />
-            <span>Replay</span>
-          </button>
-        )}
       </div>
     </div>
   );
