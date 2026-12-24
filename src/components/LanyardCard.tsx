@@ -440,6 +440,14 @@ export function LanyardCard({
             draggable={false}
             className="h-full w-full object-cover object-top select-none"
           />
+
+          {/* Stylish vertical name along left edge */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 left-2.5 z-10 origin-center rotate-180 font-hand text-[2.2rem] leading-none font-bold tracking-[0.06em] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] [writing-mode:vertical-rl]"
+          >
+            Neelabh
+          </span>
         </div>
 
         {/* Moving glossy plastic laminate sheen */}
