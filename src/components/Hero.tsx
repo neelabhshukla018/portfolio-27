@@ -32,10 +32,10 @@ export function Hero() {
     reducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.72, delay, ease: EDITORIAL_EASE },
-        };
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.72, delay, ease: EDITORIAL_EASE },
+      };
 
   return (
     <section
@@ -69,14 +69,14 @@ export function Hero() {
                 {...(reducedMotion
                   ? {}
                   : {
-                      initial: { opacity: 0, y: 12, filter: "blur(4px)" },
-                      animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-                      transition: {
-                        duration: 0.58,
-                        delay: 0.06 + index * 0.06,
-                        ease: EDITORIAL_EASE,
-                      },
-                    })}
+                    initial: { opacity: 0, y: 12, filter: "blur(4px)" },
+                    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+                    transition: {
+                      duration: 0.58,
+                      delay: 0.06 + index * 0.06,
+                      ease: EDITORIAL_EASE,
+                    },
+                  })}
                 className={
                   word === "1%"
                     ? "inline-block font-bold text-accent"
@@ -94,14 +94,14 @@ export function Hero() {
             {...(reducedMotion
               ? {}
               : {
-                  initial: { scaleX: 0 },
-                  animate: { scaleX: 1 },
-                  transition: {
-                    duration: 1.2,
-                    delay: 0.2,
-                    ease: EDITORIAL_EASE,
-                  },
-                })}
+                initial: { scaleX: 0 },
+                animate: { scaleX: 1 },
+                transition: {
+                  duration: 1.2,
+                  delay: 0.2,
+                  ease: EDITORIAL_EASE,
+                },
+              })}
             className="pointer-events-none absolute -bottom-px left-0 h-[1.5px] w-full origin-left bg-gradient-to-r from-accent via-accent/45 to-transparent"
           />
 
