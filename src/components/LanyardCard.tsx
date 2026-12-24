@@ -22,8 +22,8 @@ const GRAVITY = 0.58;
 const DAMPING = 0.985;
 const CONSTRAINT_ITERS = 10;
 const CARD_W = 248;
-const CARD_H = 352;
-const CLASP_OFFSET_Y = 16; // Distance from card top edge to clasp pivot
+const CARD_H = 358;
+const CLASP_OFFSET_Y = 8; // Card top hangs cleanly below the metal crimp clamp
 
 function buildSmoothPath(nodes: RopeNode[]): string {
   if (nodes.length < 2) return "";
@@ -48,6 +48,7 @@ export function LanyardCard({
   const strapMainRef = useRef<SVGPathElement>(null);
   const strapEdgeRef = useRef<SVGPathElement>(null);
   const strapStitchRef = useRef<SVGPathElement>(null);
+  const strapMarkRef = useRef<SVGGElement>(null);
   const claspRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
@@ -121,8 +122,21 @@ export function LanyardCard({
       const strapDeg = (-strapAngle * 180) / Math.PI;
       const cardDeg = (-cardAngle * 180) / Math.PI;
 
+      // Keep strap monogram centered along the middle of the woven ribbon
+      if (strapMarkRef.current) {
+        const midA = nodes[2];
+        const midB = nodes[3];
+        const mx = (midA.x + midB.x) / 2;
+        const my = (midA.y + midB.y) / 2;
+        const mAngle = (Math.atan2(midB.x - midA.x, midB.y - midA.y) * -180) / Math.PI;
+        strapMarkRef.current.setAttribute(
+          "transform",
+          `translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${mAngle.toFixed(2)})`
+        );
+      }
+
       if (claspRef.current) {
-        claspRef.current.style.transform = `translate3d(${end.x.toFixed(1)}px, ${end.y.toFixed(1)}px, 0) translate(-50%, -45%) rotate(${strapDeg.toFixed(2)}deg)`;
+        claspRef.current.style.transform = `translate3d(${end.x.toFixed(1)}px, ${end.y.toFixed(1)}px, 0) translate(-50%, -18px) rotate(${strapDeg.toFixed(2)}deg)`;
       }
 
       if (cardRef.current) {
@@ -138,7 +152,7 @@ export function LanyardCard({
 
         cardRef.current.style.transform =
           `translate3d(${end.x.toFixed(1)}px, ${end.y.toFixed(1)}px, 0) ` +
-          `translate(-50%, -${CLASP_OFFSET_Y}px) ` +
+          `translate(-50%, ${CLASP_OFFSET_Y}px) ` +
           `perspective(900px) ` +
           `rotateZ(${cardDeg.toFixed(2)}deg) ` +
           `rotateX(${currentTiltX.toFixed(2)}deg) ` +
@@ -365,54 +379,131 @@ export function LanyardCard({
       className={`relative h-[475px] w-full select-none overflow-visible sm:h-[505px] ${className}`}
       aria-label={`Interactive hanging ID card for ${name}`}
     >
-      {/* Top anchor grommet */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 z-30 h-3 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-foreground shadow-sm"
-      />
-
-      {/* Flexible woven lanyard strap (SVG Bezier ribbon) */}
+      {/* Flexible textured woven nylon lanyard strap */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
       >
-        {/* Soft strap edge / shadow */}
+        <defs>
+          <pattern
+            id="lanyard-nylon-weave"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="4" height="4" fill="#171718" />
+            <rect x="0" y="0" width="2" height="2" fill="#232326" />
+            <rect x="2" y="2" width="2" height="2" fill="#202023" />
+          </pattern>
+        </defs>
+        {/* Soft drop shadow behind strap */}
         <path
           ref={strapEdgeRef}
           fill="none"
-          stroke="rgba(48,35,38,0.22)"
-          strokeWidth="22"
-          strokeLinecap="round"
+          stroke="rgba(0,0,0,0.22)"
+          strokeWidth="34"
+          strokeLinecap="butt"
         />
-        {/* Main dark woven strap */}
+        {/* Textured dark woven nylon strap */}
         <path
           ref={strapMainRef}
           fill="none"
-          stroke="#2A1F23"
-          strokeWidth="18"
-          strokeLinecap="round"
+          stroke="url(#lanyard-nylon-weave)"
+          strokeWidth="30"
+          strokeLinecap="butt"
         />
-        {/* Subtle accent stitch weave */}
+        {/* Subtle edge seam sheen */}
         <path
           ref={strapStitchRef}
           fill="none"
-          stroke="#B85C70"
-          strokeWidth="2"
-          strokeDasharray="6 8"
-          strokeLinecap="round"
-          strokeOpacity="0.85"
+          stroke="rgba(255,255,255,0.06)"
+          strokeWidth="26"
+          strokeLinecap="butt"
         />
+        {/* Minimal white geometric orbital mark centered on strap */}
+        <g ref={strapMarkRef}>
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="8.5"
+            ry="3.6"
+            fill="none"
+            stroke="rgba(255,255,255,0.9)"
+            strokeWidth="1.5"
+            transform="rotate(30)"
+          />
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="8.5"
+            ry="3.6"
+            fill="none"
+            stroke="rgba(255,255,255,0.9)"
+            strokeWidth="1.5"
+            transform="rotate(-30)"
+          />
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="8.5"
+            ry="3.6"
+            fill="none"
+            stroke="rgba(255,255,255,0.9)"
+            strokeWidth="1.5"
+            transform="rotate(90)"
+          />
+        </g>
       </svg>
 
-      {/* Metallic swivel clasp holding the card slot */}
+      {/* Brushed-gunmetal crimp clamp + chrome eyelet + curved split O-ring */}
       <div
         ref={claspRef}
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 z-30 flex flex-col items-center will-change-transform"
       >
-        <div className="h-3.5 w-6 rounded-sm bg-gradient-to-b from-[#403438] to-[#231B1E] shadow-sm" />
-        <div className="-mt-0.5 h-4 w-3.5 rounded-full border-[2.5px] border-[#C9C1C3] bg-transparent shadow-[0_2px_4px_rgba(0,0,0,0.28)]" />
-        <div className="-mt-1 h-4 w-2.5 rounded-b-sm bg-gradient-to-r from-[#8E8487] via-[#ECE6E7] to-[#7B7174] shadow-md" />
+        {/* Rounded metallic crimp clamp */}
+        <div className="relative h-[22px] w-[42px] rounded-[6px] border border-[#9DA3AA]/55 bg-gradient-to-b from-[#7E838A] via-[#54585E] to-[#3B3E44] shadow-[0_3px_8px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(0,0,0,0.35)]" />
+        {/* Tiny chrome swivel eye loop */}
+        <div className="-mt-[2px] h-[10px] w-[13px] rounded-b-full border-[2.5px] border-t-0 border-[#CFD4DA] bg-transparent shadow-[0_2px_4px_rgba(0,0,0,0.35)]" />
+        {/* Curved brushed-silver split O-ring hooking cleanly into card slot */}
+        <svg
+          width="36"
+          height="32"
+          viewBox="0 0 36 32"
+          fill="none"
+          className="-mt-[6px] overflow-visible"
+        >
+          <defs>
+            <linearGradient id="lanyard-oring" x1="0" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F2F4F7" />
+              <stop offset="40%" stopColor="#9EA4AC" />
+              <stop offset="72%" stopColor="#E6E9ED" />
+              <stop offset="100%" stopColor="#5C6066" />
+            </linearGradient>
+          </defs>
+          {/* Ring shadow */}
+          <path
+            d="M 21 3 C 10 3, 7 25, 19 26 C 24 26.5, 28 21, 27 14"
+            stroke="rgba(0,0,0,0.32)"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            transform="translate(1,1)"
+          />
+          {/* Glossy silver split ring */}
+          <path
+            d="M 21 3 C 10 3, 7 25, 19 26 C 24 26.5, 28 21, 27 14"
+            stroke="url(#lanyard-oring)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          {/* Thin specular highlight arc */}
+          <path
+            d="M 19 4 C 11 5, 9 22, 18 24.5"
+            stroke="rgba(255,255,255,0.65)"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
 
       {/* Draggable glossy ID badge card */}
@@ -424,12 +515,12 @@ export function LanyardCard({
           touchAction: "none",
           cursor: "grab",
         }}
-        className="absolute top-0 left-0 z-20 origin-[50%_16px] overflow-hidden rounded-[22px] border border-border/90 bg-gradient-to-b from-[#232527] to-[#1D1F21] pt-11 shadow-[0_26px_54px_-16px_rgba(32,20,24,0.34),0_6px_18px_-6px_rgba(32,20,24,0.18),inset_0_1px_0_rgba(255,255,255,0.2)] will-change-transform dark:shadow-[0_28px_60px_-14px_rgba(0,0,0,0.68),0_8px_20px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)]"
+        className="absolute top-0 left-0 z-20 origin-[50%_18px] overflow-hidden rounded-[22px] border border-border/90 bg-gradient-to-b from-[#232527] to-[#1D1F21] pt-12 shadow-[0_26px_54px_-16px_rgba(32,20,24,0.34),0_6px_18px_-6px_rgba(32,20,24,0.18),inset_0_1px_0_rgba(255,255,255,0.2)] will-change-transform dark:shadow-[0_28px_60px_-14px_rgba(0,0,0,0.68),0_8px_20px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
-        {/* Punched lanyard slot */}
+        {/* Clean horizontal punched lanyard slot */}
         <div
           aria-hidden="true"
-          className="absolute top-3 left-1/2 z-30 h-2.5 w-11 -translate-x-1/2 rounded-full border border-white/25 bg-background shadow-[inset_0_1px_3px_rgba(0,0,0,0.35)]"
+          className="absolute top-[18px] left-1/2 z-20 h-[11px] w-[52px] -translate-x-1/2 rounded-full bg-background shadow-[inset_0_2px_4px_rgba(0,0,0,0.45)]"
         />
 
         {/* Full-bleed portrait photo sitting cleanly below the clip */}
