@@ -8,6 +8,32 @@ import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
+function ScoreStat({ score, compact = false }: { score: string; compact?: boolean }) {
+  const isCgpa = score.toLowerCase().includes("cgpa");
+  const cleanValue = score.replace(/^cgpa:\s*/i, "").trim();
+  const [primary, denom] = cleanValue.split("/").map((s) => s.trim());
+
+  return (
+    <div className="shrink-0 text-right leading-none">
+      <div
+        className={`font-serif font-semibold tracking-tight text-foreground ${
+          compact ? "text-2xl" : "text-[2rem]"
+        }`}
+      >
+        {primary}
+        {denom && (
+          <span className="ml-0.5 font-sans text-xs font-medium text-foreground/80">
+            /{denom}
+          </span>
+        )}
+      </div>
+      <div className="mt-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase">
+        {isCgpa ? "CGPA" : "Aggregate"}
+      </div>
+    </div>
+  );
+}
+
 export function EducationTimeline() {
   const reducedMotion = useReducedMotion();
 
@@ -95,15 +121,11 @@ export function EducationTimeline() {
                 />
 
                 <div>
-                  <div className="mb-5 flex items-center justify-between gap-4">
+                  <div className="mb-6 flex items-start justify-between gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent transition-colors group-hover:border-accent/45 group-hover:bg-accent group-hover:text-white">
                       <GraduationCap className="h-5 w-5 stroke-[1.75]" />
                     </div>
-                    {item.score && (
-                      <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 font-mono text-xs font-semibold whitespace-nowrap text-accent-hover">
-                        {item.score}
-                      </span>
-                    )}
+                    {item.score && <ScoreStat score={item.score} />}
                   </div>
 
                   <h3 className="font-serif text-[1.45rem] leading-snug font-medium text-foreground lg:text-[1.6rem]">
@@ -170,15 +192,11 @@ export function EducationTimeline() {
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-hand text-accent text-xl leading-none font-semibold">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="font-hand text-accent pt-1 text-xl leading-none font-semibold">
                     {item.annotation}
                   </span>
-                  {item.score && (
-                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold whitespace-nowrap text-accent-hover">
-                      {item.score}
-                    </span>
-                  )}
+                  {item.score && <ScoreStat score={item.score} compact />}
                 </div>
 
                 <h3 className="mt-2.5 font-serif text-xl leading-snug font-medium text-foreground">
