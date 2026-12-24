@@ -4,7 +4,13 @@ import React from "react";
 import { ArrowUp } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 import { SIGNATURE_PATH } from "@/lib/animations";
-import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+import {
+  GitHubMark,
+  LinkedInMark,
+  LeetCodeMark,
+  InstagramMark,
+  XMark,
+} from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Footer() {
@@ -56,7 +62,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-5 md:items-end">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={SITE_CONFIG.githubUrl}
                 target="_blank"
@@ -83,6 +89,24 @@ export function Footer() {
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary transition-colors hover:border-accent hover:text-accent"
               >
                 <LeetCodeMark className="h-4 w-4" />
+              </a>
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary transition-colors hover:border-accent hover:text-accent"
+              >
+                <InstagramMark className="h-4 w-4" />
+              </a>
+              <a
+                href={SITE_CONFIG.twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary transition-colors hover:border-accent hover:text-accent"
+              >
+                <XMark className="h-4 w-4" />
               </a>
 
               <button

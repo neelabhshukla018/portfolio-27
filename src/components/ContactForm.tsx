@@ -13,7 +13,14 @@ import {
 import { SITE_CONFIG } from "@/lib/data";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
 import { SectionHeader } from "@/components/SectionHeader";
-import { GmailMark, GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+import {
+  GmailMark,
+  GitHubMark,
+  LinkedInMark,
+  LeetCodeMark,
+  InstagramMark,
+  XMark,
+} from "@/components/SocialIcons";
 
 type SubmitStatus =
   | { kind: "idle" }
@@ -107,7 +114,7 @@ export function ContactForm() {
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Editorial CTA & Direct Links */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="flex flex-col lg:col-span-5">
             <div>
               <p className="font-hand text-accent text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.08] font-semibold">
                 Let&apos;s build something meaningful together.
@@ -164,6 +171,24 @@ export function ContactForm() {
                 >
                   <LeetCodeMark className="h-4 w-4" />
                   <span>LeetCode</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <InstagramMark className="h-4 w-4" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.twitterUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <XMark className="h-4 w-4" />
+                  <span>X</span>
                 </a>
               </div>
             </div>

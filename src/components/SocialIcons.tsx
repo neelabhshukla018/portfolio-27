@@ -83,3 +83,55 @@ export function LeetCodeMark({ className, inverted = false }: SocialIconProps) {
     </svg>
   );
 }
+
+/** Official full-color Instagram SVG mark */
+export function InstagramMark({ className }: SocialIconProps) {
+  const gradientId = React.useId();
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <defs>
+        <radialGradient id={gradientId} cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#fdf497" />
+          <stop offset="5%" stopColor="#fdf497" />
+          <stop offset="45%" stopColor="#fd5949" />
+          <stop offset="60%" stopColor="#d6249f" />
+          <stop offset="90%" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill={`url(#${gradientId})`} />
+      <rect
+        x="5"
+        y="5"
+        width="14"
+        height="14"
+        rx="4"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3.2"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+      />
+      <circle cx="16.35" cy="7.65" r="1.05" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/** Official X (formerly Twitter) SVG mark */
+export function XMark({ className, inverted = false }: SocialIconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={inverted ? "#FFF9F6" : "#181717"}
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}

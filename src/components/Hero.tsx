@@ -7,7 +7,14 @@ import { SITE_CONFIG } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { PenAnimator } from "@/components/PenAnimator";
 import { HeroImageShowcase } from "@/components/HeroImageShowcase";
-import { GmailMark, GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+import {
+  GmailMark,
+  GitHubMark,
+  LinkedInMark,
+  LeetCodeMark,
+  InstagramMark,
+  XMark,
+} from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const TOP_QUOTE_WORDS = [
@@ -235,6 +242,26 @@ export function Hero() {
               >
                 <LeetCodeMark className="h-4 w-4" />
                 <span>LeetCode</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+              </a>
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+              >
+                <InstagramMark className="h-4 w-4" />
+                <span>Instagram</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+              </a>
+              <a
+                href={SITE_CONFIG.twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+              >
+                <XMark className="h-4 w-4" />
+                <span>X</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
               </a>
             </motion.div>

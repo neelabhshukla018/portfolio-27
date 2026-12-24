@@ -63,6 +63,8 @@ export const SITE_CONFIG = {
   linkedinUrl: "https://linkedin.com/in/neelabhshukla018",
   leetcodeUsername: "neelabhshukla018",
   leetcodeUrl: "https://leetcode.com/u/neelabhshukla018/",
+  instagramUrl: "https://www.instagram.com/nillxdev?knvt=bnlycjcxYWMxaWdu",
+  twitterUrl: "https://x.com/Neelabh01845",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 } as const;
 

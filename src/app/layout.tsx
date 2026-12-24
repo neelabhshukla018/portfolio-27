@@ -109,6 +109,8 @@ export default function RootLayout({
       SITE_CONFIG.githubUrl,
       SITE_CONFIG.linkedinUrl,
       SITE_CONFIG.leetcodeUrl,
+      SITE_CONFIG.instagramUrl,
+      SITE_CONFIG.twitterUrl,
     ],
   };
 
