@@ -70,7 +70,7 @@ export const ABOUT_CONTENT = {
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: "btech",
-    degree: "B.Tech (CSE)",
+    degree: "B.Tech in Computer Science & Engineering",
     institution: "Shri Ramswaroop Memorial University",
     location: "Lucknow, UP",
     period: "2024 – 2028",
@@ -79,10 +79,11 @@ export const EDUCATION_ITEMS: EducationItem[] = [
   },
   {
     id: "school",
-    degree: "X–XII (CBSE)",
+    degree: "Class X – XII (CBSE)",
     institution: "Saraswati Vidya Mandir Sr. Sec. School",
     location: "Sultanpur, UP",
     period: "2021 – 2023",
+    score: "82%",
     annotation: "foundations",
   },
 ];
@@ -256,6 +257,7 @@ export const ACHIEVEMENTS = [
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "education", label: "Academics" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },

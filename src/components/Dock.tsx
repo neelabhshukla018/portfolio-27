@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Home, User, Layers, FolderKanban, Mail } from "lucide-react";
+import { Home, User, GraduationCap, Layers, FolderKanban, Mail } from "lucide-react";
 import { NAV_ITEMS, type NavSectionId } from "@/lib/data";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const ICON_MAP: Record<NavSectionId, React.ComponentType<{ className?: string }>> = {
   home: Home,
   about: User,
+  education: GraduationCap,
   skills: Layers,
   projects: FolderKanban,
   contact: Mail,
@@ -151,7 +152,7 @@ export function Dock() {
         aria-label="Primary mobile navigation"
         className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] lg:hidden"
       >
-        <div className="flex w-full max-w-[380px] items-center justify-between rounded-2xl border border-border bg-surface/95 px-2 py-1.5 shadow-[0_12px_36px_rgba(37,37,37,0.12)] backdrop-blur-md">
+        <div className="flex w-full max-w-[430px] items-center justify-between rounded-2xl border border-border bg-surface/95 px-2 py-1.5 shadow-[0_12px_36px_rgba(37,37,37,0.12)] backdrop-blur-md">
           {NAV_ITEMS.map((item) => {
             const Icon = ICON_MAP[item.id];
             const isActive = activeSection === item.id;
@@ -163,7 +164,7 @@ export function Dock() {
                 aria-label={`Navigate to ${item.label}`}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative flex min-h-[46px] min-w-[54px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-all duration-200 active:scale-95",
+                  "relative flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-all duration-200 active:scale-95",
                   isActive
                     ? "bg-accent text-white shadow-[0_4px_12px_rgba(184,92,112,0.3)]"
                     : "text-text-secondary hover:bg-surface-secondary/70 hover:text-foreground"

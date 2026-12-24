@@ -6,6 +6,7 @@ import type { NavSectionId } from "@/lib/data";
 const SECTION_IDS: NavSectionId[] = [
   "home",
   "about",
+  "education",
   "skills",
   "projects",
   "contact",

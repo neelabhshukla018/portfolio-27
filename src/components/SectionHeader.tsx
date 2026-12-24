@@ -67,7 +67,7 @@ export function SectionHeader({
       <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
         <h2
           className={cn(
-            "font-serif text-section-title font-medium",
+            "font-serif text-3xl leading-[1.08] font-medium tracking-[-0.02em] sm:text-4xl lg:text-[3.15rem]",
             dark ? "text-dark-section-text" : "text-foreground"
           )}
         >
