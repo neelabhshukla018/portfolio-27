@@ -86,14 +86,9 @@ function TechMarqueeRow({
     >
       {/* Category header line */}
       <div className="mb-3 flex items-center justify-between gap-4">
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-accent">
-            {category.index}
-          </span>
-          <h3 className="font-serif text-lg font-medium text-foreground sm:text-xl">
-            {category.label}
-          </h3>
-        </div>
+        <h3 className="font-serif text-lg font-medium text-foreground sm:text-xl">
+          {category.label}
+        </h3>
         <div className="hidden h-px flex-1 bg-border/75 sm:block" aria-hidden="true" />
         <span className="shrink-0 font-mono text-[11px] tracking-[0.1em] text-text-muted uppercase">
           {category.items.length} tools
