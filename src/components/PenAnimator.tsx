@@ -75,8 +75,8 @@ export function PenAnimator({ className }: PenAnimatorProps) {
 
     const lastStroke = NEELABH_SHUKLA_STROKES[NEELABH_SHUKLA_STROKES.length - 1];
     const totalWriteDuration = lastStroke.delay + lastStroke.duration;
-    const entryDuration = 480;
-    const settleDuration = 650;
+    const entryDuration = 320;
+    const settleDuration = 420;
     const startTime = performance.now();
 
     const firstStartPt = pathRefs.current[0]?.getPointAtLength(0) ?? { x: 12, y: 86 };
@@ -216,7 +216,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
       if (runIdRef.current === currentRun) {
         rafRef.current = requestAnimationFrame(tick);
       }
-    }, 280);
+    }, 120);
 
     return () => {
       window.clearTimeout(delayTimer);
