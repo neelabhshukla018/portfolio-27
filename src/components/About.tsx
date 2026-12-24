@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ABOUT_CONTENT } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
+import { LanyardCard } from "@/components/LanyardCard";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function About() {
@@ -70,53 +71,9 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* Editorial Fact Ledger */}
-          <motion.div {...reveal(0.15)} className="lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
-              <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-text-muted uppercase">
-                  Snapshot
-                </span>
-                <span className="font-hand text-accent text-xl leading-none font-semibold">
-                  at a glance
-                </span>
-              </div>
-
-              <dl className="divide-y divide-border/80">
-                <div className="flex items-baseline justify-between gap-4 py-4 first:pt-1">
-                  <dt className="font-mono text-xs tracking-[0.1em] text-text-secondary uppercase">
-                    Open Source
-                  </dt>
-                  <dd className="text-right text-sm font-semibold text-foreground">
-                    GSSoC &apos;26 · Top 1%
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="font-mono text-xs tracking-[0.1em] text-text-secondary uppercase">
-                    Ranking
-                  </dt>
-                  <dd className="font-mono text-right text-sm font-semibold text-accent">
-                    #31 / 48K+
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="font-mono text-xs tracking-[0.1em] text-text-secondary uppercase">
-                    Degree
-                  </dt>
-                  <dd className="text-right text-sm font-semibold text-foreground">
-                    B.Tech CSE · 2024–28
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-4 last:pb-1">
-                  <dt className="font-mono text-xs tracking-[0.1em] text-text-secondary uppercase">
-                    Next Frontier
-                  </dt>
-                  <dd className="text-right text-sm font-semibold text-foreground">
-                    DevOps Engineering
-                  </dd>
-                </div>
-              </dl>
-            </div>
+          {/* Interactive hanging ID lanyard card */}
+          <motion.div {...reveal(0.15)} className="lg:col-span-5 lg:-mt-16">
+            <LanyardCard />
           </motion.div>
         </div>
       </div>
