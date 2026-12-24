@@ -5,12 +5,15 @@ import { EducationTimeline } from "@/components/EducationTimeline";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
-import { Achievements } from "@/components/Achievements";
+import { CertificatesGallery } from "@/components/CertificatesGallery";
+import { getCertificates } from "@/lib/certificates";
 import { StatsSection } from "@/components/StatsSection";
 import { ContactForm } from "@/components/ContactForm";
 import { AlternatingSlideReveal } from "@/components/AlternatingSlideReveal";
 
 export default function HomePage() {
+  const certificates = getCertificates();
+
   return (
     <>
       <Dock />
@@ -32,7 +35,7 @@ export default function HomePage() {
           <Projects />
         </AlternatingSlideReveal>
         <AlternatingSlideReveal direction="right">
-          <Achievements />
+          <CertificatesGallery certificates={certificates} />
         </AlternatingSlideReveal>
         <AlternatingSlideReveal direction="left">
           <StatsSection />

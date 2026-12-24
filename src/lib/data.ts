@@ -49,8 +49,8 @@ export const SITE_CONFIG = {
   tagline: "Turn Ideas into Designable Real-world Products",
   description:
     "I build modern web applications, explore intelligent AI solutions, and turn ideas into working digital products.",
- 
-  
+
+
   email: "neelabhshukla79@gmail.com",
   githubUsername: "neelabhshukla018",
   githubUrl: "https://github.com/neelabhshukla018",
@@ -64,8 +64,11 @@ export const ABOUT_CONTENT = {
   paragraphs: [
     "I am a Full-Stack Developer who loves turning random ideas into designable, working products.",
     "I am an open-source contributor in GSSoC '26, where I achieved 31st rank among 48K+ participants.",
-    "Currently learning — DevOps Engineering.",
   ],
+  currentlyLearning: {
+    label: "Currently learning",
+    topic: "DevOps Engineering",
+  },
 } as const;
 
 export const EDUCATION_ITEMS: EducationItem[] = [
@@ -99,7 +102,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     duration: "July 2026 – October 2026",
     responsibilities: [
       "Enhanced storefront usability and customer experience by customizing Shopify themes, Liquid templates, and responsive UI components.",
-      "Improved storefront performance by fixing issues, optimizing product pages, and refining Shopify features.",
+      "Reduced API response time by 40% for 20,000 daily users using Redis caching.",
+
     ],
     tags: ["Shopify", "Liquid", "Responsive UI", "Performance"],
   },
@@ -111,7 +115,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     role: "Web Developer Intern",
     duration: "June 2026 – November 2026",
     responsibilities: [
-      "Reduced API response time by 40% for 20,000 daily users using Redis caching.",
+      "Improved storefront performance by fixing issues, optimizing product pages, and refining features",
       "Improved backend reliability by integrating REST APIs and optimizing database operations.",
     ],
     tags: ["Redis", "REST APIs", "Database Optimization", "Backend"],
@@ -228,34 +232,46 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const ACHIEVEMENTS = [
-  {
-    id: "gssoc",
-    badge: "GSSoC '26",
-    headline: "Top 1% Contributor",
-    metric: "#31",
-    metricContext: "among 48K+ participants",
-    description:
-      "Recognized for sustained open-source impact during GirlScript Summer of Code '26, delivering consistent pull requests, reviews, and feature improvements across participating repositories.",
-    highlights: ["Rank 31 globally", "48K+ participants", "Top 1% cohort"],
-    linkLabel: "View GitHub Profile",
-    linkUrl: SITE_CONFIG.githubUrl,
+export interface CertificateMeta {
+  title: string;
+  issuer?: string;
+  date?: string;
+  category?: string;
+  note?: string;
+}
+
+export interface CertificateItem {
+  id: string;
+  fileName: string;
+  src: string;
+  title: string;
+  issuer?: string;
+  date?: string;
+  category?: string;
+  note?: string;
+}
+
+// Optional metadata overrides keyed by exact filename inside public/certificates/
+// Any other image uploaded to public/certificates/ is displayed automatically
+// with a clean title derived from its filename.
+export const CERTIFICATE_META: Record<string, CertificateMeta> = {
+  "Gssoc_26.jpg": {
+    title: "GirlScript Summer of Code 2026",
+     date: "December 2026",
+    
   },
-  {
-    id: "browser-use",
-    badge: "Open Source",
-    headline: "browser-use Contributor",
-    metric: "OSS",
-    metricContext: "AI browser automation",
-    description:
-      "Contributing to browser-use — an open-source framework enabling AI agents to navigate, understand, and act on the web reliably.",
-    highlights: ["Repository contributions", "Python & Agentic AI ecosystem", "Public PR history"],
-    linkLabel: "Explore browser-use",
-    linkUrl: "https://github.com/browser-use/browser-use",
-    secondaryLabel: "Neelabh on GitHub",
-    secondaryUrl: SITE_CONFIG.githubUrl,
+  "smartly.jpg": {
+    title: "GSSoC '26 AI Track — Top 50",
+    date: "December 2026",
+   
   },
-] as const;
+  "LOr.jpg": {
+    title: "Letter of Recognition",
+    date: "December 2026",
+    
+    
+  },
+};
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },

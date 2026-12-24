@@ -45,9 +45,13 @@ export function About() {
               <p className="text-base leading-relaxed text-text-secondary sm:text-[1.0625rem]">
                 {ABOUT_CONTENT.paragraphs[1]}
               </p>
-              <p className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground sm:text-[0.95rem]">
-                <span className="bg-accent h-2 w-2 rounded-full" aria-hidden="true" />
-                <span>{ABOUT_CONTENT.paragraphs[2]}</span>
+              <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2 sm:gap-x-5">
+                <span className="font-hand text-accent text-2xl leading-none font-semibold sm:text-[1.65rem]">
+                  {ABOUT_CONTENT.currentlyLearning.label}
+                </span>
+                <span className="font-serif border-b border-accent/45 pb-0.5 text-lg font-medium italic text-foreground sm:text-[1.2rem]">
+                  {ABOUT_CONTENT.currentlyLearning.topic}
+                </span>
               </p>
             </div>
           </motion.div>
