@@ -98,9 +98,8 @@ export function EducationTimeline() {
                 <div key={item.id} className="relative flex items-center">
                   <div className="relative z-10 flex items-center gap-3">
                     <span
-                      className={`flex h-5 w-5 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_0_5px_#F5F3EE] ${
-                        idx === 0 ? "ring-4 ring-accent/15" : ""
-                      }`}
+                      className={`flex h-5 w-5 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_0_5px_#F5F3EE] ${idx === 0 ? "ring-4 ring-accent/15" : ""
+                        }`}
                     >
                       <span className="h-2 w-2 rounded-full bg-accent" />
                     </span>

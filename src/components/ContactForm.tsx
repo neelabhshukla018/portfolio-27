@@ -264,11 +264,10 @@ export function ContactForm() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
-                    status.kind === "success"
+                  className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${status.kind === "success"
                       ? "border-success/40 bg-success/10 text-[#2E4B33]"
                       : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D]"
-                  }`}
+                    }`}
                 >
                   {status.kind === "success" ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />

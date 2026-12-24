@@ -6,6 +6,7 @@ import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { PenAnimator } from "@/components/PenAnimator";
+import { HeroImageShowcase } from "@/components/HeroImageShowcase";
 import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -50,12 +51,6 @@ export function Hero() {
       />
       <div
         className="paper-grain pointer-events-none absolute inset-0 opacity-70"
-        aria-hidden="true"
-      />
-
-      {/* Warm subtle ambient wash (ivory -> warm sand, never neon or purple) */}
-      <div
-        className="pointer-events-none absolute -top-24 right-[6%] h-[420px] w-[420px] rounded-full bg-[#D97745]/[0.055] blur-3xl"
         aria-hidden="true"
       />
 
@@ -181,7 +176,7 @@ export function Hero() {
             >
               <a
                 href="#projects"
-                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(217,119,69,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(184,92,50,0.3)]"
+                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(43,108,176,0.26)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(30,78,140,0.32)]"
               >
                 <span>Explore Projects</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -234,7 +229,13 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right column intentionally left empty for upcoming content */}
+          {/* Right Interactive UI Showcase */}
+          <motion.div
+            {...enterProps(0.24)}
+            className="lg:col-span-5"
+          >
+            <HeroImageShowcase />
+          </motion.div>
         </div>
 
         {/* Subtle scroll cue */}

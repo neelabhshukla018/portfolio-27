@@ -314,7 +314,7 @@ export function CompareSlider({
         maxLife: 24 + Math.random() * 26,
         color:
           DEFAULT_PARTICLE_COLORS[
-            Math.floor(Math.random() * DEFAULT_PARTICLE_COLORS.length)
+          Math.floor(Math.random() * DEFAULT_PARTICLE_COLORS.length)
           ],
       });
     }
