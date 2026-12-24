@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -30,6 +31,15 @@ type SubmitStatus =
 export function ContactForm() {
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
   const isSubmittingRef = useRef(false);
+
+  // Auto-dismiss the success message smoothly after 2.8 seconds
+  useEffect(() => {
+    if (status.kind !== "success") return;
+    const timer = window.setTimeout(() => {
+      setStatus({ kind: "idle" });
+    }, 2800);
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   const {
     register,
@@ -326,24 +336,31 @@ export function ContactForm() {
                 )}
               </div>
 
-              {/* Accessible status banner */}
-              {status.kind !== "idle" && (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${status.kind === "success"
-                    ? "border-success/40 bg-success/10 text-[#2E4B33] dark:text-[#A9CBA7]"
-                    : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D] dark:text-[#F4ADA0]"
-                    }`}
-                >
-                  {status.kind === "success" ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-                  ) : (
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A93F2B] dark:text-[#F09A89]" />
-                  )}
-                  <span>{status.message}</span>
-                </div>
-              )}
+              {/* Accessible animated status banner */}
+              <AnimatePresence mode="wait">
+                {status.kind !== "idle" && (
+                  <motion.div
+                    key={status.kind}
+                    role="status"
+                    aria-live="polite"
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${status.kind === "success"
+                      ? "border-success/40 bg-success/10 text-[#2E4B33] dark:text-[#A9CBA7]"
+                      : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D] dark:text-[#F4ADA0]"
+                      }`}
+                  >
+                    {status.kind === "success" ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                    ) : (
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A93F2B] dark:text-[#F09A89]" />
+                    )}
+                    <span>{status.message}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <button
@@ -363,8 +380,6 @@ export function ContactForm() {
                     </>
                   )}
                 </button>
-
-
               </div>
             </form>
           </div>

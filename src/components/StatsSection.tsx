@@ -172,19 +172,24 @@ function StatBox({
       className={cn(
         "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 sm:p-5",
         accent
-          ? "border-accent/35 bg-[linear-gradient(155deg,rgba(233,198,204,0.34)_0%,rgba(248,240,237,0.92)_100%)] shadow-[0_8px_24px_-16px_rgba(184,92,112,0.4)] hover:border-accent/60"
+          ? "border-accent/35 bg-[linear-gradient(155deg,rgba(233,198,204,0.34)_0%,rgba(248,240,237,0.92)_100%)] shadow-[0_8px_24px_-16px_rgba(184,92,112,0.4)] hover:border-accent/60 dark:border-accent/45 dark:bg-[linear-gradient(155deg,rgba(214,117,137,0.22)_0%,rgba(33,26,29,0.96)_100%)] dark:shadow-[0_10px_28px_-14px_rgba(214,117,137,0.28)]"
           : "border-border bg-background hover:border-accent/40 hover:shadow-[0_10px_24px_-18px_rgba(48,35,38,0.2)]"
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-text-muted uppercase">
+        <span
+          className={cn(
+            "font-mono text-[10px] font-medium tracking-[0.14em] uppercase",
+            accent ? "text-text-muted dark:text-text-secondary" : "text-text-muted"
+          )}
+        >
           {label}
         </span>
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors",
             accent
-              ? "border-accent/30 bg-accent/12 text-accent-hover"
+              ? "border-accent/30 bg-accent/12 text-accent-hover dark:border-accent/40 dark:bg-accent/20 dark:text-accent"
               : "border-border bg-surface text-text-secondary group-hover:border-accent/35 group-hover:text-accent"
           )}
         >
