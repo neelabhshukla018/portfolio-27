@@ -7,8 +7,8 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  index: string;
-  eyebrow: string;
+  index?: string;
+  eyebrow?: string;
   title: string;
   handNote?: string;
   subtitle?: string;
@@ -17,8 +17,6 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({
-  index,
-  eyebrow,
   title,
   handNote,
   subtitle,
@@ -66,32 +64,6 @@ export function SectionHeader({
 
   return (
     <div ref={headerRef} className={cn("mb-12 md:mb-16", className)}>
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span
-          className={cn(
-            "font-mono text-xs tracking-[0.18em] uppercase",
-            dark ? "text-accent" : "text-accent"
-          )}
-        >
-          {index}
-        </span>
-        <span
-          className={cn(
-            "h-px w-8",
-            dark ? "bg-dark-section-text/25" : "bg-border"
-          )}
-          aria-hidden="true"
-        />
-        <span
-          className={cn(
-            "font-mono text-xs tracking-[0.16em] uppercase",
-            dark ? "text-dark-section-text/65" : "text-text-secondary"
-          )}
-        >
-          {eyebrow}
-        </span>
-      </div>
-
       <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
         <h2
           className={cn(
