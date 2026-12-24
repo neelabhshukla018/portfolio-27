@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Home, User, GraduationCap, Layers, FolderKanban, Mail, Moon, Sun } from "lucide-react";
 import { NAV_ITEMS, type NavSectionId } from "@/lib/data";
@@ -136,10 +135,8 @@ export function Dock() {
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const nextDark = !document.documentElement.classList.contains("dark");
     const applyTheme = () => {
-      flushSync(() => {
-        document.documentElement.classList.toggle("dark", nextDark);
-        setIsDark(nextDark);
-      });
+      document.documentElement.classList.toggle("dark", nextDark);
+      setIsDark(nextDark);
       try {
         localStorage.setItem("theme", nextDark ? "dark" : "light");
       } catch {
@@ -169,25 +166,24 @@ export function Dock() {
 
     const keyframes: Keyframe[] = [
       {
-        clipPath: buildInkBlotPolygon(x, y, 0, 0, 0.16),
-        opacity: 0.9,
+        clipPath: buildInkBlotPolygon(x, y, 36, 0, 0.16),
+        opacity: 1,
         offset: 0,
       },
       {
-        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.14, 0.45, 0.18),
-        opacity: 1,
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.2, 0.45, 0.18),
         offset: 0.18,
       },
       {
-        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.34, 0.95, 0.16),
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.42, 0.95, 0.16),
         offset: 0.38,
       },
       {
-        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.62, 1.45, 0.13),
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.68, 1.45, 0.13),
         offset: 0.6,
       },
       {
-        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.94, 1.95, 0.09),
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.96, 1.95, 0.09),
         offset: 0.82,
       },
       {
@@ -200,8 +196,8 @@ export function Dock() {
     transition.ready
       .then(() => {
         document.documentElement.animate(keyframes, {
-          duration: 2400,
-          easing: "cubic-bezier(0.45, 0, 0.2, 1)",
+          duration: 1250,
+          easing: "cubic-bezier(0.22, 0.8, 0.3, 1)",
           fill: "both",
           pseudoElement: "::view-transition-new(root)",
         });
@@ -254,7 +250,7 @@ export function Dock() {
             onBlur={() => setThemeTooltip(false)}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-border/80 bg-background text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-border/80 bg-background text-foreground transition-all duration-150 hover:border-accent hover:text-accent active:scale-90"
           >
             <motion.span
               key={isDark ? "sun-desktop" : "moon-desktop"}
