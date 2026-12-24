@@ -50,13 +50,10 @@ export function Skills() {
                 }}
                 className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_18px_42px_rgba(37,37,37,0.06)] sm:p-7"
               >
-                <div className="mb-5 flex items-center justify-between">
+                <div className="mb-5 flex items-center">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-background text-foreground transition-colors group-hover:border-accent/40 group-hover:text-accent">
                     <Icon className="h-5 w-5 stroke-[1.75]" />
                   </div>
-                  <span className="font-mono text-xs tracking-[0.16em] text-text-muted">
-                    {group.index}
-                  </span>
                 </div>
 
                 <h3 className="font-serif text-xl font-medium text-foreground sm:text-[1.35rem]">

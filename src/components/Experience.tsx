@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import { EXPERIENCE_ITEMS } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -41,14 +41,7 @@ export function Experience() {
             >
               {/* Left Metadata Column */}
               <div className="md:col-span-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125" />
-                  <span className="font-mono text-xs tracking-[0.12em] text-text-muted uppercase">
-                    0{idx + 1} · Internship
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-serif text-2xl font-medium text-foreground">
+                <h3 className="font-serif text-2xl font-medium text-foreground">
                   {item.company}
                 </h3>
 
@@ -66,10 +59,9 @@ export function Experience() {
 
               {/* Right Details Column */}
               <div className="md:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground">
-                  <Briefcase className="h-3.5 w-3.5 text-accent" />
-                  <span>{item.role}</span>
-                </div>
+                <p className="text-base font-semibold text-foreground">
+                  {item.role}
+                </p>
 
                 <ul className="mt-5 space-y-3.5">
                   {item.responsibilities.map((point) => (

@@ -15,26 +15,14 @@ export function Achievements() {
     <section
       id="achievements"
       aria-label="Open source and achievements"
-      className="relative overflow-x-clip bg-dark-section py-20 text-dark-section-text md:py-28"
+      className="border-t border-border/80 bg-background py-20 md:py-28"
     >
-      {/* Subtle architectural line pattern on dark charcoal */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #E8D5D3 1px, transparent 1px), linear-gradient(to bottom, #E8D5D3 1px, transparent 1px)",
-          backgroundSize: "88px 88px",
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="studio-container relative z-10">
+      <div className="studio-container">
         <SectionHeader
           index="06"
           eyebrow="Open Source & Recognition"
           title="Contributing in the open"
           handNote="community proof"
-          dark
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
@@ -51,11 +39,11 @@ export function Achievements() {
                   delay: idx * 0.12,
                   ease: EDITORIAL_EASE,
                 }}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-white/[0.03] p-7 transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.05] sm:p-9"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_18px_40px_rgba(48,35,38,0.06)] sm:p-9"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/15 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-[#F4B491] uppercase">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-accent-hover uppercase">
                       <Icon className="h-3.5 w-3.5" />
                       {item.badge}
                     </span>
@@ -64,16 +52,16 @@ export function Achievements() {
                       <div className="font-serif text-3xl leading-none font-medium text-accent sm:text-4xl">
                         {item.metric}
                       </div>
-                      <div className="mt-1 font-mono text-[10px] tracking-[0.08em] text-dark-section-text/55 uppercase">
+                      <div className="mt-1 font-mono text-[10px] tracking-[0.08em] text-text-muted uppercase">
                         {item.metricContext}
                       </div>
                     </div>
                   </div>
 
-                  <h3 className="mt-7 font-serif text-2xl font-medium text-dark-section-text sm:text-[1.75rem]">
+                  <h3 className="mt-7 font-serif text-2xl font-medium text-foreground sm:text-[1.75rem]">
                     {item.headline}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-dark-section-text/72">
+                  <p className="mt-3 text-base leading-relaxed text-text-secondary">
                     {item.description}
                   </p>
 
@@ -81,7 +69,7 @@ export function Achievements() {
                     {item.highlights.map((h) => (
                       <li
                         key={h}
-                        className="rounded-md border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-dark-section-text/75"
+                        className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-text-secondary"
                       >
                         {h}
                       </li>
@@ -89,12 +77,12 @@ export function Achievements() {
                   </ul>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-white/10 pt-5">
+                <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-border/80 pt-5">
                   <a
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-accent uppercase transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-accent uppercase transition-colors hover:text-accent-hover"
                   >
                     <span>{item.linkLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -105,7 +93,7 @@ export function Achievements() {
                       href={item.secondaryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-dark-section-text/65 uppercase transition-colors hover:text-dark-section-text"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-text-secondary uppercase transition-colors hover:text-foreground"
                     >
                       <span>{item.secondaryLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

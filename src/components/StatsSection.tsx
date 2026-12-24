@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Award, Flame, RefreshCw } from "lucide-react";
+import { ArrowUpRight, Award, Flame } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 import type { GitHubStatsResponse, GitHubContributionDay } from "@/lib/github";
 import type { LeetCodeStatsResponse } from "@/lib/leetcode";
@@ -67,7 +67,6 @@ export function StatsSection() {
   const [github, setGithub] = useState<GitHubStatsResponse | null>(null);
   const [leetcode, setLeetcode] = useState<LeetCodeStatsResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [refreshTick, setRefreshTick] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -109,7 +108,7 @@ export function StatsSection() {
     return () => {
       active = false;
     };
-  }, [refreshTick]);
+  }, []);
 
   return (
     <section
@@ -118,26 +117,14 @@ export function StatsSection() {
       className="border-t border-border/80 bg-background py-20 md:py-28"
     >
       <div className="studio-container">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader
-            index="07"
-            eyebrow="Coding Activity"
-            title="Live engineering pulse"
-            handNote="no fake numbers"
-            subtitle="Fetched directly from public GitHub and LeetCode endpoints with graceful fallback states when rate-limited or offline."
-            className="mb-8 md:mb-12"
-          />
-
-          <button
-            type="button"
-            onClick={() => setRefreshTick((t) => t + 1)}
-            disabled={loading}
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-[11px] tracking-[0.08em] text-text-secondary uppercase transition-colors hover:border-accent hover:text-accent disabled:opacity-60 md:mb-12"
-          >
-            <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
-            <span>Refresh</span>
-          </button>
-        </div>
+        <SectionHeader
+          index="07"
+          eyebrow="Coding Activity"
+          title="Live engineering pulse"
+          handNote="no fake numbers"
+          subtitle="Fetched directly from public GitHub and LeetCode endpoints with graceful fallback states when rate-limited or offline."
+          className="mb-8 md:mb-12"
+        />
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-7">
           {/* GitHub Activity Card */}

@@ -288,7 +288,7 @@ export function Projects() {
                         isDark ? "text-dark-section-text/60" : "text-text-muted"
                       )}
                     >
-                      {project.index} · {project.category}
+                      {project.category}
                     </span>
 
                     <a

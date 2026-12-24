@@ -297,9 +297,7 @@ export function ContactForm() {
                   )}
                 </button>
 
-                <span className="font-mono text-[11px] text-text-muted">
-                  Powered by Resend · Protected
-                </span>
+                
               </div>
             </form>
           </div>
