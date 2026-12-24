@@ -13,9 +13,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F5F3EE",
+          backgroundColor: "#F8F0ED",
           padding: "72px 84px",
-          border: "14px solid #20211F",
+          border: "14px solid #302326",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 22,
               letterSpacing: 4,
-              color: "#D97745",
+              color: "#B85C70",
               textTransform: "uppercase",
               fontFamily: "sans-serif",
             }}
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
           <span
             style={{
               fontSize: 20,
-              color: "#66645F",
+              color: "#76646A",
               fontFamily: "monospace",
             }}
           >
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 96,
-              color: "#252525",
+              color: "#302326",
               lineHeight: 0.98,
               letterSpacing: -2,
             }}
@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 34,
-              color: "#66645F",
+              color: "#76646A",
               fontFamily: "sans-serif",
               maxWidth: 820,
             }}
@@ -76,15 +76,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2px solid #DEDAD1",
+            borderTop: "2px solid #E8D5D3",
             paddingTop: 28,
             fontSize: 22,
-            color: "#252525",
+            color: "#302326",
             fontFamily: "monospace",
           }}
         >
           <span>github.com/neelabhshukla018</span>
-          <span style={{ color: "#D97745" }}>Portfolio.</span>
+          <span style={{ color: "#B85C70" }}>Portfolio.</span>
         </div>
       </div>
     ),

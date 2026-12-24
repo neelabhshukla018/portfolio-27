@@ -88,7 +88,7 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             {...enterProps(0.18)}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-[0.04em] text-white shadow-[0_6px_16px_rgba(43,108,176,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_22px_rgba(30,78,140,0.28)] sm:px-5 sm:py-2.5 sm:text-[13px]"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-[0.04em] text-white shadow-[0_6px_16px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_22px_rgba(150,63,85,0.3)] sm:px-5 sm:py-2.5 sm:text-[13px]"
           >
             <span>Resume</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -187,7 +187,7 @@ export function Hero() {
             >
               <a
                 href="#projects"
-                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(43,108,176,0.26)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(30,78,140,0.32)]"
+                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(184,92,112,0.26)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(150,63,85,0.32)]"
               >
                 <span>Explore Projects</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -254,10 +254,8 @@ export function Hero() {
           {...enterProps(0.55)}
           className="mt-12 hidden items-center gap-3 lg:mt-16 lg:flex"
         >
-          <span className="bg-border h-px w-10" aria-hidden="true" />
-          <span className="font-mono text-[11px] tracking-[0.16em] text-text-muted uppercase">
-            Scroll to explore
-          </span>
+         
+        
         </motion.div>
       </div>
     </section>

@@ -265,8 +265,8 @@ export function ContactForm() {
                   role="status"
                   aria-live="polite"
                   className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${status.kind === "success"
-                      ? "border-success/40 bg-success/10 text-[#2E4B33]"
-                      : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D]"
+                    ? "border-success/40 bg-success/10 text-[#2E4B33]"
+                    : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D]"
                     }`}
                 >
                   {status.kind === "success" ? (
@@ -282,7 +282,7 @@ export function ContactForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(217,119,69,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                 >
                   {isSubmitting ? (
                     <>

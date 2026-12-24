@@ -22,28 +22,28 @@ export function FountainPenSvg({ className, isWriting = false }: FountainPenSvgP
       style={{ overflow: "visible" }}
     >
       <defs>
-        {/* Cylindrical charcoal barrel lighting */}
+        {/* Cylindrical deep espresso barrel lighting */}
         <linearGradient id="pen-barrel" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#191A18" />
-          <stop offset="32%" stopColor="#3B3D39" />
-          <stop offset="52%" stopColor="#2A2B28" />
-          <stop offset="85%" stopColor="#1A1B19" />
-          <stop offset="100%" stopColor="#121311" />
+          <stop offset="0%" stopColor="#1F1618" />
+          <stop offset="32%" stopColor="#4A383C" />
+          <stop offset="52%" stopColor="#302326" />
+          <stop offset="85%" stopColor="#23191B" />
+          <stop offset="100%" stopColor="#171012" />
         </linearGradient>
 
-        {/* Warm brushed brass / champagne collar */}
+        {/* Blush brushed metal collar */}
         <linearGradient id="pen-metal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#8E867B" />
-          <stop offset="35%" stopColor="#DED8CE" />
-          <stop offset="60%" stopColor="#B8B0A3" />
-          <stop offset="100%" stopColor="#6C665E" />
+          <stop offset="0%" stopColor="#76646A" />
+          <stop offset="35%" stopColor="#F8F0ED" />
+          <stop offset="60%" stopColor="#E9C6CC" />
+          <stop offset="100%" stopColor="#635157" />
         </linearGradient>
 
-        {/* Burnt-orange sculpted nib */}
+        {/* Dusty-rose sculpted nib */}
         <linearGradient id="pen-nib" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#E68B59" />
-          <stop offset="48%" stopColor="#D97745" />
-          <stop offset="100%" stopColor="#A94E25" />
+          <stop offset="0%" stopColor="#D48494" />
+          <stop offset="48%" stopColor="#B85C70" />
+          <stop offset="100%" stopColor="#963F55" />
         </linearGradient>
 
         {/* Specular highlight ridge */}
@@ -64,24 +64,24 @@ export function FountainPenSvg({ className, isWriting = false }: FountainPenSvgP
       >
         <path
           d="M 12 132 L 32 104 L 118 18 C 122 14, 128 15, 130 19 C 133 23, 131 29, 127 33 L 41 119 L 12 132 Z"
-          fill="#252525"
+          fill="#302326"
         />
       </g>
 
       {/* Exact diagonal geometry crafted directly in screen space for clean shading */}
-      {/* 1. Sculpted burnt-orange fountain nib */}
+      {/* 1. Sculpted dusty-rose fountain nib */}
       <path
         d="M 12 132 L 24 103 C 26 98, 30 96, 35 98 L 46 109 C 48 114, 46 118, 41 120 L 12 132 Z"
         fill="url(#pen-nib)"
-        stroke="#7D3B1D"
+        stroke="#6B2B3C"
         strokeWidth="0.7"
       />
       {/* Nib shoulder engraving */}
       <path
         d="M 27 101 C 32 103, 39 110, 42 116"
-        stroke="#F6D1B8"
+        stroke="#F8F0ED"
         strokeWidth="0.8"
-        strokeOpacity="0.65"
+        strokeOpacity="0.75"
         fill="none"
       />
       {/* Nib ink slit from tip to breather hole */}
@@ -90,13 +90,13 @@ export function FountainPenSvg({ className, isWriting = false }: FountainPenSvgP
         y1="131.4"
         x2="29"
         y2="115"
-        stroke="#251C16"
+        stroke="#302326"
         strokeWidth="1.05"
         strokeLinecap="round"
       />
       {/* Breather hole */}
-      <circle cx="30.5" cy="113.5" r="2.1" fill="#20211F" />
-      <circle cx="30.5" cy="113.5" r="2.1" stroke="#F4D3BE" strokeWidth="0.5" />
+      <circle cx="30.5" cy="113.5" r="2.1" fill="#302326" />
+      <circle cx="30.5" cy="113.5" r="2.1" stroke="#FFF9F6" strokeWidth="0.5" />
 
       {/* 2. Brushed metal collar above nib */}
       <path
@@ -115,10 +115,10 @@ export function FountainPenSvg({ className, isWriting = false }: FountainPenSvgP
       <line x1="44" y1="84" x2="60" y2="100" stroke="#4D4F4B" strokeWidth="0.8" />
       <line x1="47.5" y1="80.5" x2="63.5" y2="96.5" stroke="#4D4F4B" strokeWidth="0.8" />
 
-      {/* 4. Accent ring (burnt orange micro-band separating grip & barrel) */}
+      {/* 4. Accent ring (dusty-rose micro-band separating grip & barrel) */}
       <path
         d="M 52 76 L 68 92 L 71 89 L 55 73 Z"
-        fill="#D97745"
+        fill="#B85C70"
       />
 
       {/* 5. Center brushed metallic band */}
@@ -161,7 +161,7 @@ export function FountainPenSvg({ className, isWriting = false }: FountainPenSvgP
 
       {/* Glowing tiny ink contact dot only when actively writing */}
       {isWriting && (
-        <circle cx="12" cy="132" r="2.2" fill="#D97745" opacity="0.9" />
+        <circle cx="12" cy="132" r="2.2" fill="#B85C70" opacity="0.9" />
       )}
     </svg>
   );

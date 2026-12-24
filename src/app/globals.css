@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F3EE;
-  --surface: #FFFFFF;
-  --surface-secondary: #EAE7E0;
-  --foreground: #252525;
-  --text-secondary: #66645F;
-  --text-muted: #96928A;
-  --accent: #D97745;
-  --accent-hover: #B85C32;
-  --border: #DEDAD1;
-  --dark-section: #20211F;
-  --dark-section-text: #F5F3EE;
-  --success: #65836A;
+  --background: #F8F0ED;
+  --surface: #FFF9F6;
+  --surface-secondary: #F1E2DE;
+  --foreground: #302326;
+  --secondary: #76646A;
+  --text-secondary: #76646A;
+  --text-muted: #A18E93;
+  --accent: #B85C70;
+  --accent-hover: #963F55;
+  --accent-soft: #E9C6CC;
+  --border: #E8D5D3;
+  --dark-section: #302326;
+  --dark-section-text: #FFF9F6;
+  --success: #71836D;
 }
 
 @theme inline {
@@ -20,10 +22,12 @@
   --color-surface: var(--surface);
   --color-surface-secondary: var(--surface-secondary);
   --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
   --color-border: var(--border);
   --color-dark-section: var(--dark-section);
   --color-dark-section-text: var(--dark-section-text);
@@ -59,21 +63,21 @@ body {
 }
 
 ::selection {
-  background-color: rgba(217, 119, 69, 0.22);
+  background-color: rgba(184, 92, 112, 0.22);
   color: var(--foreground);
 }
 
 /* Subtle paper grain overlay — ultra-lightweight tactile editorial texture */
 .paper-grain {
-  background-image: radial-gradient(rgba(37, 37, 37, 0.045) 0.55px, transparent 0.55px);
+  background-image: radial-gradient(rgba(48, 35, 38, 0.045) 0.55px, transparent 0.55px);
   background-size: 22px 22px;
 }
 
 /* Fine architectural drafting grid */
 .editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(222, 218, 209, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(222, 218, 209, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(232, 213, 211, 0.58) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 213, 211, 0.58) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 

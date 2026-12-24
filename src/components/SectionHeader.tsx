@@ -90,7 +90,7 @@ export function SectionHeader({
         <path
           ref={flourishRef}
           d={SECTION_FLOURISH_PATH}
-          stroke="#D97745"
+          stroke="#B85C70"
           strokeWidth="2"
           strokeLinecap="round"
         />

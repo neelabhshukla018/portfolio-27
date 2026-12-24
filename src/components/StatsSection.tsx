@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 
 const HEATMAP_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: "bg-surface-secondary",
-  1: "bg-[#EED3C2]",
-  2: "bg-[#E5AE8C]",
-  3: "bg-[#DC8758]",
-  4: "bg-[#B85C32]",
+  1: "bg-[#F1D9DD]",
+  2: "bg-[#E9C6CC]",
+  3: "bg-[#D18D9B]",
+  4: "bg-[#B85C70]",
 };
 
 function ContributionHeatmap({ days }: { days: GitHubContributionDay[] }) {
@@ -320,7 +320,7 @@ export function StatsSection() {
                         label: "Hard",
                         solved: leetcode.hardSolved ?? 0,
                         total: leetcode.hardTotal || 1,
-                        barClass: "bg-[#B85C32]",
+                        barClass: "bg-[#963F55]",
                       },
                     ].map((row) => {
                       const pct = Math.min(100, Math.round((row.solved / row.total) * 100));

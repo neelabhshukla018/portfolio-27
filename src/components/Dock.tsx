@@ -65,7 +65,7 @@ function DesktopDockIcon({
         className={cn(
           "relative flex h-[42px] w-[42px] items-center justify-center rounded-xl border transition-colors duration-200",
           isActive
-            ? "border-accent/45 bg-accent text-white shadow-[0_6px_16px_rgba(217,119,69,0.28)]"
+            ? "border-accent/45 bg-accent text-white shadow-[0_6px_16px_rgba(184,92,112,0.28)]"
             : "border-transparent bg-transparent text-text-secondary hover:border-border hover:bg-surface-secondary/75 hover:text-foreground"
         )}
       >
@@ -165,7 +165,7 @@ export function Dock() {
                 className={cn(
                   "relative flex min-h-[46px] min-w-[54px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-all duration-200 active:scale-95",
                   isActive
-                    ? "bg-accent text-white shadow-[0_4px_12px_rgba(217,119,69,0.3)]"
+                    ? "bg-accent text-white shadow-[0_4px_12px_rgba(184,92,112,0.3)]"
                     : "text-text-secondary hover:bg-surface-secondary/70 hover:text-foreground"
                 )}
               >

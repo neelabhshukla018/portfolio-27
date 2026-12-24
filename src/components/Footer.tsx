@@ -43,7 +43,7 @@ export function Footer() {
               >
                 <path
                   d={SIGNATURE_PATH}
-                  stroke="#D97745"
+                  stroke="#B85C70"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"

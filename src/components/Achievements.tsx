@@ -22,7 +22,7 @@ export function Achievements() {
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #F5F3EE 1px, transparent 1px), linear-gradient(to bottom, #F5F3EE 1px, transparent 1px)",
+            "linear-gradient(to right, #E8D5D3 1px, transparent 1px), linear-gradient(to bottom, #E8D5D3 1px, transparent 1px)",
           backgroundSize: "88px 88px",
         }}
         aria-hidden="true"

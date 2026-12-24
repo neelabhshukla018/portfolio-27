@@ -27,7 +27,7 @@ interface CompareSliderProps {
   ariaLabel?: string;
 }
 
-const DEFAULT_PARTICLE_COLORS = ["#D97745", "#E89B72", "#F5F3EE", "#252525"];
+const DEFAULT_PARTICLE_COLORS = ["#B85C70", "#E9C6CC", "#F8F0ED", "#302326"];
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -57,33 +57,33 @@ function buildCurvedClipPolygon(percent: number, bendPx: number, width: number):
  */
 function DefaultBeforePanel() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#F7F4EE] p-6 select-none sm:p-7">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#FFF9F6] p-6 select-none sm:p-7">
       {/* Subtle architectural drafting grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(217,211,200,0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,211,200,0.55) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(232,213,211,0.58) 1px, transparent 1px), linear-gradient(to bottom, rgba(232,213,211,0.58) 1px, transparent 1px)",
           backgroundSize: "26px 26px",
         }}
         aria-hidden="true"
       />
 
       {/* Corner registration marks */}
-      <span className="pointer-events-none absolute top-3 left-3 h-2.5 w-2.5 border-t border-l border-[#C9C2B4]" />
-      <span className="pointer-events-none absolute top-3 right-3 h-2.5 w-2.5 border-t border-r border-[#C9C2B4]" />
-      <span className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-[#C9C2B4]" />
-      <span className="pointer-events-none absolute right-3 bottom-3 h-2.5 w-2.5 border-r border-b border-[#C9C2B4]" />
+      <span className="pointer-events-none absolute top-3 left-3 h-2.5 w-2.5 border-t border-l border-[#E8D5D3]" />
+      <span className="pointer-events-none absolute top-3 right-3 h-2.5 w-2.5 border-t border-r border-[#E8D5D3]" />
+      <span className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-[#E8D5D3]" />
+      <span className="pointer-events-none absolute right-3 bottom-3 h-2.5 w-2.5 border-r border-b border-[#E8D5D3]" />
 
       {/* Top metadata */}
-      <div className="relative z-10 flex items-center justify-between border-b border-dashed border-[#CEC7B9] pb-3">
+      <div className="relative z-10 flex items-center justify-between border-b border-dashed border-[#E8D5D3] pb-3">
         <div className="flex items-center gap-2">
-          <Terminal className="h-3.5 w-3.5 text-[#8A8479]" />
-          <span className="font-mono text-[10px] tracking-[0.16em] text-[#7A756C] uppercase">
+          <Terminal className="h-3.5 w-3.5 text-[#76646A]" />
+          <span className="font-mono text-[10px] tracking-[0.16em] text-[#76646A] uppercase">
             draft_v0.wireframe
           </span>
         </div>
-        <span className="rounded-sm border border-dashed border-[#C9C2B4] bg-white/60 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#8A8479] uppercase">
+        <span className="rounded-sm border border-dashed border-[#E8D5D3] bg-[#F1E2DE]/70 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#76646A] uppercase">
           01 · Idea
         </span>
       </div>
@@ -130,18 +130,18 @@ function DefaultBeforePanel() {
       </div>
 
       {/* Bottom wireframe footer */}
-      <div className="relative z-10 grid grid-cols-2 gap-4 border-t border-dashed border-[#CEC7B9] pt-3">
+      <div className="relative z-10 grid grid-cols-2 gap-4 border-t border-dashed border-[#E8D5D3] pt-3">
         <div>
-          <span className="font-mono text-[9px] tracking-[0.14em] text-[#96928A] uppercase">
+          <span className="font-mono text-[9px] tracking-[0.14em] text-[#76646A] uppercase">
             Stage
           </span>
-          <p className="mt-0.5 font-mono text-xs text-[#66645F]">Concept &amp; Notes</p>
+          <p className="mt-0.5 font-mono text-xs text-[#302326]">Concept &amp; Notes</p>
         </div>
         <div>
-          <span className="font-mono text-[9px] tracking-[0.14em] text-[#96928A] uppercase">
+          <span className="font-mono text-[9px] tracking-[0.14em] text-[#76646A] uppercase">
             Status
           </span>
-          <p className="mt-0.5 font-mono text-xs text-[#66645F]">In Sketchbook</p>
+          <p className="mt-0.5 font-mono text-xs text-[#302326]">In Sketchbook</p>
         </div>
       </div>
     </div>
@@ -153,7 +153,7 @@ function DefaultBeforePanel() {
  */
 function DefaultAfterPanel() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#20211F] p-6 text-[#F5F3EE] select-none sm:p-7">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#302326] p-6 text-[#FFF9F6] select-none sm:p-7">
       {/* Warm ambient glow */}
       <div
         className="pointer-events-none absolute -top-16 -right-12 h-48 w-48 rounded-full bg-accent/20 blur-3xl"
@@ -173,11 +173,11 @@ function DefaultAfterPanel() {
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-accent" />
-          <span className="font-mono text-[10px] tracking-[0.16em] text-[#F5F3EE]/80 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.16em] text-[#FFF9F6]/80 uppercase">
             prod.live · v2.0
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/15 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#F5B08C] uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/15 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#E9C6CC] uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Shipped
         </span>
@@ -189,10 +189,10 @@ function DefaultAfterPanel() {
           <span className="font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
             Web × AI Architecture
           </span>
-          <h3 className="font-serif text-xl font-medium tracking-tight text-[#F5F3EE] sm:text-[1.4rem]">
+          <h3 className="font-serif text-xl font-medium tracking-tight text-[#FFF9F6] sm:text-[1.4rem]">
             Designable Real-World Product
           </h3>
-          <p className="text-xs leading-relaxed text-[#F5F3EE]/60">
+          <p className="text-xs leading-relaxed text-[#FFF9F6]/60">
             Fast APIs, tactile interfaces, and production AI workflows shipped cleanly.
           </p>
         </div>
@@ -200,12 +200,12 @@ function DefaultAfterPanel() {
         <div className="grid grid-cols-2 gap-3 pt-1">
           <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9px] tracking-[0.12em] text-[#F5F3EE]/55 uppercase">
+              <span className="font-mono text-[9px] tracking-[0.12em] text-[#FFF9F6]/55 uppercase">
                 Latency
               </span>
               <Zap className="h-3 w-3 text-accent" />
             </div>
-            <div className="mt-1 font-serif text-lg font-semibold text-[#F5F3EE]">
+            <div className="mt-1 font-serif text-lg font-semibold text-[#FFF9F6]">
               −40%
             </div>
             <div className="mt-2 flex items-end gap-1.5">
@@ -219,15 +219,15 @@ function DefaultAfterPanel() {
           <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] tracking-[0.12em] text-[#F5F3EE]/55 uppercase">
+                <span className="font-mono text-[9px] tracking-[0.12em] text-[#FFF9F6]/55 uppercase">
                   Impact
                 </span>
-                <CheckCircle2 className="h-3 w-3 text-[#7EA885]" />
+                <CheckCircle2 className="h-3 w-3 text-success" />
               </div>
-              <div className="mt-1 font-serif text-lg font-semibold text-[#F5F3EE]">
+              <div className="mt-1 font-serif text-lg font-semibold text-[#FFF9F6]">
                 Top 1%
               </div>
-              <p className="mt-1 text-[11px] text-[#F5F3EE]/55">
+              <p className="mt-1 text-[11px] text-[#FFF9F6]/55">
                 GSSoC &apos;26 · #31
               </p>
             </div>
@@ -241,16 +241,16 @@ function DefaultAfterPanel() {
       {/* Bottom shipped footer */}
       <div className="relative z-10 grid grid-cols-2 gap-4 border-t border-white/10 pt-3">
         <div>
-          <span className="font-mono text-[9px] tracking-[0.14em] text-[#F5F3EE]/45 uppercase">
+          <span className="font-mono text-[9px] tracking-[0.14em] text-[#FFF9F6]/45 uppercase">
             Stack
           </span>
-          <p className="mt-0.5 font-mono text-xs text-[#F5F3EE]/85">Next.js · AI · Redis</p>
+          <p className="mt-0.5 font-mono text-xs text-[#FFF9F6]/85">Next.js · AI · Redis</p>
         </div>
         <div>
-          <span className="font-mono text-[9px] tracking-[0.14em] text-[#F5F3EE]/45 uppercase">
+          <span className="font-mono text-[9px] tracking-[0.14em] text-[#FFF9F6]/45 uppercase">
             Scale
           </span>
-          <p className="mt-0.5 font-mono text-xs text-[#F5F3EE]/85">20K+ Daily Users</p>
+          <p className="mt-0.5 font-mono text-xs text-[#FFF9F6]/85">20K+ Daily Users</p>
         </div>
       </div>
     </div>
@@ -590,21 +590,21 @@ export function CompareSlider({
           <path
             ref={aberrationLeftRef}
             fill="none"
-            stroke="#D97745"
+            stroke="#B85C70"
             strokeWidth="2.5"
             style={{ opacity: 0 }}
           />
           <path
             ref={aberrationRightRef}
             fill="none"
-            stroke="#7899B5"
+            stroke="#E9C6CC"
             strokeWidth="2.5"
             style={{ opacity: 0 }}
           />
           <path
             ref={glowPathRef}
             fill="none"
-            stroke="#D97745"
+            stroke="#B85C70"
             strokeWidth="6"
             strokeLinecap="round"
             style={{ filter: "blur(5px)", opacity: 0.22 }}

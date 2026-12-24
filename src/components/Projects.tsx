@@ -13,15 +13,15 @@ import { cn } from "@/lib/utils";
 function SocialIntPreview() {
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-white/10 bg-[#171816] p-4 sm:p-5"
+      className="relative overflow-hidden rounded-xl border border-white/10 bg-[#23191B] p-4 sm:p-5"
       aria-hidden="true"
     >
       <div className="mb-4 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#F5F3EE]/60 uppercase">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#FFF9F6]/65 uppercase">
           <Sparkles className="h-3 w-3 text-accent" />
           Sentiment Lens
         </span>
-        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-[#F5F3EE]/55">
+        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-[#FFF9F6]/55">
           AI Preview
         </span>
       </div>
@@ -30,11 +30,11 @@ function SocialIntPreview() {
       <div className="space-y-3">
         {[
           { label: "Positive", width: "w-[74%]", color: "bg-success" },
-          { label: "Neutral", width: "w-[46%]", color: "bg-[#96928A]" },
+          { label: "Neutral", width: "w-[46%]", color: "bg-[#A18E93]" },
           { label: "Engagement", width: "w-[86%]", color: "bg-accent" },
         ].map((row) => (
           <div key={row.label} className="space-y-1">
-            <div className="flex justify-between font-mono text-[10px] text-[#F5F3EE]/55">
+            <div className="flex justify-between font-mono text-[10px] text-[#FFF9F6]/55">
               <span>{row.label}</span>
               <span>signal</span>
             </div>
@@ -55,7 +55,7 @@ function SocialIntPreview() {
       <svg viewBox="0 0 280 42" className="mt-4 h-9 w-full" fill="none">
         <path
           d="M0 30 Q 25 28, 45 20 T 95 24 T 145 11 T 195 22 T 240 8 T 280 16"
-          stroke="#D97745"
+          stroke="#B85C70"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -65,8 +65,8 @@ function SocialIntPreview() {
         />
         <defs>
           <linearGradient id="socialint-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#D97745" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#D97745" stopOpacity="0" />
+            <stop offset="0%" stopColor="#B85C70" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#B85C70" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
@@ -121,22 +121,22 @@ function DeSpirePreview() {
 function EditraPreview() {
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-border bg-[#20211F] p-4 sm:p-5"
+      className="relative overflow-hidden rounded-xl border border-border bg-[#302326] p-4 sm:p-5"
       aria-hidden="true"
     >
       <div className="mb-3 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#F5F3EE]/65">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#FFF9F6]/70">
           <Layers className="h-3 w-3 text-accent" />
           Canvas Viewport
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-success/35 bg-success/15 px-2 py-0.5 font-mono text-[10px] text-[#A8C9AD]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-success/35 bg-success/15 px-2 py-0.5 font-mono text-[10px] text-[#C8D4C4]">
           <CheckCircle2 className="h-2.5 w-2.5" />
           CI Configured
         </span>
       </div>
 
       {/* Crop Frame Illustration */}
-      <div className="relative flex h-28 items-center justify-center rounded-lg border border-white/15 bg-[linear-gradient(135deg,#2F302D_0%,#20211F_55%,#3A3029_100%)]">
+      <div className="relative flex h-28 items-center justify-center rounded-lg border border-white/15 bg-[linear-gradient(135deg,#433035_0%,#302326_55%,#4B2F39_100%)]">
         {/* Rule of thirds grid */}
         <div className="pointer-events-none absolute inset-3 grid grid-cols-3 grid-rows-3 border border-accent/65">
           {Array.from({ length: 9 }).map((_, idx) => (
@@ -146,9 +146,9 @@ function EditraPreview() {
         <div className="h-10 w-10 rounded-full border border-accent/60 bg-accent/25 blur-[2px]" />
       </div>
 
-      <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#F5F3EE]/55">
+      <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#FFF9F6]/55">
         <div className="flex gap-1.5">
-          <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[#F5F3EE]">
+          <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-[#FFF9F6]">
             16:9
           </span>
           <span className="rounded border border-white/10 px-1.5 py-0.5">

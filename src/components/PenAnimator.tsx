@@ -245,7 +245,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
             y1="92"
             x2="736"
             y2="92"
-            stroke="#DEDAD1"
+            stroke="#E8D5D3"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
@@ -255,7 +255,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
             <path
               key={`guide-${stroke.id}`}
               d={stroke.d}
-              stroke="#DEDAD1"
+              stroke="#E8D5D3"
               strokeWidth={stroke.id === "stroke-underline" ? 1.5 : 4.2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -274,7 +274,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
                   pathRefs.current[idx] = el;
                 }}
                 d={stroke.d}
-                stroke={isOrangeAccent ? "#D97745" : "#252525"}
+                stroke={isOrangeAccent ? "#B85C70" : "#302326"}
                 strokeWidth={
                   stroke.id === "stroke-dot"
                     ? 6.5
