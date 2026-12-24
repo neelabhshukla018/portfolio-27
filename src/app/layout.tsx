@@ -1,0 +1,135 @@
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Manrope, Caveat, JetBrains_Mono } from "next/font/google";
+import { SITE_CONFIG } from "@/lib/data";
+import "./globals.css";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#F5F3EE",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: {
+    default: "neelXdev",
+    template: "%s | Neelabh Shukla",
+  },
+  description:
+    "Personal portfolio of Neelabh Shukla — Full-Stack Developer building modern web applications, intelligent AI solutions, and designable real-world products. GSSoC '26 Top 1% Contributor (Rank 31).",
+  keywords: [
+    "Neelabh Shukla",
+    "Full-Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript",
+    "AI Solutions",
+    "GSSoC 26",
+    "browser-use",
+    "Portfolio",
+  ],
+  authors: [{ name: "Neelabh Shukla", url: SITE_CONFIG.githubUrl }],
+  creator: "Neelabh Shukla",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_CONFIG.siteUrl,
+    title: "Neelabh Shukla — Full-Stack Developer",
+    description: SITE_CONFIG.tagline,
+    siteName: "Neelabh Shukla Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Neelabh Shukla — Full-Stack Developer",
+    description: SITE_CONFIG.tagline,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: SITE_CONFIG.siteUrl,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE_CONFIG.name,
+    jobTitle: SITE_CONFIG.role,
+    description: SITE_CONFIG.description,
+    email: `mailto:${SITE_CONFIG.email}`,
+    url: SITE_CONFIG.siteUrl,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lucknow",
+      addressRegion: "UP",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Shri Ramswaroop Memorial University",
+    },
+    sameAs: [
+      SITE_CONFIG.githubUrl,
+      SITE_CONFIG.linkedinUrl,
+      SITE_CONFIG.leetcodeUrl,
+    ],
+  };
+
+  return (
+    <html
+      lang="en"
+      className={`${playfair.variable} ${manrope.variable} ${caveat.variable} ${jetbrains.variable}`}
+    >
+      <body className="bg-background text-foreground font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-foreground focus:text-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}

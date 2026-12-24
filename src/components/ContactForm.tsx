@@ -1,0 +1,311 @@
+"use client";
+
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  Send,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/lib/data";
+import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
+import { SectionHeader } from "@/components/SectionHeader";
+import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+
+type SubmitStatus =
+  | { kind: "idle" }
+  | { kind: "success"; message: string }
+  | { kind: "error"; message: string };
+
+export function ContactForm() {
+  const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+      website: "",
+    },
+  });
+
+  const onSubmit = async (values: ContactFormValues) => {
+    setStatus({ kind: "idle" });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setStatus({
+          kind: "error",
+          message:
+            data.error ||
+            "Could not send your message right now. Please email me directly.",
+        });
+        return;
+      }
+
+      setStatus({
+        kind: "success",
+        message:
+          data.message ||
+          "Thank you! Your message has been sent. I'll reply soon.",
+      });
+      reset();
+    } catch {
+      setStatus({
+        kind: "error",
+        message:
+          "Network error while sending your message. Please try again or email me directly.",
+      });
+    }
+  };
+
+  return (
+    <section
+      id="contact"
+      aria-label="Contact Neelabh Shukla"
+      className="border-t border-border/80 bg-surface py-20 md:py-28"
+    >
+      <div className="studio-container">
+        <SectionHeader
+          index="08"
+          eyebrow="Contact"
+          title="Start a conversation"
+          handNote="say hello"
+        />
+
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Editorial CTA & Direct Links */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <p className="font-hand text-accent text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.08] font-semibold">
+                Let&apos;s build something meaningful together.
+              </p>
+
+              <p className="mt-5 max-w-md text-base leading-relaxed text-text-secondary">
+                Whether you have a product idea, internship opportunity, open-source collaboration, or just want to talk engineering — my inbox is open.
+              </p>
+
+              <div className="mt-8 space-y-4">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="group flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3.5 transition-colors hover:border-accent"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-accent" />
+                    <span className="truncate font-mono text-xs text-foreground sm:text-[13px]">
+                      {SITE_CONFIG.email}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-10 border-t border-border/80 pt-6">
+              <div className="mb-3 font-mono text-[10px] tracking-[0.16em] text-text-muted uppercase">
+                Elsewhere on the web
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={SITE_CONFIG.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <GitHubMark className="h-4 w-4" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <LinkedInMark className="h-4 w-4" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <LeetCodeMark className="h-4 w-4" />
+                  <span>LeetCode</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Validated Resend Contact Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="rounded-2xl border border-border bg-background p-6 shadow-[0_18px_46px_rgba(37,37,37,0.04)] sm:p-8 md:p-9"
+            >
+              {/* Honeypot anti-spam trap (hidden from real users & screen readers) */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("website")}
+                />
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
+                  >
+                    Name <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Your name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
+                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-text-muted/80 transition-colors focus:border-accent focus:outline-none"
+                    {...register("name")}
+                  />
+                  {errors.name && (
+                    <p
+                      id="contact-name-error"
+                      role="alert"
+                      className="mt-1.5 text-xs text-[#A93F2B]"
+                    >
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
+                  >
+                    Email <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                    className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-text-muted/80 transition-colors focus:border-accent focus:outline-none"
+                    {...register("email")}
+                  />
+                  {errors.email && (
+                    <p
+                      id="contact-email-error"
+                      role="alert"
+                      className="mt-1.5 text-xs text-[#A93F2B]"
+                    >
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
+                >
+                  Message <span className="text-accent">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  placeholder="Tell me about your idea, project, or opportunity..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-foreground placeholder:text-text-muted/80 transition-colors focus:border-accent focus:outline-none"
+                  {...register("message")}
+                />
+                {errors.message && (
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="mt-1.5 text-xs text-[#A93F2B]"
+                  >
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Accessible status banner */}
+              {status.kind !== "idle" && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+                    status.kind === "success"
+                      ? "border-success/40 bg-success/10 text-[#2E4B33]"
+                      : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D]"
+                  }`}
+                >
+                  {status.kind === "success" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A93F2B]" />
+                  )}
+                  <span>{status.message}</span>
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(217,119,69,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
+
+                <span className="font-mono text-[11px] text-text-muted">
+                  Powered by Resend · Protected
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

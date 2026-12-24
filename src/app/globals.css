@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface-secondary: #EAE7E0;
+  --foreground: #252525;
+  --text-secondary: #66645F;
+  --text-muted: #96928A;
+  --accent: #D97745;
+  --accent-hover: #B85C32;
+  --border: #DEDAD1;
+  --dark-section: #20211F;
+  --dark-section-text: #F5F3EE;
+  --success: #65836A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-foreground: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+  --color-dark-section: var(--dark-section);
+  --color-dark-section-text: var(--dark-section-text);
+  --color-success: var(--success);
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(217, 119, 69, 0.22);
+  color: var(--foreground);
+}
+
+/* Subtle paper grain overlay — ultra-lightweight tactile editorial texture */
+.paper-grain {
+  background-image: radial-gradient(rgba(37, 37, 37, 0.045) 0.55px, transparent 0.55px);
+  background-size: 22px 22px;
+}
+
+/* Fine architectural drafting grid */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(222, 218, 209, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(222, 218, 209, 0.45) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Consistent max-width layout wrapper with room for the desktop left dock */
+.studio-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .studio-container {
+    padding-left: clamp(6rem, 8.5vw, 7.75rem);
+    padding-right: clamp(2.5rem, 5vw, 4.75rem);
+  }
+}
+
+/* Fluid typography helpers */
+.text-hero-name {
+  font-size: clamp(2.65rem, 6.4vw, 5.75rem);
+  line-height: 0.99;
+  letter-spacing: -0.025em;
+}
+
+.text-section-title {
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+/* Refined focus ring matching burnt-orange studio accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Subtle horizontal scroll container for heatmap on narrow phones */
+.heatmap-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.heatmap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.heatmap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.heatmap-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 9999px;
+}
+
+/* Safe area padding for mobile bottom dock */
+.pb-dock-safe {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .pb-dock-safe {
+    padding-bottom: 0;
+  }
+}
+
+/* Custom animated underline hover */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
