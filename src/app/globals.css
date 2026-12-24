@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #F8F0ED;
   --surface: #FFF9F6;
@@ -15,6 +17,23 @@
   --dark-section: #302326;
   --dark-section-text: #FFF9F6;
   --success: #71836D;
+}
+
+html.dark {
+  --background: #171214;
+  --surface: #211A1D;
+  --surface-secondary: #2C2226;
+  --foreground: #F6ECEA;
+  --secondary: #C3B0B5;
+  --text-secondary: #C3B0B5;
+  --text-muted: #937E84;
+  --accent: #D67589;
+  --accent-hover: #E28B9D;
+  --accent-soft: #4B2C34;
+  --border: #382B30;
+  --dark-section: #120E10;
+  --dark-section-text: #F6ECEA;
+  --success: #86A381;
 }
 
 @theme inline {
@@ -79,6 +98,16 @@ body {
     linear-gradient(to right, rgba(232, 213, 211, 0.58) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(232, 213, 211, 0.58) 1px, transparent 1px);
   background-size: 72px 72px;
+}
+
+html.dark .editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 236, 234, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 236, 234, 0.06) 1px, transparent 1px);
+}
+
+html.dark .paper-grain {
+  background-image: radial-gradient(rgba(246, 236, 234, 0.045) 0.55px, transparent 0.55px);
 }
 
 /* Consistent max-width layout wrapper with room for the desktop left dock */
@@ -175,26 +204,23 @@ body {
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0%, 0, 0);
   }
 }
 
 .marquee-fade-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
 }
 
 .marquee-track-ltr {
@@ -216,4 +242,19 @@ body {
     animation: none;
     transform: none;
   }
+}
+
+/* Smooth circular wipe transition for dark/light mode toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }

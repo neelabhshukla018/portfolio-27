@@ -236,7 +236,7 @@ export function ContactForm() {
                     <p
                       id="contact-name-error"
                       role="alert"
-                      className="mt-1.5 text-xs text-[#A93F2B]"
+                      className="mt-1.5 text-xs text-[#A93F2B] dark:text-[#F09A89]"
                     >
                       {errors.name.message}
                     </p>
@@ -264,7 +264,7 @@ export function ContactForm() {
                     <p
                       id="contact-email-error"
                       role="alert"
-                      className="mt-1.5 text-xs text-[#A93F2B]"
+                      className="mt-1.5 text-xs text-[#A93F2B] dark:text-[#F09A89]"
                     >
                       {errors.email.message}
                     </p>
@@ -332,14 +332,14 @@ export function ContactForm() {
                   role="status"
                   aria-live="polite"
                   className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${status.kind === "success"
-                    ? "border-success/40 bg-success/10 text-[#2E4B33]"
-                    : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D]"
+                    ? "border-success/40 bg-success/10 text-[#2E4B33] dark:text-[#A9CBA7]"
+                    : "border-[#C75A44]/40 bg-[#C75A44]/10 text-[#7E2D1D] dark:text-[#F4ADA0]"
                     }`}
                 >
                   {status.kind === "success" ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                   ) : (
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A93F2B]" />
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A93F2B] dark:text-[#F09A89]" />
                   )}
                   <span>{status.message}</span>
                 </div>

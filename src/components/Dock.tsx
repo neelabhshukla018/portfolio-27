@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Home, User, GraduationCap, Layers, FolderKanban, Mail } from "lucide-react";
+import { Home, User, GraduationCap, Layers, FolderKanban, Mail, Moon, Sun } from "lucide-react";
 import { NAV_ITEMS, type NavSectionId } from "@/lib/data";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -96,10 +97,119 @@ function DesktopDockIcon({
   );
 }
 
+function buildInkBlotPolygon(
+  cx: number,
+  cy: number,
+  radius: number,
+  phase: number,
+  wobble: number,
+  points = 56
+): string {
+  const coords: string[] = [];
+  for (let i = 0; i < points; i++) {
+    const angle = (i / points) * Math.PI * 2;
+    const wave =
+      1 +
+      wobble *
+        (0.48 * Math.sin(5 * angle + phase) +
+          0.32 * Math.cos(9 * angle - phase * 1.4) +
+          0.2 * Math.sin(13 * angle + phase * 0.7));
+    const r = Math.max(0, radius * wave);
+    const px = (cx + Math.cos(angle) * r).toFixed(1);
+    const py = (cy + Math.sin(angle) * r).toFixed(1);
+    coords.push(`${px}px ${py}px`);
+  }
+  return `polygon(${coords.join(", ")})`;
+}
+
 export function Dock() {
   const activeSection = useActiveSection();
   const reducedMotion = useReducedMotion();
   const mouseY = useMotionValue(Infinity);
+  const [isDark, setIsDark] = useState(false);
+  const [themeTooltip, setThemeTooltip] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const nextDark = !document.documentElement.classList.contains("dark");
+    const applyTheme = () => {
+      flushSync(() => {
+        document.documentElement.classList.toggle("dark", nextDark);
+        setIsDark(nextDark);
+      });
+      try {
+        localStorage.setItem("theme", nextDark ? "dark" : "light");
+      } catch {
+        // Ignore storage errors in private browsing modes
+      }
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+      };
+    };
+
+    if (!doc.startViewTransition || reducedMotion) {
+      applyTheme();
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const keyframes: Keyframe[] = [
+      {
+        clipPath: buildInkBlotPolygon(x, y, 0, 0, 0.16),
+        opacity: 0.9,
+        offset: 0,
+      },
+      {
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.14, 0.45, 0.18),
+        opacity: 1,
+        offset: 0.18,
+      },
+      {
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.34, 0.95, 0.16),
+        offset: 0.38,
+      },
+      {
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.62, 1.45, 0.13),
+        offset: 0.6,
+      },
+      {
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 0.94, 1.95, 0.09),
+        offset: 0.82,
+      },
+      {
+        clipPath: buildInkBlotPolygon(x, y, endRadius * 1.28, 2.35, 0.05),
+        offset: 1,
+      },
+    ];
+
+    const transition = doc.startViewTransition(applyTheme);
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(keyframes, {
+          duration: 2400,
+          easing: "cubic-bezier(0.45, 0, 0.2, 1)",
+          fill: "both",
+          pseudoElement: "::view-transition-new(root)",
+        });
+      })
+      .catch(() => {
+        // Gracefully ignore interrupted view transitions
+      });
+  };
 
   const handleNavigate = (id: NavSectionId) => {
     const el = document.getElementById(id);
@@ -119,21 +229,6 @@ export function Dock() {
         onMouseLeave={() => mouseY.set(Infinity)}
         className="fixed top-1/2 left-5 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-2xl border border-border bg-surface/92 p-2 shadow-[0_14px_38px_rgba(37,37,37,0.08)] backdrop-blur-md lg:flex"
       >
-        {/* Subtle monogram crest at top of dock */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigate("home");
-          }}
-          aria-label="Neelabh Shukla — Back to top"
-          className="mb-1 flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 bg-background font-serif text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
-        >
-          N<span className="text-accent">.</span>
-        </a>
-
-        <div className="bg-border/80 mb-1 h-px w-6" aria-hidden="true" />
-
         {NAV_ITEMS.map((item) => (
           <DesktopDockIcon
             key={item.id}
@@ -145,6 +240,47 @@ export function Dock() {
             reducedMotion={reducedMotion}
           />
         ))}
+
+        <div className="bg-border/80 mt-1 h-px w-6" aria-hidden="true" />
+
+        {/* Dark / Light mode toggle */}
+        <div className="relative flex items-center">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            onMouseEnter={() => setThemeTooltip(true)}
+            onMouseLeave={() => setThemeTooltip(false)}
+            onFocus={() => setThemeTooltip(true)}
+            onBlur={() => setThemeTooltip(false)}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-border/80 bg-background text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
+          >
+            <motion.span
+              key={isDark ? "sun-desktop" : "moon-desktop"}
+              initial={reducedMotion ? false : { rotate: -90, scale: 0.5, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center justify-center"
+            >
+              {isDark ? (
+                <Sun className="h-[18px] w-[18px] stroke-[1.75]" />
+              ) : (
+                <Moon className="h-[18px] w-[18px] stroke-[1.75]" />
+              )}
+            </motion.span>
+          </button>
+
+          <span
+            role="tooltip"
+            className={cn(
+              "pointer-events-none absolute left-[calc(100%+16px)] whitespace-nowrap rounded-lg border border-border bg-foreground px-2.5 py-1 font-mono text-[11px] tracking-[0.08em] text-background shadow-md transition-all duration-200",
+              themeTooltip ? "translate-x-0 opacity-100" : "-translate-x-1.5 opacity-0"
+            )}
+          >
+            {isDark ? "Light mode" : "Dark mode"}
+          </span>
+        </div>
       </nav>
 
       {/* Mobile & Tablet — Floating Bottom Dock */}
@@ -177,6 +313,29 @@ export function Dock() {
               </button>
             );
           })}
+
+          <div className="bg-border/80 mx-0.5 h-6 w-px shrink-0" aria-hidden="true" />
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="flex min-h-[46px] shrink-0 items-center justify-center rounded-xl px-2.5 text-foreground transition-colors duration-200 hover:bg-surface-secondary/70 hover:text-accent active:scale-95"
+          >
+            <motion.span
+              key={isDark ? "sun-mobile" : "moon-mobile"}
+              initial={reducedMotion ? false : { rotate: -90, scale: 0.5, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center justify-center"
+            >
+              {isDark ? (
+                <Sun className="h-[18px] w-[18px] stroke-[1.8]" />
+              ) : (
+                <Moon className="h-[18px] w-[18px] stroke-[1.8]" />
+              )}
+            </motion.span>
+          </button>
         </div>
       </nav>
     </>

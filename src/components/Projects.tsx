@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 
 const CARD_TONES = [
   "bg-surface border-border/95",
-  "bg-[#FDF3F0] border-[#E4C9C5]",
-  "bg-[#FAF0EC] border-[#DEC1BD]",
+  "bg-[#FDF3F0] border-[#E4C9C5] dark:bg-[#261D20] dark:border-[#423237]",
+  "bg-[#FAF0EC] border-[#DEC1BD] dark:bg-[#2A2024] dark:border-[#47353B]",
   "bg-surface border-border/95",
 ] as const;
 
@@ -41,7 +41,10 @@ function TechLogoChip({ item }: { item: TechItem }) {
             loading="lazy"
             decoding="async"
             onError={() => setImgError(true)}
-            className="h-full w-full object-contain"
+            className={cn(
+              "h-full w-full object-contain",
+              item.invertOnDark && "dark:invert"
+            )}
           />
         ) : (
           <Code2 className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -112,7 +115,7 @@ function StackedProjectCard({
           <motion.div
             aria-hidden="true"
             style={{ opacity: shadeOpacity }}
-            className="pointer-events-none absolute inset-0 z-20 rounded-3xl bg-[#302326]"
+            className="pointer-events-none absolute inset-0 z-20 rounded-3xl bg-[#302326] dark:bg-black"
           />
         )}
 

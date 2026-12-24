@@ -20,6 +20,10 @@ export function About() {
           transition: { duration: 0.65, delay, ease: EDITORIAL_EASE },
         };
 
+  const leadParagraph = ABOUT_CONTENT.paragraphs[0];
+  const rolePhrase = "Full-Stack Developer";
+  const roleIndex = leadParagraph.indexOf(rolePhrase);
+
   return (
     <section
       id="about"
@@ -38,7 +42,17 @@ export function About() {
           {/* Primary editorial statement */}
           <motion.div {...reveal(0.05)} className="lg:col-span-7">
             <p className="font-serif text-[clamp(1.45rem,2.6vw,2.15rem)] leading-[1.35] font-normal text-foreground">
-              {ABOUT_CONTENT.paragraphs[0]}
+              {roleIndex !== -1 ? (
+                <>
+                  {leadParagraph.slice(0, roleIndex)}
+                  <span className="font-hand text-[1.28em] leading-[0.95] font-semibold text-accent">
+                    {rolePhrase}
+                  </span>
+                  {leadParagraph.slice(roleIndex + rolePhrase.length)}
+                </>
+              ) : (
+                leadParagraph
+              )}
             </p>
 
             <div className="mt-8 space-y-5 border-l-2 border-accent/65 pl-6">

@@ -2,7 +2,8 @@ export type CustomTechIconId =
   | "rest-api"
   | "generative-ai"
   | "agentic-ai"
-  | "antigravity";
+  | "antigravity"
+  | "aws";
 
 export interface TechItem {
   id: string;
@@ -13,6 +14,8 @@ export interface TechItem {
   customIcon?: CustomTechIconId;
   /** Optional subtle width tweak for wide wordmarks (e.g. AWS, npm). */
   wide?: boolean;
+  /** Invert black monochrome icons in dark mode so they remain crisp. */
+  invertOnDark?: boolean;
 }
 
 export interface TechCategory {
@@ -54,7 +57,7 @@ export const TECH_STACK_ROWS: TechCategory[] = [
       { id: "html5", name: "HTML5", iconUrl: `${DEVICON}/html5/html5-original.svg` },
       { id: "css3", name: "CSS3", iconUrl: `${DEVICON}/css3/css3-original.svg` },
       { id: "react", name: "React", iconUrl: `${DEVICON}/react/react-original.svg` },
-      { id: "nextjs", name: "Next.js", iconUrl: `${DEVICON}/nextjs/nextjs-original.svg` },
+      { id: "nextjs", name: "Next.js", iconUrl: `${DEVICON}/nextjs/nextjs-original.svg`, invertOnDark: true },
       { id: "tailwindcss", name: "Tailwind CSS", iconUrl: `${DEVICON}/tailwindcss/tailwindcss-original.svg` },
       { id: "bootstrap", name: "Bootstrap", iconUrl: `${DEVICON}/bootstrap/bootstrap-original.svg` },
       { id: "shopify", name: "Shopify Liquid", iconUrl: `${SIMPLE}/shopify/7AB55C` },
@@ -68,11 +71,11 @@ export const TECH_STACK_ROWS: TechCategory[] = [
     repeatPerHalf: 3,
     items: [
       { id: "nodejs", name: "Node.js", iconUrl: `${DEVICON}/nodejs/nodejs-original.svg` },
-      { id: "express", name: "Express.js", iconUrl: `${DEVICON}/express/express-original.svg` },
+      { id: "express", name: "Express.js", iconUrl: `${DEVICON}/express/express-original.svg`, invertOnDark: true },
       { id: "fastapi", name: "FastAPI", iconUrl: `${DEVICON}/fastapi/fastapi-original.svg` },
       { id: "rest-api", name: "REST API", customIcon: "rest-api" },
       { id: "cloudinary", name: "Cloudinary", iconUrl: `${SIMPLE}/cloudinary/3448C5` },
-      { id: "socketio", name: "Socket.IO", iconUrl: `${DEVICON}/socketio/socketio-original.svg` },
+      { id: "socketio", name: "Socket.IO", iconUrl: `${DEVICON}/socketio/socketio-original.svg`, invertOnDark: true },
     ],
   },
   {
@@ -86,7 +89,7 @@ export const TECH_STACK_ROWS: TechCategory[] = [
       { id: "postgresql", name: "PostgreSQL", iconUrl: `${DEVICON}/postgresql/postgresql-original.svg` },
       { id: "redis", name: "Redis", iconUrl: `${DEVICON}/redis/redis-original.svg` },
       { id: "mysql", name: "MySQL", iconUrl: `${DEVICON}/mysql/mysql-original.svg` },
-      { id: "prisma", name: "Prisma", iconUrl: `${DEVICON}/prisma/prisma-original.svg` },
+      { id: "prisma", name: "Prisma", iconUrl: `${DEVICON}/prisma/prisma-original.svg`, invertOnDark: true },
       { id: "neon", name: "Neon", iconUrl: `${SIMPLE}/neon/00E599` },
     ],
   },
@@ -112,10 +115,10 @@ export const TECH_STACK_ROWS: TechCategory[] = [
       {
         id: "aws",
         name: "AWS",
-        iconUrl: `${DEVICON}/amazonwebservices/amazonwebservices-original-wordmark.svg`,
+        customIcon: "aws",
         wide: true,
       },
-      { id: "vercel", name: "Vercel", iconUrl: `${DEVICON}/vercel/vercel-original.svg` },
+      { id: "vercel", name: "Vercel", iconUrl: `${DEVICON}/vercel/vercel-original.svg`, invertOnDark: true },
       { id: "netlify", name: "Netlify", iconUrl: `${DEVICON}/netlify/netlify-original.svg` },
       { id: "render", name: "Render", iconUrl: `${SIMPLE}/render/46E3B7` },
       { id: "cloudflare", name: "Cloudflare", iconUrl: `${DEVICON}/cloudflare/cloudflare-original.svg` },
@@ -130,7 +133,7 @@ export const TECH_STACK_ROWS: TechCategory[] = [
     repeatPerHalf: 2,
     items: [
       { id: "git", name: "Git", iconUrl: `${DEVICON}/git/git-original.svg` },
-      { id: "github", name: "GitHub", iconUrl: `${DEVICON}/github/github-original.svg` },
+      { id: "github", name: "GitHub", iconUrl: `${DEVICON}/github/github-original.svg`, invertOnDark: true },
       { id: "vscode", name: "VS Code", iconUrl: `${DEVICON}/vscode/vscode-original.svg` },
       { id: "figma", name: "Figma", iconUrl: `${DEVICON}/figma/figma-original.svg` },
       { id: "canva", name: "Canva", iconUrl: `${DEVICON}/canva/canva-original.svg` },

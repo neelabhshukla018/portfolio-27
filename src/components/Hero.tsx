@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
@@ -12,8 +12,6 @@ import {
   GitHubMark,
   LinkedInMark,
   LeetCodeMark,
-  InstagramMark,
-  XMark,
 } from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -33,8 +31,44 @@ const TOP_QUOTE_WORDS = [
   "achieve",
 ] as const;
 
+const MONTHS = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+] as const;
+
+function formatLiveDateTime(now: Date) {
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const mon = MONTHS[now.getMonth()];
+  const year = now.getFullYear();
+  return {
+    time: `${hh}:${mm}:${ss}`,
+    date: `${day} ${mon}-${year}`,
+  };
+}
+
 export function Hero() {
   const reducedMotion = useReducedMotion();
+  const [liveClock, setLiveClock] = useState<{ time: string; date: string } | null>(null);
+
+  useEffect(() => {
+    const update = () => setLiveClock(formatLiveDateTime(new Date()));
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const enterProps = (delay: number) =>
     reducedMotion
@@ -89,6 +123,22 @@ export function Hero() {
               </motion.span>
             ))}
           </p>
+
+          <motion.div
+            {...enterProps(0.14)}
+            aria-label="Current local time and date"
+            className="inline-flex shrink-0 items-baseline gap-4 font-sans text-base tracking-[0.01em] text-foreground tabular-nums sm:gap-5 sm:text-lg lg:text-[1.15rem]"
+          >
+            <span className="font-medium">
+              {liveClock ? liveClock.time : "--:--:--"}
+            </span>
+            <span className="text-accent/70 font-light" aria-hidden="true">
+              /
+            </span>
+            <span className="font-normal text-text-secondary">
+              {liveClock ? liveClock.date : ""}
+            </span>
+          </motion.div>
 
           <motion.a
             href="/resume/Neelabh%27s_Resume.pdf"
@@ -161,8 +211,8 @@ export function Hero() {
               {...enterProps(0.2)}
               className="mt-5 flex flex-wrap items-center gap-3"
             >
-              <span className="bg-foreground inline-block h-px w-8" aria-hidden="true" />
-              <span className="font-mono text-xs font-medium tracking-[0.18em] text-foreground uppercase sm:text-[13px]">
+              <span className="bg-foreground inline-block h-[1.5px] w-8" aria-hidden="true" />
+              <span className="font-serif text-lg font-bold italic tracking-[-0.01em] text-foreground sm:text-xl">
                 {SITE_CONFIG.role}
               </span>
               <span className="text-border hidden sm:inline" aria-hidden="true">
@@ -242,26 +292,6 @@ export function Hero() {
               >
                 <LeetCodeMark className="h-4 w-4" />
                 <span>LeetCode</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-              <a
-                href={SITE_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
-              >
-                <InstagramMark className="h-4 w-4" />
-                <span>Instagram</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-              <a
-                href={SITE_CONFIG.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
-              >
-                <XMark className="h-4 w-4" />
-                <span>X</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
               </a>
             </motion.div>

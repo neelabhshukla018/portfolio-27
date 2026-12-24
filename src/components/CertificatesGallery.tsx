@@ -102,7 +102,7 @@ function PhotoFrame({
       </div>
 
       {/* Museum plaque beneath frame */}
-      <figcaption className="mt-4 flex max-w-[94%] flex-col items-center rounded-sm border border-[#D9C4BC] bg-gradient-to-b from-[#FFF9F6] to-[#F5EAE5] px-4 py-2 text-center shadow-[0_6px_14px_-8px_rgba(48,35,38,0.2),inset_0_1px_0_rgba(255,255,255,0.9)]">
+      <figcaption className="mt-4 flex max-w-[94%] flex-col items-center rounded-sm border border-[#D9C4BC] bg-gradient-to-b from-[#FFF9F6] to-[#F5EAE5] px-4 py-2 text-center shadow-[0_6px_14px_-8px_rgba(48,35,38,0.2),inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-border dark:from-[#2A2124] dark:to-[#1F181B] dark:shadow-[0_6px_14px_-8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)]">
         <div className="flex w-full items-center justify-between gap-3">
           <span
             aria-hidden="true"

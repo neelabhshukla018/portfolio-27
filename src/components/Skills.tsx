@@ -38,7 +38,8 @@ function TechPill({ item }: { item: TechItem }) {
             onError={() => setImgError(true)}
             className={cn(
               "object-contain",
-              item.wide ? "h-6 w-auto max-w-full sm:h-7" : "h-7 w-7 sm:h-8 sm:w-8"
+              item.wide ? "h-6 w-auto max-w-full sm:h-7" : "h-7 w-7 sm:h-8 sm:w-8",
+              item.invertOnDark && "dark:invert"
             )}
           />
         ) : (
