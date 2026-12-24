@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
 import { EXPERIENCE_ITEMS } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -42,7 +42,19 @@ export function Experience() {
               {/* Left Metadata Column */}
               <div className="md:col-span-4">
                 <h3 className="font-serif text-2xl font-medium text-foreground">
-                  {item.company}
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-baseline gap-1.5 transition-colors hover:text-accent"
+                    >
+                      <span>{item.company}</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5 text-accent/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  ) : (
+                    item.company
+                  )}
                 </h3>
 
                 <div className="mt-3 flex flex-col gap-1.5 text-sm text-text-secondary">

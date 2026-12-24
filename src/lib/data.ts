@@ -1,6 +1,7 @@
 export interface ExperienceItem {
   id: string;
   company: string;
+  url?: string;
   location: string;
   role: string;
   duration: string;
@@ -92,6 +93,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "sira-fabrics",
     company: "Sira Fabrics Pvt. Limited",
+    url: "https://lyvn.in/",
     location: "Remote",
     role: "Shopify Developer Intern",
     duration: "July 2026 – October 2026",
@@ -104,6 +106,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "iitiancraft",
     company: "IITianCraft",
+    url: "https://iitiancraft.com/",
     location: "Remote",
     role: "Web Developer Intern",
     duration: "June 2026 – November 2026",
