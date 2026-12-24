@@ -212,8 +212,8 @@ export const PROJECTS: ProjectItem[] = [
       "Turns raw follower activity into clear, actionable brand intelligence through an AI pipeline.",
     ],
     techIds: ["react", "fastapi", "python", "tailwindcss", "generative-ai"],
-    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with SocialInt repo URL
-    liveUrl: "", // TODO: add SocialInt live preview URL
+    githubUrl: "https://github.com/neelabhshukla018/Socialint",
+    liveUrl: "https://sociallint.netlify.app/",
   },
   {
     id: "despire",
@@ -228,8 +228,8 @@ export const PROJECTS: ProjectItem[] = [
       "Designed for creators with a clean dark editorial interface and smooth publishing flow.",
     ],
     techIds: ["nextjs", "typescript", "tailwindcss", "mongodb", "generative-ai"],
-    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with DeSpire repo URL
-    liveUrl: "", // TODO: add DeSpire live preview URL
+    githubUrl: "https://github.com/neelabhshukla018/Despiree-_Blogs",
+    liveUrl: "https://despire-blogsmt.netlify.app/",
   },
   {
     id: "projx",
@@ -244,24 +244,24 @@ export const PROJECTS: ProjectItem[] = [
       "Crafted with a crisp monochrome design system focused on clarity and speed.",
     ],
     techIds: ["react", "typescript", "nodejs", "express", "postgresql", "tailwindcss"],
-    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with ProjX repo URL
-    liveUrl: "", // TODO: add ProjX live preview URL
+    githubUrl: "https://github.com/neelabhshukla018/ProjX",
+    liveUrl: "http://13.54.148.154/",
   },
   {
     id: "sstechnology",
     index: "04",
     name: "SS Technology",
-    category: "Web Platform · Lab & Industrial Systems",
-    handTag: "built for a real business",
+    category: "Client Project · Lab & Industrial Systems",
+    handTag: "built for a real client",
     image: "/projects/sstechnology.png",
     keyPoints: [
-      "Digital storefront for electrical lab equipment, training systems, and workshop solutions.",
-      "Highlights ISO 9001:2015 compliance, DGT/NCVT alignment, and GeM verified seller credentials.",
-      "Streams customer inquiries directly with clear product discovery and quote request flows.",
+      "Built for a client supplying electrical lab and training equipment.",
+      "Showcases ISO, DGT/NCVT, and GeM verified credentials.",
+      "Includes product discovery and direct quote inquiry flows.",
     ],
     techIds: ["react", "tailwindcss", "nodejs", "rest-api", "vercel"],
-    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with SS Technology repo URL
-    liveUrl: "", // TODO: add SS Technology live preview URL
+    githubUrl: "https://github.com/neelabhshukla018/vinaytechno",
+    liveUrl: "https://www.sstechlab.in/",
   },
 ];
 

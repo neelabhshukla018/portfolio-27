@@ -23,11 +23,11 @@ function TechLogoChip({ item }: { item: TechItem }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <li className="inline-flex items-center gap-2 rounded-full border border-border/90 bg-background/90 px-3 py-1.5 shadow-[0_2px_8px_rgba(48,35,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-surface hover:shadow-[0_8px_18px_rgba(48,35,38,0.06)]">
+    <li className="inline-flex items-center gap-2 rounded-full border border-border/90 bg-background/90 px-3.5 py-1.5 shadow-[0_2px_8px_rgba(48,35,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-surface hover:shadow-[0_8px_18px_rgba(48,35,38,0.06)]">
       <span
         className={cn(
-          "flex h-4 shrink-0 items-center justify-center sm:h-[18px]",
-          item.wide ? "w-6" : "w-4 sm:w-[18px]"
+          "flex h-5 shrink-0 items-center justify-center sm:h-[22px]",
+          item.wide ? "w-8 sm:w-9" : "w-5 sm:w-[22px]"
         )}
       >
         {item.customIcon ? (
@@ -36,8 +36,8 @@ function TechLogoChip({ item }: { item: TechItem }) {
           <img
             src={item.iconUrl}
             alt=""
-            width={item.wide ? 24 : 18}
-            height={18}
+            width={item.wide ? 36 : 22}
+            height={22}
             loading="lazy"
             decoding="async"
             onError={() => setImgError(true)}
@@ -47,7 +47,7 @@ function TechLogoChip({ item }: { item: TechItem }) {
           <Code2 className="h-4 w-4 text-accent" aria-hidden="true" />
         )}
       </span>
-      <span className="whitespace-nowrap font-sans text-xs font-medium tracking-[0.005em] text-foreground">
+      <span className="whitespace-nowrap font-sans text-xs font-medium tracking-[0.005em] text-foreground sm:text-[13px]">
         {item.name}
       </span>
     </li>
@@ -119,9 +119,6 @@ function StackedProjectCard({
         {/* 1. Stylish Heading with Project Name */}
         <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-border/75 pb-3.5 sm:mb-5 sm:pb-4">
           <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5">
-            <span className="font-serif text-2xl font-medium italic text-accent sm:text-[1.75rem]">
-              {project.index}.
-            </span>
             <h3 className="font-serif text-[1.95rem] leading-[1.02] font-semibold italic tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover:text-accent-hover sm:text-[2.45rem] lg:text-[2.75rem]">
               {project.name}
             </h3>
