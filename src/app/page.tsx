@@ -8,14 +8,13 @@ import { Projects } from "@/components/Projects";
 import { Achievements } from "@/components/Achievements";
 import { StatsSection } from "@/components/StatsSection";
 import { ContactForm } from "@/components/ContactForm";
-import { Footer } from "@/components/Footer";
 import { AlternatingSlideReveal } from "@/components/AlternatingSlideReveal";
 
 export default function HomePage() {
   return (
     <>
       <Dock />
-      <main id="main-content" className="relative">
+      <main id="main-content" className="pb-dock-safe relative">
         <Hero />
         <AlternatingSlideReveal direction="left">
           <About />
@@ -42,9 +41,6 @@ export default function HomePage() {
           <ContactForm />
         </AlternatingSlideReveal>
       </main>
-      <AlternatingSlideReveal direction="left">
-        <Footer />
-      </AlternatingSlideReveal>
     </>
   );
 }
