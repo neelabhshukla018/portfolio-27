@@ -241,7 +241,7 @@ export function StatsSection() {
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-accent">
-                    <LeetCodeMark className="h-5 w-5" />
+                    <LeetCodeMark className="h-5 w-5" inverted />
                   </div>
                   <div>
                     <h3 className="font-sans text-lg font-semibold text-dark-section-text">

@@ -363,7 +363,7 @@ export function Projects() {
                         : "text-foreground hover:text-accent"
                     )}
                   >
-                    <GitHubMark className="h-3.5 w-3.5" />
+                    <GitHubMark className="h-3.5 w-3.5" inverted={isDark} />
                     <span>GitHub</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>

@@ -2,13 +2,44 @@ import React from "react";
 
 interface SocialIconProps {
   className?: string;
+  /** Use light strokes/fills when rendered on a dark background. */
+  inverted?: boolean;
 }
 
-export function GitHubMark({ className }: SocialIconProps) {
+/** Official full-color Google Gmail SVG logo */
+export function GmailMark({ className }: SocialIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="#4285F4"
+        d="M2.25 19.5h3.25V11.2L1 7.8v10.45c0 .69.56 1.25 1.25 1.25Z"
+      />
+      <path
+        fill="#34A853"
+        d="M18.5 19.5h3.25c.69 0 1.25-.56 1.25-1.25V7.8l-4.5 3.4v8.3Z"
+      />
+      <path
+        fill="#FBBC04"
+        d="M18.5 5.25v5.95L23 7.8V6.12c0-1.55-1.77-2.43-3.01-1.5l-1.49.63Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M5.5 11.2V5.25L12 10.12l6.5-4.87v5.95L12 16.08 5.5 11.2Z"
+      />
+      <path
+        fill="#C5221F"
+        d="M1 6.12V7.8l4.5 3.4V5.25l-1.49-.63C2.77 3.69 1 4.57 1 6.12Z"
+      />
+    </svg>
+  );
+}
+
+/** Official GitHub Octocat SVG mark */
+export function GitHubMark({ className, inverted = false }: SocialIconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill={inverted ? "#FFF9F6" : "#181717"}
       aria-hidden="true"
       className={className}
     >
@@ -17,28 +48,38 @@ export function GitHubMark({ className }: SocialIconProps) {
   );
 }
 
+/** Official full-color LinkedIn SVG logo */
 export function LinkedInMark({ className }: SocialIconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <rect width="24" height="24" rx="4" fill="#0A66C2" />
+      <path
+        fill="#FFFFFF"
+        d="M7.12 19.3H4.1V9.58h3.02v9.72ZM5.61 8.26a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Zm13.7 11.04h-3.01v-4.73c0-1.13-.02-2.58-1.57-2.58-1.57 0-1.81 1.23-1.81 2.5v4.81H9.9V9.58h2.89v1.33h.04c.4-.76 1.39-1.57 2.86-1.57 3.06 0 3.62 2.01 3.62 4.63v5.33Z"
+      />
     </svg>
   );
 }
 
-export function LeetCodeMark({ className }: SocialIconProps) {
+/** Official full-color LeetCode SVG logo */
+export function LeetCodeMark({ className, inverted = false }: SocialIconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M13.48 0a1.37 1.37 0 0 0-.96.4L7.11 5.83a1.37 1.37 0 0 0 1.94 1.94l5.4-5.41a1.37 1.37 0 0 0-.97-2.36Zm-3.17 7.12L4.2 13.23a4.35 4.35 0 0 0 0 6.15l.42.42a4.35 4.35 0 0 0 6.15 0l5.02-5.02a1.37 1.37 0 1 0-1.94-1.94l-5.02 5.02a1.6 1.6 0 0 1-2.27 0l-.42-.42a1.6 1.6 0 0 1 0-2.27l6.11-6.11a1.37 1.37 0 0 0-1.94-1.94ZM11.57 12.6a1.37 1.37 0 1 0 0 2.74h8.7a1.37 1.37 0 1 0 0-2.74h-8.7Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      {/* Gray center bar */}
+      <path
+        fill="#B3B3B3"
+        d="M11.57 12.6a1.37 1.37 0 1 0 0 2.74h8.7a1.37 1.37 0 1 0 0-2.74h-8.7Z"
+      />
+      {/* Amber/gold main body */}
+      <path
+        fill="#FFA116"
+        d="M16.1 17.57l-2.6 2.6c-.97.98-2.53.98-3.5 0L5.7 15.86a2.52 2.52 0 0 1 0-3.54l4.3-4.3a2.47 2.47 0 0 1 3.5 0l2.6 2.6c.53.54 1.4.54 1.94 0 .53-.53.53-1.4 0-1.94L15.44 6.1a5.22 5.22 0 0 0-7.38 0l-4.3 4.3a5.26 5.26 0 0 0 0 7.42l4.3 4.31a5.22 5.22 0 0 0 7.38 0l2.6-2.6a1.37 1.37 0 0 0-1.94-1.96Z"
+      />
+      {/* Top dark/white accent slash */}
+      <path
+        fill={inverted ? "#FFF9F6" : "#070706"}
+        d="M13.48.4a1.37 1.37 0 0 0-1.94 0L7.11 4.83a1.37 1.37 0 0 0 1.94 1.94l4.43-4.43a1.37 1.37 0 0 0 0-1.94Z"
+      />
     </svg>
   );
 }

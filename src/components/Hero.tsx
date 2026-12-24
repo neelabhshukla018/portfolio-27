@@ -2,12 +2,12 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { PenAnimator } from "@/components/PenAnimator";
 import { HeroImageShowcase } from "@/components/HeroImageShowcase";
-import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+import { GmailMark, GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const TOP_QUOTE_WORDS = [
@@ -197,7 +197,7 @@ export function Hero() {
                 href="#contact"
                 className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-foreground/20 bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/50"
               >
-                <Mail className="h-4 w-4 text-accent" />
+                <GmailMark className="h-4 w-4" />
                 <span>Let&apos;s Connect</span>
               </a>
             </motion.div>

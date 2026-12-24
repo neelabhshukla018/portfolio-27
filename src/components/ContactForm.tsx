@@ -8,13 +8,12 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Loader2,
-  Mail,
   Send,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
 import { SectionHeader } from "@/components/SectionHeader";
-import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
+import { GmailMark, GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
 
 type SubmitStatus =
   | { kind: "idle" }
@@ -109,7 +108,7 @@ export function ContactForm() {
                   className="group flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3.5 transition-colors hover:border-accent"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-accent" />
+                    <GmailMark className="h-4 w-4 shrink-0" />
                     <span className="truncate font-mono text-xs text-foreground sm:text-[13px]">
                       {SITE_CONFIG.email}
                     </span>
