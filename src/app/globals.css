@@ -169,3 +169,51 @@ body {
   transform: scaleX(1);
   transform-origin: left;
 }
+
+/* Seamless infinite left-to-right skills marquee */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: marquee-ltr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee-viewport:hover .marquee-track-ltr,
+.marquee-viewport:focus-within .marquee-track-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-ltr {
+    animation: none;
+    transform: none;
+  }
+}

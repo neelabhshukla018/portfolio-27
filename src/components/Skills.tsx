@@ -1,18 +1,145 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Code2, Cpu, Database, Sparkles, Users } from "lucide-react";
-import { SKILL_GROUPS, COMPLEMENTARY_SKILLS } from "@/lib/data";
+import { Code2 } from "lucide-react";
+import {
+  TECH_STACK_ROWS,
+  type TechCategory,
+  type TechItem,
+} from "@/lib/techStack";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
+import { CustomTechIcon } from "@/components/TechIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/utils";
 
-const GROUP_ICONS = {
-  languages: Code2,
-  web: Cpu,
-  cloud: Database,
-} as const;
+function TechPill({ item }: { item: TechItem }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="group/pill flex shrink-0 items-center gap-3 rounded-xl border border-border bg-surface px-4 py-2.5 shadow-[0_2px_10px_rgba(48,35,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/55 hover:shadow-[0_10px_24px_rgba(48,35,38,0.07)] sm:px-5 sm:py-3">
+      <div
+        className={cn(
+          "flex h-7 shrink-0 items-center justify-center transition-transform duration-200 group-hover/pill:scale-110 sm:h-8",
+          item.wide ? "w-11 sm:w-12" : "w-7 sm:w-8"
+        )}
+      >
+        {item.customIcon ? (
+          <CustomTechIcon id={item.customIcon} className="h-full w-full" />
+        ) : item.iconUrl && !imgError ? (
+          <img
+            src={item.iconUrl}
+            alt=""
+            width={item.wide ? 48 : 32}
+            height={32}
+            loading="eager"
+            decoding="async"
+            onError={() => setImgError(true)}
+            className={cn(
+              "object-contain",
+              item.wide ? "h-6 w-auto max-w-full sm:h-7" : "h-7 w-7 sm:h-8 sm:w-8"
+            )}
+          />
+        ) : (
+          <Code2 className="h-5 w-5 text-accent" aria-hidden="true" />
+        )}
+      </div>
+
+      <span className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-foreground sm:text-[0.9375rem]">
+        {item.name}
+      </span>
+    </div>
+  );
+}
+
+function TechMarqueeRow({
+  category,
+  rowIndex,
+  reducedMotion,
+}: {
+  category: TechCategory;
+  rowIndex: number;
+  reducedMotion: boolean;
+}) {
+  const repeatedItems = Array.from(
+    { length: category.repeatPerHalf },
+    (_, copyIdx) =>
+      category.items.map((item) => ({
+        item,
+        key: `${category.id}-${copyIdx}-${item.id}`,
+      }))
+  ).flat();
+
+  return (
+    <motion.div
+      initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.55,
+        delay: Math.min(rowIndex * 0.05, 0.25),
+        ease: EDITORIAL_EASE,
+      }}
+      className="py-5 first:pt-2 last:pb-2 sm:py-6"
+    >
+      {/* Category header line */}
+      <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-accent">
+            {category.index}
+          </span>
+          <h3 className="font-serif text-lg font-medium text-foreground sm:text-xl">
+            {category.label}
+          </h3>
+        </div>
+        <div className="hidden h-px flex-1 bg-border/75 sm:block" aria-hidden="true" />
+        <span className="shrink-0 font-mono text-[11px] tracking-[0.1em] text-text-muted uppercase">
+          {category.items.length} tools
+        </span>
+      </div>
+
+      {/* Reduced motion: clean static wrapped grid */}
+      {reducedMotion ? (
+        <ul className="flex flex-wrap gap-3 py-1.5" aria-label={category.label}>
+          {category.items.map((item) => (
+            <li key={item.id}>
+              <TechPill item={item} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        /* Infinite Left-to-Right Marquee Track */
+        <div className="marquee-viewport marquee-fade-mask relative -mx-1 overflow-hidden py-2">
+          <div
+            className="marquee-track-ltr"
+            style={{ animationDuration: `${category.durationSeconds}s` }}
+          >
+            {/* First half */}
+            <div
+              className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
+              aria-label={category.label}
+            >
+              {repeatedItems.map(({ item, key }) => (
+                <TechPill key={`a-${key}`} item={item} />
+              ))}
+            </div>
+
+            {/* Exact duplicate half for seamless -50% -> 0% left-to-right loop */}
+            <div
+              className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
+              aria-hidden="true"
+            >
+              {repeatedItems.map(({ item, key }) => (
+                <TechPill key={`b-${key}`} item={item} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </motion.div>
+  );
+}
 
 export function Skills() {
   const reducedMotion = useReducedMotion();
@@ -24,102 +151,30 @@ export function Skills() {
       className="border-t border-border/80 bg-background py-20 md:py-28"
     >
       <div className="studio-container">
-        <SectionHeader
-          index="04"
-          eyebrow="Skills"
-          title="Tools & craft"
-          handNote="stack & systems"
-          subtitle="Technologies I reach for to design, build, optimize, and ship dependable full-stack and AI-powered applications."
-        />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeader
+            index="04"
+            eyebrow="Skills"
+            title="Tools & craft"
+            handNote="stack & systems"
+            subtitle="Technologies I reach for to design, build, optimize, and ship dependable full-stack and AI-powered applications."
+            className="mb-8 md:mb-10"
+          />
 
-        {/* Primary 3-Column Skill Groups */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, idx) => {
-            const Icon =
-              GROUP_ICONS[group.id as keyof typeof GROUP_ICONS] ?? Code2;
-            return (
-              <motion.article
-                key={group.id}
-                initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
-                whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.08,
-                  ease: EDITORIAL_EASE,
-                }}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_18px_42px_rgba(37,37,37,0.06)] sm:p-7"
-              >
-                <div className="mb-5 flex items-center">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-background text-foreground transition-colors group-hover:border-accent/40 group-hover:text-accent">
-                    <Icon className="h-5 w-5 stroke-[1.75]" />
-                  </div>
-                </div>
-
-                <h3 className="font-serif text-xl font-medium text-foreground sm:text-[1.35rem]">
-                  {group.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-text-secondary">
-                  {group.subtitle}
-                </p>
-
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-xs text-foreground transition-all duration-200 hover:border-accent/55 hover:bg-accent/[0.08] hover:text-foreground"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </motion.article>
-            );
-          })}
+      
         </div>
 
-        {/* Complementary AI & Collaboration Strip (from Neelabh's resume details) */}
-        <motion.div
-          initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: EDITORIAL_EASE }}
-          className="mt-6 grid gap-5 md:grid-cols-2"
-        >
-          <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-secondary/55 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-              <Sparkles className="h-4 w-4 text-accent" />
-              <span>AI Workflows</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {COMPLEMENTARY_SKILLS.ai.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-text-secondary"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-secondary/55 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-              <Users className="h-4 w-4 text-accent" />
-              <span>Core Strengths</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {COMPLEMENTARY_SKILLS.soft.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-text-secondary"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        {/* Categorized Infinite Left-to-Right Technology Marquees */}
+        <div className="divide-y divide-border/70">
+          {TECH_STACK_ROWS.map((category, idx) => (
+            <TechMarqueeRow
+              key={category.id}
+              category={category}
+              rowIndex={idx}
+              reducedMotion={reducedMotion}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
