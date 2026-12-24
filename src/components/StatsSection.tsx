@@ -1,50 +1,137 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Award, Flame } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  ArrowUpRight,
+  CalendarCheck2,
+  Flame,
+  GitCommitHorizontal,
+  Trophy,
+} from "lucide-react";
 import { SITE_CONFIG } from "@/lib/data";
-import type { GitHubStatsResponse, GitHubContributionDay } from "@/lib/github";
-import type { LeetCodeStatsResponse } from "@/lib/leetcode";
+import type { GitHubContributionDay, GitHubStatsResponse } from "@/lib/github";
 import { SectionHeader } from "@/components/SectionHeader";
-import { GitHubMark, LeetCodeMark } from "@/components/SocialIcons";
+import { GitHubMark } from "@/components/SocialIcons";
 import { cn } from "@/lib/utils";
 
-const HEATMAP_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "bg-surface-secondary",
-  1: "bg-[#F1D9DD]",
-  2: "bg-[#E9C6CC]",
-  3: "bg-[#D18D9B]",
-  4: "bg-[#B85C70]",
+const HEATMAP_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
+  0: "bg-white/[0.07] hover:bg-white/[0.16]",
+  1: "bg-[#5E313D]",
+  2: "bg-[#8F4557]",
+  3: "bg-[#C46177]",
+  4: "bg-[#EE93A7] shadow-[0_0_8px_rgba(238,147,167,0.45)]",
 };
 
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+function formatShortDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return `${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+}
+
 function ContributionHeatmap({ days }: { days: GitHubContributionDay[] }) {
-  // Organize flat array into weeks of 7 days (columns)
-  const weeks: GitHubContributionDay[][] = [];
-  for (let i = 0; i < days.length; i += 7) {
-    weeks.push(days.slice(i, i + 7));
-  }
+  const { weeks, monthLabels } = useMemo(() => {
+    const grouped: GitHubContributionDay[][] = [];
+    for (let i = 0; i < days.length; i += 7) {
+      grouped.push(days.slice(i, i + 7));
+    }
+
+    const labels: Array<{ weekIndex: number; label: string }> = [];
+    let lastMonth = -1;
+
+    grouped.forEach((week, idx) => {
+      const first = week[0];
+      if (!first) return;
+      const month = new Date(`${first.date}T00:00:00Z`).getUTCMonth();
+      if (month !== lastMonth) {
+        if (idx === 0 || idx - (labels[labels.length - 1]?.weekIndex ?? -10) >= 3) {
+          labels.push({ weekIndex: idx, label: MONTH_NAMES[month] });
+          lastMonth = month;
+        }
+      }
+    });
+
+    return { weeks: grouped, monthLabels: labels };
+  }, [days]);
 
   return (
-    <div className="heatmap-scroll mt-5 pb-2">
-      <div
-        className="inline-flex gap-[3px]"
-        role="img"
-        aria-label={`GitHub contribution heatmap covering ${days.length} days`}
-      >
-        {weeks.map((week, wIdx) => (
-          <div key={wIdx} className="flex flex-col gap-[3px]">
-            {week.map((day) => (
-              <div
-                key={day.date}
-                title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-                className={cn(
-                  "h-[10px] w-[10px] rounded-[2px] transition-transform duration-150 hover:scale-125",
-                  HEATMAP_LEVEL_CLASSES[day.level]
-                )}
-              />
+    <div className="heatmap-scroll w-full pb-2">
+      <div className="min-w-[720px] lg:min-w-0">
+        {/* Month Labels */}
+        <div className="mb-2 flex items-end pl-9">
+          <div
+            className="grid flex-1 gap-[3px] sm:gap-1"
+            style={{
+              gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+            }}
+          >
+            {weeks.map((_, wIdx) => {
+              const found = monthLabels.find((m) => m.weekIndex === wIdx);
+              return (
+                <span
+                  key={wIdx}
+                  className="overflow-visible whitespace-nowrap font-mono text-[10px] leading-none text-[#FFF9F6]/50"
+                >
+                  {found ? found.label : ""}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Day labels + Full-width grid */}
+        <div className="flex items-stretch gap-2">
+          <div
+            aria-hidden="true"
+            className="grid w-7 shrink-0 grid-rows-7 gap-[3px] text-right font-mono text-[9px] leading-none text-[#FFF9F6]/42 sm:gap-1"
+          >
+            <span />
+            <span className="flex items-center justify-end">Mon</span>
+            <span />
+            <span className="flex items-center justify-end">Wed</span>
+            <span />
+            <span className="flex items-center justify-end">Fri</span>
+            <span />
+          </div>
+
+          <div
+            className="grid flex-1 gap-[3px] sm:gap-1"
+            role="img"
+            aria-label={`GitHub contribution heatmap covering ${days.length} days`}
+            style={{
+              gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+            }}
+          >
+            {weeks.map((week, wIdx) => (
+              <div key={wIdx} className="grid grid-rows-7 gap-[3px] sm:gap-1">
+                {week.map((day) => (
+                  <div
+                    key={day.date}
+                    title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatShortDate(day.date)}`}
+                    className={cn(
+                      "aspect-square w-full rounded-[3px] transition-all duration-150 hover:z-10 hover:scale-125 hover:ring-1 hover:ring-[#FFF9F6]/75",
+                      HEATMAP_CLASSES[day.level]
+                    )}
+                  />
+                ))}
+              </div>
             ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
@@ -52,35 +139,95 @@ function ContributionHeatmap({ days }: { days: GitHubContributionDay[] }) {
 
 function StatsSkeleton() {
   return (
-    <div className="animate-pulse space-y-4" aria-hidden="true">
-      <div className="grid grid-cols-3 gap-3">
-        {[1, 2, 3].map((k) => (
-          <div key={k} className="h-16 rounded-xl bg-surface-secondary" />
+    <div className="animate-pulse space-y-6" aria-hidden="true">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {[1, 2, 3, 4].map((k) => (
+          <div key={k} className="h-[108px] rounded-2xl bg-surface-secondary/75" />
         ))}
       </div>
-      <div className="h-24 rounded-xl bg-surface-secondary" />
+      <div className="h-44 rounded-2xl bg-surface-secondary/60" />
+    </div>
+  );
+}
+
+interface StatBoxProps {
+  label: string;
+  value: string | number;
+  suffix?: string;
+  icon: React.ReactNode;
+  accent?: boolean;
+  sublabel?: string;
+}
+
+function StatBox({
+  label,
+  value,
+  suffix,
+  icon,
+  accent = false,
+  sublabel,
+}: StatBoxProps) {
+  return (
+    <div
+      className={cn(
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 sm:p-5",
+        accent
+          ? "border-accent/35 bg-[linear-gradient(155deg,rgba(233,198,204,0.34)_0%,rgba(248,240,237,0.92)_100%)] shadow-[0_8px_24px_-16px_rgba(184,92,112,0.4)] hover:border-accent/60"
+          : "border-border bg-background hover:border-accent/40 hover:shadow-[0_10px_24px_-18px_rgba(48,35,38,0.2)]"
+      )}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-text-muted uppercase">
+          {label}
+        </span>
+        <span
+          className={cn(
+            "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors",
+            accent
+              ? "border-accent/30 bg-accent/12 text-accent-hover"
+              : "border-border bg-surface text-text-secondary group-hover:border-accent/35 group-hover:text-accent"
+          )}
+        >
+          {icon}
+        </span>
+      </div>
+
+      <div className="mt-4">
+        <div className="flex items-baseline gap-1.5">
+          <span className="font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-[1.9rem]">
+            {value}
+          </span>
+          {suffix && (
+            <span className="font-mono text-xs text-text-muted">{suffix}</span>
+          )}
+        </div>
+        {sublabel && (
+          <p className="mt-1 truncate font-mono text-[10px] text-text-secondary">
+            {sublabel}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
 
 export function StatsSection() {
   const [github, setGithub] = useState<GitHubStatsResponse | null>(null);
-  const [leetcode, setLeetcode] = useState<LeetCodeStatsResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
 
-    Promise.allSettled([
-      fetch("/api/stats/github").then((r) => r.json() as Promise<GitHubStatsResponse>),
-      fetch("/api/stats/leetcode").then((r) => r.json() as Promise<LeetCodeStatsResponse>),
-    ]).then(([ghRes, lcRes]) => {
-      if (!active) return;
-
-      if (ghRes.status === "fulfilled") {
-        setGithub(ghRes.value);
-      } else {
+    fetch("/api/stats/github")
+      .then((r) => r.json() as Promise<GitHubStatsResponse>)
+      .then((data) => {
+        if (!active) return;
+        setGithub(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
         setGithub({
           available: false,
           username: SITE_CONFIG.githubUsername,
@@ -88,286 +235,153 @@ export function StatsSection() {
           updatedAt: new Date().toISOString(),
           error: "Unable to load live GitHub stats right now.",
         });
-      }
-
-      if (lcRes.status === "fulfilled") {
-        setLeetcode(lcRes.value);
-      } else {
-        setLeetcode({
-          available: false,
-          username: SITE_CONFIG.leetcodeUsername,
-          profileUrl: SITE_CONFIG.leetcodeUrl,
-          updatedAt: new Date().toISOString(),
-          error: "Unable to load live LeetCode stats right now.",
-        });
-      }
-
-      setLoading(false);
-    });
+        setLoading(false);
+      });
 
     return () => {
       active = false;
     };
   }, []);
 
+  const displayUsername = github?.username || SITE_CONFIG.githubUsername;
+  const profileUrl = github?.profileUrl || SITE_CONFIG.githubUrl;
+
   return (
     <section
       id="stats"
-      aria-label="GitHub and LeetCode statistics"
+      aria-label="GitHub contributions and activity"
       className="border-t border-border/80 bg-background py-20 md:py-28"
     >
       <div className="studio-container">
         <SectionHeader
           index="07"
-          eyebrow="Coding Activity"
-          title="Live engineering pulse"
-          handNote="no fake numbers"
-          subtitle="Fetched directly from public GitHub and LeetCode endpoints with graceful fallback states when rate-limited or offline."
+          eyebrow="GitHub Activity"
+          title="Contribution pulse"
+          handNote="live from GitHub"
+          subtitle="Real-time contributions and streaks pulled directly from my GitHub account."
           className="mb-8 md:mb-12"
         />
 
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-7">
-          {/* GitHub Activity Card */}
-          <article className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-foreground">
-                    <GitHubMark className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-sans text-lg font-semibold text-foreground">
-                      GitHub Activity
-                    </h3>
-                    <p className="font-mono text-xs text-text-muted">
-                      @{SITE_CONFIG.githubUsername}
-                    </p>
-                  </div>
-                </div>
+        {/* Full-Width Warm Rose-Cream Card */}
+        <article className="relative w-full overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-[0_24px_60px_-32px_rgba(48,35,38,0.16)] sm:p-8 lg:p-10">
+          {/* Header Row */}
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-background">
+                <GitHubMark className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl leading-tight font-semibold italic text-foreground sm:text-[1.75rem]">
+                  @{displayUsername}
+                </h3>
+              </div>
+            </div>
 
-                <a
-                  href={SITE_CONFIG.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:text-accent-hover"
-                >
-                  <span>Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/btn inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 font-sans text-xs font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+            >
+              <span>Open GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+            </a>
+          </div>
+
+          {loading ? (
+            <StatsSkeleton />
+          ) : github?.available ? (
+            <div className="space-y-6">
+              {/* 4 Clean Metric Boxes */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                <StatBox
+                  label="Total Contributions"
+                  value={github.totalContributions?.toLocaleString() ?? "—"}
+                  icon={<GitCommitHorizontal className="h-4 w-4" />}
+                  sublabel="Last 12 months"
+                  accent
+                />
+                <StatBox
+                  label="Current Streak"
+                  value={github.currentStreak ?? "—"}
+                  suffix={typeof github.currentStreak === "number" ? "days" : undefined}
+                  icon={<Flame className="h-4 w-4" />}
+                  sublabel={
+                    github.currentStreak && github.currentStreak > 0
+                      ? "Keep it going"
+                      : "Ready for today"
+                  }
+                  accent
+                />
+                <StatBox
+                  label="Longest Streak"
+                  value={github.longestStreak ?? "—"}
+                  suffix={typeof github.longestStreak === "number" ? "days" : undefined}
+                  icon={<Trophy className="h-4 w-4" />}
+                  sublabel="Past year peak"
+                />
+                <StatBox
+                  label="Active Days"
+                  value={github.activeDays ?? "—"}
+                  suffix={typeof github.activeDays === "number" ? "days" : undefined}
+                  icon={<CalendarCheck2 className="h-4 w-4" />}
+                  sublabel="With commits"
+                />
               </div>
 
-              {loading ? (
-                <StatsSkeleton />
-              ) : github?.available ? (
-                <>
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                    <div className="rounded-xl border border-border bg-background p-3.5 sm:p-4">
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-text-muted uppercase">
-                        Repos
-                      </div>
-                      <div className="mt-1 font-mono text-xl font-semibold text-foreground sm:text-2xl">
-                        {github.publicRepos ?? "—"}
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-border bg-background p-3.5 sm:p-4">
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-text-muted uppercase">
-                        Stars
-                      </div>
-                      <div className="mt-1 font-mono text-xl font-semibold text-foreground sm:text-2xl">
-                        {github.totalStars ?? "—"}
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-border bg-background p-3.5 sm:p-4">
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-text-muted uppercase">
-                        Last Year
-                      </div>
-                      <div className="mt-1 font-mono text-xl font-semibold text-accent sm:text-2xl">
-                        {github.totalContributions ?? "—"}
-                      </div>
+              {/* Full-Width Dark Contribution Heatmap Well */}
+              {github.contributions && github.contributions.length > 0 ? (
+                <div className="rounded-2xl border border-[#3B2A2E] bg-[linear-gradient(160deg,#24191C_0%,#1A1214_100%)] p-4 shadow-[inset_0_2px_18px_rgba(0,0,0,0.35),0_16px_38px_-22px_rgba(32,20,24,0.45)] sm:p-6">
+                  <ContributionHeatmap days={github.contributions} />
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 font-mono text-[10px] text-[#FFF9F6]/55 sm:text-[11px]">
+                    <span>
+                      {github.bestDay
+                        ? `Best day: ${github.bestDay.count} contributions on ${formatShortDate(github.bestDay.date)}`
+                        : "Contribution calendar"}
+                    </span>
+
+                    <div className="flex items-center gap-1.5">
+                      <span>Less</span>
+                      {([0, 1, 2, 3, 4] as const).map((lvl) => (
+                        <span
+                          key={lvl}
+                          className={cn(
+                            "h-3 w-3 rounded-[3px]",
+                            HEATMAP_CLASSES[lvl]
+                          )}
+                        />
+                      ))}
+                      <span>More</span>
                     </div>
                   </div>
-
-                  {github.contributions && github.contributions.length > 0 ? (
-                    <>
-                      <ContributionHeatmap days={github.contributions} />
-                      <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-text-muted">
-                        <span>Contribution graph</span>
-                        <div className="flex items-center gap-1">
-                          <span>Less</span>
-                          {([0, 1, 2, 3, 4] as const).map((lvl) => (
-                            <span
-                              key={lvl}
-                              className={cn(
-                                "h-2.5 w-2.5 rounded-[2px]",
-                                HEATMAP_LEVEL_CLASSES[lvl]
-                              )}
-                            />
-                          ))}
-                          <span>More</span>
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <p className="mt-5 rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-secondary">
-                      Contribution heatmap is currently unavailable; public profile metrics are shown live above.
-                    </p>
-                  )}
-                </>
-              ) : (
-                <div className="rounded-xl border border-border bg-background p-6 text-center">
-                  <p className="text-sm text-text-secondary">
-                    {github?.error || "Live GitHub data is temporarily unavailable."}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-text-muted">
-                    No cached or fabricated metrics are displayed.
-                  </p>
-                  <a
-                    href={SITE_CONFIG.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-surface px-4 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <span>Open GitHub directly</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
                 </div>
+              ) : (
+                <p className="rounded-2xl border border-border bg-background px-5 py-4 text-sm text-text-secondary">
+                  Contribution heatmap is temporarily unavailable; live account stats are shown above.
+                </p>
               )}
             </div>
-          </article>
-
-          {/* LeetCode Activity Card */}
-          <article className="flex flex-col justify-between rounded-2xl border border-dark-section bg-dark-section p-6 text-dark-section-text sm:p-8 lg:col-span-5">
-            <div>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-accent">
-                    <LeetCodeMark className="h-5 w-5" inverted />
-                  </div>
-                  <div>
-                    <h3 className="font-sans text-lg font-semibold text-dark-section-text">
-                      LeetCode
-                    </h3>
-                    <p className="font-mono text-xs text-dark-section-text/55">
-                      @{SITE_CONFIG.leetcodeUsername}
-                    </p>
-                  </div>
-                </div>
-
-                <a
-                  href={SITE_CONFIG.leetcodeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:text-white"
-                >
-                  <span>Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              {loading ? (
-                <div className="animate-pulse space-y-4" aria-hidden="true">
-                  <div className="h-20 rounded-xl bg-white/10" />
-                  <div className="h-24 rounded-xl bg-white/10" />
-                </div>
-              ) : leetcode?.available ? (
-                <>
-                  <div className="flex items-end justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5">
-                    <div>
-                      <div className="font-mono text-[10px] tracking-[0.14em] text-dark-section-text/55 uppercase">
-                        Total Solved
-                      </div>
-                      <div className="mt-1 font-mono text-4xl font-semibold text-dark-section-text">
-                        {leetcode.totalSolved ?? "—"}
-                      </div>
-                    </div>
-                    {typeof leetcode.streak === "number" && leetcode.streak > 0 && (
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 font-mono text-xs text-[#F4B491]">
-                        <Flame className="h-3.5 w-3.5" />
-                        <span>{leetcode.streak}d streak</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Easy / Medium / Hard Real Breakdown */}
-                  <div className="mt-5 space-y-3.5">
-                    {[
-                      {
-                        label: "Easy",
-                        solved: leetcode.easySolved ?? 0,
-                        total: leetcode.easyTotal || 1,
-                        barClass: "bg-success",
-                      },
-                      {
-                        label: "Medium",
-                        solved: leetcode.mediumSolved ?? 0,
-                        total: leetcode.mediumTotal || 1,
-                        barClass: "bg-accent",
-                      },
-                      {
-                        label: "Hard",
-                        solved: leetcode.hardSolved ?? 0,
-                        total: leetcode.hardTotal || 1,
-                        barClass: "bg-[#963F55]",
-                      },
-                    ].map((row) => {
-                      const pct = Math.min(100, Math.round((row.solved / row.total) * 100));
-                      return (
-                        <div key={row.label} className="space-y-1.5">
-                          <div className="flex items-center justify-between font-mono text-xs">
-                            <span className="text-dark-section-text/75">{row.label}</span>
-                            <span className="text-dark-section-text">
-                              {row.solved}
-                              {row.total > 1 ? (
-                                <span className="text-dark-section-text/45"> / {row.total}</span>
-                              ) : null}
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                            <div
-                              className={cn("h-full rounded-full transition-all duration-700", row.barClass)}
-                              style={{ width: `${Math.max(pct, row.solved > 0 ? 4 : 0)}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-6 text-center">
-                  <p className="text-sm text-dark-section-text/75">
-                    {leetcode?.error || "Live LeetCode stats are temporarily unavailable."}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-dark-section-text/45">
-                    No fabricated metrics are displayed.
-                  </p>
-                  <a
-                    href={SITE_CONFIG.leetcodeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 font-mono text-xs font-medium text-dark-section-text transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <span>Open LeetCode directly</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              )}
+          ) : (
+            <div className="rounded-2xl border border-border bg-background p-8 text-center">
+              <p className="text-sm text-text-secondary">
+                {github?.error || "Live GitHub data is temporarily unavailable."}
+              </p>
+              <p className="mt-1 font-mono text-[11px] text-text-muted">
+                No fabricated metrics are displayed.
+              </p>
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-surface px-5 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                <span>Open GitHub directly</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
-
-            {/* Java DSA Badge */}
-            <div className="mt-6 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-              <div className="flex items-center gap-2.5">
-                <Award className="h-4 w-4 text-accent" />
-                <span className="text-sm font-medium text-dark-section-text">
-                  Java DSA Track
-                </span>
-              </div>
-              <span className="font-mono text-[10px] tracking-[0.12em] text-accent uppercase">
-                Primary Language
-              </span>
-            </div>
-          </article>
-        </div>
+          )}
+        </article>
       </div>
     </section>
   );

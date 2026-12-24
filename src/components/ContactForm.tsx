@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -22,6 +22,7 @@ type SubmitStatus =
 
 export function ContactForm() {
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+  const isSubmittingRef = useRef(false);
 
   const {
     register,
@@ -33,12 +34,15 @@ export function ContactForm() {
     defaultValues: {
       name: "",
       email: "",
+      subject: "",
       message: "",
       website: "",
     },
   });
 
   const onSubmit = async (values: ContactFormValues) => {
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setStatus({ kind: "idle" });
 
     try {
@@ -48,7 +52,16 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
 
-      const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+      let data: { ok?: boolean; message?: string; error?: string } = {};
+      try {
+        data = (await response.json()) as {
+          ok?: boolean;
+          message?: string;
+          error?: string;
+        };
+      } catch {
+        data = {};
+      }
 
       if (!response.ok || !data.ok) {
         setStatus({
@@ -73,6 +86,8 @@ export function ContactForm() {
         message:
           "Network error while sending your message. Please try again or email me directly.",
       });
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -159,6 +174,7 @@ export function ContactForm() {
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
+              aria-busy={isSubmitting}
               className="rounded-2xl border border-border bg-background p-6 shadow-[0_18px_46px_rgba(37,37,37,0.04)] sm:p-8 md:p-9"
             >
               {/* Honeypot anti-spam trap (hidden from real users & screen readers) */}
@@ -179,13 +195,13 @@ export function ContactForm() {
                     htmlFor="contact-name"
                     className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
                   >
-                    Name <span className="text-accent">*</span>
+                    Full Name <span className="text-accent">*</span>
                   </label>
                   <input
                     id="contact-name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Your name"
+                    placeholder="Your full name"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
                     className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-text-muted/80 transition-colors focus:border-accent focus:outline-none"
@@ -207,7 +223,7 @@ export function ContactForm() {
                     htmlFor="contact-email"
                     className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
                   >
-                    Email <span className="text-accent">*</span>
+                    Email Address <span className="text-accent">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -229,6 +245,33 @@ export function ContactForm() {
                     </p>
                   )}
                 </div>
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-2 block font-mono text-[11px] font-medium tracking-[0.12em] text-text-secondary uppercase"
+                >
+                  Subject <span className="text-accent">*</span>
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  placeholder="Project inquiry, opportunity, or collaboration"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+                  className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-text-muted/80 transition-colors focus:border-accent focus:outline-none"
+                  {...register("subject")}
+                />
+                {errors.subject && (
+                  <p
+                    id="contact-subject-error"
+                    role="alert"
+                    className="mt-1.5 text-xs text-[#A93F2B]"
+                  >
+                    {errors.subject.message}
+                  </p>
+                )}
               </div>
 
               <div className="mt-5">

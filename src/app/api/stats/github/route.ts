@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchGitHubStats } from "@/lib/github";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const data = await fetchGitHubStats();
