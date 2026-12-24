@@ -9,6 +9,22 @@ import { PenAnimator } from "@/components/PenAnimator";
 import { GitHubMark, LinkedInMark, LeetCodeMark } from "@/components/SocialIcons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
+const TOP_QUOTE_WORDS = [
+  "If",
+  "there",
+  "is",
+  "1%",
+  "Chance",
+  "Sometimes",
+  "that",
+  "chance",
+  "is",
+  "good",
+  "enough",
+  "to",
+  "achieve",
+] as const;
+
 export function Hero() {
   const reducedMotion = useReducedMotion();
 
@@ -44,31 +60,72 @@ export function Hero() {
       />
 
       <div className="studio-container relative z-10">
-        {/* Top studio meta bar */}
-        <motion.div
-          {...enterProps(0.02)}
-          className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5 sm:mb-14"
-        >
-          <div className="flex items-center gap-3">
-            <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
-              Neelabh<span className="text-accent">.</span>
-            </span>
-            <span className="bg-border h-3.5 w-px" aria-hidden="true" />
-            <span className="font-mono text-[11px] tracking-[0.15em] text-text-secondary uppercase">
-              {SITE_CONFIG.location}
-            </span>
-          </div>
+        {/* Top studio quote bar */}
+        <div className="relative mb-10 border-b border-border/80 pb-5 sm:mb-14">
+          <p className="flex flex-wrap items-center gap-x-[0.32em] gap-y-1 font-serif text-base font-semibold italic tracking-[0.01em] text-foreground/90 sm:text-lg lg:text-[1.1875rem]">
+            {TOP_QUOTE_WORDS.map((word, index) => (
+              <motion.span
+                key={`${word}-${index}`}
+                {...(reducedMotion
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 12, filter: "blur(4px)" },
+                      animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+                      transition: {
+                        duration: 0.58,
+                        delay: 0.06 + index * 0.06,
+                        ease: EDITORIAL_EASE,
+                      },
+                    })}
+                className={
+                  word === "1%"
+                    ? "inline-block font-bold text-accent"
+                    : "inline-block"
+                }
+              >
+                {word}
+              </motion.span>
+            ))}
+          </p>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/85 px-3.5 py-1.5 shadow-[0_2px_10px_rgba(37,37,37,0.03)]">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
-              <span className="bg-success relative inline-flex h-2 w-2 rounded-full" />
+          {/* Animated accent hairline sweeping across the baseline */}
+          <motion.span
+            aria-hidden="true"
+            {...(reducedMotion
+              ? {}
+              : {
+                  initial: { scaleX: 0 },
+                  animate: { scaleX: 1 },
+                  transition: {
+                    duration: 1.2,
+                    delay: 0.2,
+                    ease: EDITORIAL_EASE,
+                  },
+                })}
+            className="pointer-events-none absolute -bottom-px left-0 h-[1.5px] w-full origin-left bg-gradient-to-r from-accent via-accent/45 to-transparent"
+          />
+
+          {/* Subtle travelling highlight sheen along the hairline */}
+          {!reducedMotion && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-px left-0 h-[1.5px] w-full overflow-hidden"
+            >
+              <motion.span
+                initial={{ x: "-100%", opacity: 0 }}
+                animate={{ x: ["-100%", "400%"], opacity: [0, 0.9, 0] }}
+                transition={{
+                  duration: 3.4,
+                  delay: 1.4,
+                  repeat: Infinity,
+                  repeatDelay: 2.8,
+                  ease: "easeInOut",
+                }}
+                className="block h-full w-1/4 bg-gradient-to-r from-transparent via-accent to-transparent"
+              />
             </span>
-            <span className="font-mono text-[11px] tracking-[0.06em] text-text-secondary">
-              {SITE_CONFIG.availability}
-            </span>
-          </div>
-        </motion.div>
+          )}
+        </div>
 
         {/* Main Editorial Split */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
