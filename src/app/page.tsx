@@ -9,54 +9,42 @@ import { Achievements } from "@/components/Achievements";
 import { StatsSection } from "@/components/StatsSection";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { ScrollDissolveReveal } from "@/components/ScrollDissolveReveal";
+import { AlternatingSlideReveal } from "@/components/AlternatingSlideReveal";
 
 export default function HomePage() {
   return (
     <>
       <Dock />
       <main id="main-content" className="relative">
-        <ScrollDissolveReveal
-          fromColor="#EAE6DD"
-          sheetColor="#F5F3EE"
-          animateOnMount
-          mountDuration={0.9}
-        >
-          <Hero />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#F5F3EE" sheetColor="#FFFFFF">
+        <Hero />
+        <AlternatingSlideReveal direction="left">
           <About />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#FFFFFF" sheetColor="#F5F3EE">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="right">
           <EducationTimeline />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#F5F3EE" sheetColor="#FFFFFF">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="left">
           <Experience />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#FFFFFF" sheetColor="#F5F3EE">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="right">
           <Skills />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#F5F3EE" sheetColor="#FFFFFF">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="left">
           <Projects />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal
-          fromColor="#FFFFFF"
-          sheetColor="#20211F"
-          isDark
-          edgeColor="#D97745"
-        >
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="right">
           <Achievements />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#20211F" sheetColor="#F5F3EE">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="left">
           <StatsSection />
-        </ScrollDissolveReveal>
-        <ScrollDissolveReveal fromColor="#F5F3EE" sheetColor="#FFFFFF">
+        </AlternatingSlideReveal>
+        <AlternatingSlideReveal direction="right">
           <ContactForm />
-        </ScrollDissolveReveal>
+        </AlternatingSlideReveal>
       </main>
-      <ScrollDissolveReveal fromColor="#FFFFFF" sheetColor="#F5F3EE">
+      <AlternatingSlideReveal direction="left">
         <Footer />
-      </ScrollDissolveReveal>
+      </AlternatingSlideReveal>
     </>
   );
 }
