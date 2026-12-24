@@ -37,13 +37,14 @@ export interface ProjectItem {
   index: string;
   name: string;
   category: string;
-  tagline: string;
-  description: string;
-  highlights: string[];
-  tech: string[];
-  githubProfileUrl: string;
-  accentStyle: "ivory" | "charcoal" | "stone";
-  featured?: boolean;
+  handTag: string;
+  image: string;
+  keyPoints: string[];
+  /** IDs matching entries in src/lib/techStack.ts for real brand SVG logos */
+  techIds: string[];
+  githubUrl: string;
+  /** Leave empty until deployed — button turns active automatically once a URL is added */
+  liveUrl?: string;
 }
 
 export const SITE_CONFIG = {
@@ -202,55 +203,65 @@ export const PROJECTS: ProjectItem[] = [
     id: "socialint",
     index: "01",
     name: "SocialInt",
-    category: "AI Platform · Analytics",
-    tagline: "Sentiment & engagement intelligence",
-    description:
-      "AI-powered social intelligence platform analyzing social media content for sentiment and engagement.",
-    highlights: ["Sentiment Analysis", "Engagement Insights", "AI Pipeline"],
-    tech: ["Python", "FastAPI", "React.js", "AI APIs"],
-    githubProfileUrl: SITE_CONFIG.githubUrl,
-    accentStyle: "charcoal",
-    featured: true,
+    category: "AI Platform · Social Analytics",
+    handTag: "sentiment intelligence",
+    image: "/projects/socialint.png",
+    keyPoints: [
+      "Tracks positive, neutral, and negative sentiment across social conversations over time.",
+      "Detects real-time volume spikes and engagement surges with instant alert workflows.",
+      "Turns raw follower activity into clear, actionable brand intelligence through an AI pipeline.",
+    ],
+    techIds: ["react", "fastapi", "python", "tailwindcss", "generative-ai"],
+    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with SocialInt repo URL
+    liveUrl: "", // TODO: add SocialInt live preview URL
   },
   {
     id: "despire",
     index: "02",
     name: "DeSpire",
-    category: "AI Product · Publishing",
-    tagline: "Thoughtful AI-assisted blogging",
-    description:
-      "AI-powered blogging platform for content creation, editing and publishing.",
-    highlights: ["Drafting Workflow", "Editorial Editor", "Publishing Flow"],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "AI Integration"],
-    githubProfileUrl: SITE_CONFIG.githubUrl,
-    accentStyle: "ivory",
-    featured: true,
+    category: "AI Publishing · Blogging Platform",
+    handTag: "read, create, inspire",
+    image: "/projects/despire.png",
+    keyPoints: [
+      "AI-powered blogging platform to draft, edit, and publish stories across tech, startups, and lifestyle.",
+      "Category-driven discovery with instant search so readers find curated articles effortlessly.",
+      "Designed for creators with a clean dark editorial interface and smooth publishing flow.",
+    ],
+    techIds: ["nextjs", "typescript", "tailwindcss", "mongodb", "generative-ai"],
+    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with DeSpire repo URL
+    liveUrl: "", // TODO: add DeSpire live preview URL
   },
   {
-    id: "editra",
+    id: "projx",
     index: "03",
-    name: "Editra",
-    category: "Web Tool · Media",
-    tagline: "Modern browser image editing",
-    description:
-      "Modern image editing web tool with Node.js/React CI workflows.",
-    highlights: ["Image Editing", "Responsive Canvas", "CI Workflows"],
-    tech: ["React.js", "Node.js", "GitHub Actions", "Tailwind CSS"],
-    githubProfileUrl: SITE_CONFIG.githubUrl,
-    accentStyle: "stone",
+    name: "ProjX",
+    category: "Collaboration · Team Workspace",
+    handTag: "engineering atelier",
+    image: "/projects/projx.png",
+    keyPoints: [
+      "Unified project collaboration and team orchestration platform for engineering workflows.",
+      "Brings Kanban boards, pipeline tracking, and team throughput into one sharp workspace.",
+      "Crafted with a crisp monochrome design system focused on clarity and speed.",
+    ],
+    techIds: ["react", "typescript", "nodejs", "express", "postgresql", "tailwindcss"],
+    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with ProjX repo URL
+    liveUrl: "", // TODO: add ProjX live preview URL
   },
   {
-    id: "genviq",
+    id: "sstechnology",
     index: "04",
-    name: "Genviq",
-    category: "Full-Stack · API Service",
-    tagline: "Service-backed web architecture",
-    description:
-      "Full-stack web application backed by a dedicated REST API service on Render.",
-    highlights: ["Dedicated REST API", "Render Hosting", "End-to-End Stack"],
-    tech: ["React.js", "Node.js", "REST APIs", "Render"],
-    githubProfileUrl: SITE_CONFIG.githubUrl,
-    accentStyle: "ivory",
+    name: "SS Technology",
+    category: "Web Platform · Lab & Industrial Systems",
+    handTag: "built for a real business",
+    image: "/projects/sstechnology.png",
+    keyPoints: [
+      "Digital storefront for electrical lab equipment, training systems, and workshop solutions.",
+      "Highlights ISO 9001:2015 compliance, DGT/NCVT alignment, and GeM verified seller credentials.",
+      "Streams customer inquiries directly with clear product discovery and quote request flows.",
+    ],
+    techIds: ["react", "tailwindcss", "nodejs", "rest-api", "vercel"],
+    githubUrl: SITE_CONFIG.githubUrl, // TODO: replace with SS Technology repo URL
+    liveUrl: "", // TODO: add SS Technology live preview URL
   },
 ];
 

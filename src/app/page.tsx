@@ -31,9 +31,7 @@ export default function HomePage() {
         <AlternatingSlideReveal direction="right">
           <Skills />
         </AlternatingSlideReveal>
-        <AlternatingSlideReveal direction="left">
-          <Projects />
-        </AlternatingSlideReveal>
+        <Projects />
         <AlternatingSlideReveal direction="right">
           <CertificatesGallery certificates={certificates} />
         </AlternatingSlideReveal>
