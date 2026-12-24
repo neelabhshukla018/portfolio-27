@@ -102,7 +102,7 @@ export function ContactForm() {
     <section
       id="contact"
       aria-label="Contact Neelabh Shukla"
-      className="border-t border-border/80 bg-surface py-20 md:py-28"
+      className="border-t border-border/80 bg-surface pt-20 md:pt-28"
     >
       <div className="studio-container">
         <SectionHeader
@@ -364,10 +364,25 @@ export function ContactForm() {
                   )}
                 </button>
 
-                
+
               </div>
             </form>
           </div>
+        </div>
+      </div>
+
+      {/* Full-width closing greeting banner */}
+      <div className="mt-10 w-full border-t border-border/80 bg-background py-6 md:mt-12 md:py-7">
+        <div className="studio-container text-center">
+          <p className="font-hand text-accent text-[clamp(1.4rem,2.4vw,1.85rem)] leading-tight font-semibold">
+            Thanks for stopping by!
+          </p>
+          <p className="mt-1.5 w-full text-sm leading-relaxed text-text-secondary">
+            Always open to meaningful conversations, exciting opportunities, and building something impactful together.
+          </p>
+          <p className="mt-2 font-hand text-foreground/85 text-lg leading-none">
+            — Warm regards, Neelabh
+          </p>
         </div>
       </div>
     </section>
