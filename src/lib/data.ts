@@ -6,6 +6,11 @@ export interface ExperienceItem {
   role: string;
   duration: string;
   responsibilities: string[];
+  verification?: {
+    prefix: string;
+    label: string;
+    url: string;
+  };
   tags: string[];
 }
 
@@ -119,6 +124,23 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       "Improved backend reliability by integrating REST APIs and optimizing database operations.",
     ],
     tags: ["Redis", "REST APIs", "Database Optimization", "Backend"],
+  },
+  {
+    id: "gssoc-2026",
+    company: "GirlScript Summer of Code (GSSoC '26)",
+    location: "Remote · Open Source",
+    role: "Top 50 AI Track Contributor",
+    duration: "2026 · Issued 1 December 2026",
+    responsibilities: [
+      "Ranked 31st among the Top 50 AI Track Contributors of GSSoC 2026, a season with more than 55,000 participants worldwide.",
+      "Achieved a leaderboard score of 3,913 (Top 3%) with Global Rank #1,147 among 47,924 ranked participants.",
+    ],
+    verification: {
+      prefix: "Earned official certificate and letter of recognition —",
+      label: "Verify ID: GSSOC26-AIT-31-FUWC",
+      url: "https://gssoc.girlscript.org/verify/GSSOC26-AIT-31-FUWC",
+    },
+    tags: ["Open Source", "AI Track", "Top 50", "Rank #31", "Top 3%"],
   },
 ];
 

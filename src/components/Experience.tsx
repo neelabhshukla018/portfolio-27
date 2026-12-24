@@ -88,6 +88,26 @@ export function Experience() {
                       <span>{point}</span>
                     </li>
                   ))}
+                  {item.verification && (
+                    <li className="flex items-start gap-3 text-base leading-relaxed text-text-secondary">
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {item.verification.prefix}{" "}
+                        <a
+                          href={item.verification.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-baseline gap-1 font-mono text-xs text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+                        >
+                          <span>{item.verification.label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5" />
+                        </a>
+                      </span>
+                    </li>
+                  )}
                 </ul>
 
                 <div className="mt-6 flex flex-wrap gap-2">
