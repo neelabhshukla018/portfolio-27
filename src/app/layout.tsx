@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     siteName: "Neelabh Shukla Portfolio",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "Neelabh Shukla — Full Stack Developer & AI Engineer",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     title: "Neelabh Shukla — Full Stack Developer & AI Engineer",
     description:
       "Full Stack Developer and AI Engineer building modern web applications and AI-powered products.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.jpg?v=2"],
   },
   robots: {
     index: true,
