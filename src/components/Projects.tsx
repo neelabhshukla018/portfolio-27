@@ -136,17 +136,17 @@ function StackedProjectCard({
         {/* 2. Little Key Points */}
         <ul
           aria-label={`${project.name} key points`}
-          className="mb-2.5 grid gap-1.5 sm:mb-5 sm:gap-4 md:grid-cols-3 lg:mb-7 lg:gap-6"
+          className="mb-3.5 grid gap-2.5 sm:mb-5 sm:gap-4 md:grid-cols-3 lg:mb-7 lg:gap-6"
         >
           {project.keyPoints.map((point, idx) => (
             <li
               key={point}
-              className="flex flex-row items-baseline gap-1.5 border-l-2 border-accent/45 pl-2 transition-colors duration-200 group-hover:border-accent sm:flex-col sm:gap-0.5 sm:pl-3 lg:gap-1 lg:pl-3.5"
+              className="flex flex-row items-baseline gap-2 border-l-2 border-accent/45 pl-2.5 transition-colors duration-200 group-hover:border-accent sm:flex-col sm:gap-0.5 sm:pl-3 lg:gap-1 lg:pl-3.5"
             >
               <span className="shrink-0 font-mono text-[9px] font-semibold tracking-[0.16em] text-accent uppercase sm:text-[9px] lg:text-[10px]">
                 0{idx + 1}
               </span>
-              <p className="font-sans text-[0.7rem] leading-[1.3] text-text-secondary sm:text-[0.875rem] sm:leading-[1.45] lg:text-[0.95rem] lg:leading-[1.55]">
+              <p className="font-sans text-[0.74rem] leading-[1.36] text-text-secondary sm:text-[0.875rem] sm:leading-[1.45] lg:text-[0.95rem] lg:leading-[1.55]">
                 {point}
               </p>
             </li>
