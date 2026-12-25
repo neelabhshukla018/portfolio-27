@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Home, User, GraduationCap, Layers, FolderKanban, Mail, Moon, Sun } from "lucide-react";
 import { NAV_ITEMS, type NavSectionId } from "@/lib/data";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -121,12 +121,93 @@ function buildInkBlotPolygon(
   return `polygon(${coords.join(", ")})`;
 }
 
+interface MobileDockIconProps {
+  id: NavSectionId;
+  label: string;
+  isActive: boolean;
+  mouseX: ReturnType<typeof useMotionValue<number>>;
+  onNavigate: (id: NavSectionId) => void;
+  reducedMotion: boolean;
+}
+
+function MobileDockIcon({
+  id,
+  label,
+  isActive,
+  mouseX,
+  onNavigate,
+  reducedMotion,
+}: MobileDockIconProps) {
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const distance = useTransform(mouseX, (val) => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+    return val - bounds.x - bounds.width / 2;
+  });
+
+  const sizeSync = useTransform(distance, [-110, 0, 110], [40, 62, 40]);
+  const iconSizeSync = useTransform(distance, [-110, 0, 110], [18, 28, 18]);
+  const ySync = useTransform(distance, [-110, 0, 110], [0, -10, 0]);
+
+  const size = useSpring(sizeSync, { mass: 0.12, stiffness: 220, damping: 16 });
+  const iconSize = useSpring(iconSizeSync, { mass: 0.12, stiffness: 220, damping: 16 });
+  const shiftY = useSpring(ySync, { mass: 0.12, stiffness: 220, damping: 16 });
+
+  const Icon = ICON_MAP[id];
+
+  return (
+    <motion.button
+      ref={ref}
+      type="button"
+      onClick={() => onNavigate(id)}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      whileTap={reducedMotion ? undefined : { scale: 0.9 }}
+      style={reducedMotion ? undefined : { width: size, height: size, y: shiftY }}
+      aria-label={`Navigate to ${label}`}
+      aria-current={isActive ? "location" : undefined}
+      className={cn(
+        "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
+        isActive
+          ? "text-accent"
+          : "text-text-secondary hover:text-foreground"
+      )}
+    >
+      <AnimatePresence>
+        {hovered && !reducedMotion && (
+          <motion.span
+            role="tooltip"
+            initial={{ opacity: 0, y: 8, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.92 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-foreground px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.06em] text-background shadow-md"
+          >
+            {label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+
+      <motion.span
+        style={reducedMotion ? undefined : { width: iconSize, height: iconSize }}
+        className="flex h-[18px] w-[18px] items-center justify-center"
+      >
+        <Icon className="h-full w-full stroke-[1.8]" />
+      </motion.span>
+    </motion.button>
+  );
+}
+
 const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => item.id !== "education");
 
 export function Dock() {
   const activeSection = useActiveSection();
   const reducedMotion = useReducedMotion();
   const mouseY = useMotionValue(Infinity);
+  const mobileMouseX = useMotionValue(Infinity);
   const [isDark, setIsDark] = useState(false);
   const [themeTooltip, setThemeTooltip] = useState(false);
 
@@ -281,44 +362,48 @@ export function Dock() {
         </div>
       </nav>
 
-      {/* Mobile & Tablet — Floating Bottom Dock */}
-      <nav
+      {/* Mobile & Tablet — Aceternity-style Magnifying Floating Bottom Dock */}
+      <motion.nav
         aria-label="Primary mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-3 sm:pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] lg:hidden"
+        initial={reducedMotion ? false : { y: 28, opacity: 0, scale: 0.96 }}
+        animate={reducedMotion ? undefined : { y: 0, opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 280, damping: 24, delay: 0.12 }}
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] sm:px-4 sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] lg:hidden"
       >
-        <div className="flex w-full max-w-[430px] items-center justify-between gap-0.5 rounded-2xl border border-border bg-surface/95 px-1.5 py-1.5 shadow-[0_12px_36px_rgba(37,37,37,0.12)] backdrop-blur-md sm:gap-1 sm:px-2">
-          {MOBILE_NAV_ITEMS.map((item) => {
-            const Icon = ICON_MAP[item.id];
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavigate(item.id)}
-                aria-label={`Navigate to ${item.label}`}
-                aria-current={isActive ? "location" : undefined}
-                className={cn(
-                  "relative flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 transition-all duration-200 active:scale-95 sm:min-h-[46px] sm:px-1",
-                  isActive
-                    ? "bg-accent text-white shadow-[0_4px_12px_rgba(184,92,112,0.3)]"
-                    : "text-text-secondary hover:bg-surface-secondary/70 hover:text-foreground"
-                )}
-              >
-                <Icon className="h-[16px] w-[16px] shrink-0 stroke-[1.8] sm:h-[18px] sm:w-[18px]" />
-                <span className="truncate font-sans text-[9px] font-medium leading-none tracking-[0.01em] sm:text-[10px] sm:tracking-[0.02em]">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+        <div
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse" || e.pointerType === "touch") {
+              mobileMouseX.set(e.clientX);
+            }
+          }}
+          onPointerLeave={() => mobileMouseX.set(Infinity)}
+          onTouchMove={(e) => {
+            const touch = e.touches[0];
+            if (touch) mobileMouseX.set(touch.clientX);
+          }}
+          onTouchEnd={() => mobileMouseX.set(Infinity)}
+          className="flex h-[60px] items-end gap-2 rounded-full border border-border bg-surface/92 px-3 pb-2.5 shadow-[0_14px_38px_rgba(37,37,37,0.16)] backdrop-blur-md sm:h-[64px] sm:gap-3 sm:px-4"
+        >
+          {MOBILE_NAV_ITEMS.map((item) => (
+            <MobileDockIcon
+              key={item.id}
+              id={item.id}
+              label={item.label}
+              isActive={activeSection === item.id}
+              mouseX={mobileMouseX}
+              onNavigate={handleNavigate}
+              reducedMotion={reducedMotion}
+            />
+          ))}
 
-          <div className="bg-border/80 mx-0.5 h-6 w-px shrink-0" aria-hidden="true" />
+          <div className="bg-border/80 mb-2 h-6 w-px shrink-0" aria-hidden="true" />
 
-          <button
+          <motion.button
             type="button"
             onClick={toggleTheme}
+            whileTap={reducedMotion ? undefined : { scale: 0.88, rotate: -15 }}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-2 text-foreground transition-colors duration-200 hover:bg-surface-secondary/70 hover:text-accent active:scale-95 sm:min-h-[46px] sm:px-2.5"
+            className="flex h-10 w-10 shrink-0 items-center justify-center text-foreground transition-colors duration-200 hover:text-accent"
           >
             <motion.span
               key={isDark ? "sun-mobile" : "moon-mobile"}
@@ -333,9 +418,9 @@ export function Dock() {
                 <Moon className="h-[18px] w-[18px] stroke-[1.8]" />
               )}
             </motion.span>
-          </button>
+          </motion.button>
         </div>
-      </nav>
+      </motion.nav>
     </>
   );
 }
