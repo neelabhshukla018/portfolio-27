@@ -42,11 +42,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "neelXdev",
+    default: "Neelabh Shukla | Full Stack Developer & AI Engineer",
     template: "%s | Neelabh Shukla",
   },
   description:
-    "Personal portfolio of Neelabh Shukla — Full-Stack Developer building modern web applications, intelligent AI solutions, and designable real-world products. GSSoC '26 Top 1% Contributor (Rank 31).",
+    "Explore Neelabh Shukla's portfolio — Full Stack Developer and AI Engineer building modern web applications and AI-powered products.",
   keywords: [
     "Neelabh Shukla",
     "Full-Stack Developer",
@@ -64,23 +64,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_CONFIG.siteUrl,
-    title: "Neelabh Shukla — Full Stack Developer | AI Engineer | Product Builder",
-    description: "Building thoughtful digital experiences with code and AI.",
+    title: "Neelabh Shukla — Full Stack Developer & AI Engineer",
+    description:
+      "Explore my work, projects and technical experience in full-stack development and AI engineering.",
     siteName: "Neelabh Shukla Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Neelabh Shukla — Full Stack Developer | AI Engineer | Product Builder",
+        alt: "Neelabh Shukla — Full Stack Developer & AI Engineer",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Neelabh Shukla — Full Stack Developer | AI Engineer | Product Builder",
-    description: "Building thoughtful digital experiences with code and AI.",
+    title: "Neelabh Shukla — Full Stack Developer & AI Engineer",
+    description:
+      "Full Stack Developer and AI Engineer building modern web applications and AI-powered products.",
     images: ["/og-image.png"],
   },
   robots: {

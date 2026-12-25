@@ -65,7 +65,11 @@ export const SITE_CONFIG = {
   leetcodeUrl: "https://leetcode.com/u/neelabhshukla018/",
   instagramUrl: "https://www.instagram.com/nillxdev?knvt=bnlycjcxYWMxaWdu",
   twitterUrl: "https://x.com/Neelabh01845",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL &&
+    !process.env.NEXT_PUBLIC_SITE_URL.includes("localhost")
+      ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")
+      : "https://18.neelx.workers.dev",
 } as const;
 
 export const ABOUT_CONTENT = {
