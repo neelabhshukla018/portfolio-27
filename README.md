@@ -274,10 +274,10 @@ B.Tech Computer Science & Engineering — Shri Ramswaroop Memorial University (2
 
 Interested in full-stack development, AI engineering, building useful products, and open source.
 
-- [Portfolio](https://18.neelx.workers.dev)
-- [GitHub](https://github.com/neelabhshukla018)
-- [LinkedIn](https://www.linkedin.com/in/neelabhshukla018/)
-- [LeetCode](https://leetcode.com/u/neelabhshukla018/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-18.neelx.workers.dev-B85C70?style=for-the-badge&logo=cloudflare&logoColor=white)](https://18.neelx.workers.dev)
+[![GitHub](https://img.shields.io/badge/GitHub-neelabhshukla018-302326?style=for-the-badge&logo=github&logoColor=white)](https://github.com/neelabhshukla018)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Neelabh_Shukla-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/neelabhshukla018/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-neelabhshukla018-FFA116?style=for-the-badge&logo=leetcode&logoColor=111111)](https://leetcode.com/u/neelabhshukla018/)
 
 ---
 
