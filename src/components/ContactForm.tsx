@@ -120,17 +120,18 @@ export function ContactForm() {
           eyebrow="Contact"
           title="Start a conversation"
           handNote="say hello"
+          centerOnMobile
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Editorial CTA & Direct Links */}
           <div className="flex flex-col lg:col-span-5">
-            <div>
+            <div className="text-center lg:text-left">
               <p className="font-hand text-accent text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.08] font-semibold">
                 Let&apos;s build something meaningful together.
               </p>
 
-              <p className="mt-5 max-w-md text-base leading-relaxed text-text-secondary">
+              <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-text-secondary lg:mx-0">
                 Whether you have a product idea, internship opportunity, open-source collaboration, or just want to talk engineering — my inbox is open.
               </p>
 
@@ -151,53 +152,53 @@ export function ContactForm() {
             </div>
 
             <div className="mt-10 border-t border-border/80 pt-6">
-              <div className="mb-3 font-mono text-[10px] tracking-[0.16em] text-text-muted uppercase">
+              <div className="mb-3 text-center font-mono text-[10px] tracking-[0.16em] text-text-muted uppercase lg:text-left">
                 Elsewhere on the web
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 lg:justify-start lg:gap-3">
                 <a
                   href={SITE_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <GitHubMark className="h-4 w-4" />
+                  <GitHubMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   <span>GitHub</span>
                 </a>
                 <a
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <LinkedInMark className="h-4 w-4" />
+                  <LinkedInMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={SITE_CONFIG.leetcodeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <LeetCodeMark className="h-4 w-4" />
+                  <LeetCodeMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   <span>LeetCode</span>
                 </a>
                 <a
                   href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <InstagramMark className="h-4 w-4" />
+                  <InstagramMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   <span>Instagram</span>
                 </a>
                 <a
                   href={SITE_CONFIG.twitterUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <XMark className="h-4 w-4" />
+                  <XMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   <span>X</span>
                 </a>
               </div>

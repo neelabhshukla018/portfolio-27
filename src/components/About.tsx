@@ -37,6 +37,7 @@ export function About() {
           eyebrow="About"
           title="Crafting with intention"
           handNote="behind the code"
+          centerOnMobile
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">

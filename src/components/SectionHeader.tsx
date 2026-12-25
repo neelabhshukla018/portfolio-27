@@ -14,6 +14,8 @@ interface SectionHeaderProps {
   subtitle?: string;
   dark?: boolean;
   className?: string;
+  titleClassName?: string;
+  centerOnMobile?: boolean;
 }
 
 export function SectionHeader({
@@ -22,6 +24,8 @@ export function SectionHeader({
   subtitle,
   dark = false,
   className,
+  titleClassName,
+  centerOnMobile = false,
 }: SectionHeaderProps) {
   const flourishRef = useRef<SVGPathElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -63,18 +67,36 @@ export function SectionHeader({
   }, [reducedMotion]);
 
   return (
-    <div ref={headerRef} className={cn("mb-12 md:mb-16", className)}>
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
+    <div
+      ref={headerRef}
+      className={cn(
+        "mb-12 md:mb-16",
+        centerOnMobile && "flex flex-col items-center text-center lg:block lg:text-left",
+        className
+      )}
+    >
+      <div
+        className={cn(
+          "flex flex-wrap items-end gap-x-5 gap-y-1",
+          centerOnMobile && "items-center justify-center gap-x-3 gap-y-1.5 sm:gap-x-4 lg:items-end lg:justify-start lg:gap-x-5 lg:gap-y-1"
+        )}
+      >
         <h2
           className={cn(
             "font-serif text-3xl leading-[1.08] font-medium tracking-[-0.02em] sm:text-4xl lg:text-[3.15rem]",
-            dark ? "text-dark-section-text" : "text-foreground"
+            dark ? "text-dark-section-text" : "text-foreground",
+            titleClassName
           )}
         >
           {title}
         </h2>
         {handNote && (
-          <span className="font-hand text-accent -rotate-2 pb-1 text-2xl leading-none font-semibold md:text-3xl">
+          <span
+            className={cn(
+              "font-hand text-accent -rotate-2 pb-1 text-2xl leading-none font-semibold md:text-3xl",
+              centerOnMobile && "pb-0 lg:pb-1"
+            )}
+          >
             {handNote}
           </span>
         )}
@@ -83,7 +105,10 @@ export function SectionHeader({
       {/* Pen-drawn flourish rule */}
       <svg
         viewBox="0 0 156 16"
-        className="mt-3 h-4 w-36 overflow-visible md:w-40"
+        className={cn(
+          "mt-3 h-4 w-36 overflow-visible md:w-40",
+          centerOnMobile && "mx-auto lg:mx-0"
+        )}
         fill="none"
         aria-hidden="true"
       >
@@ -100,7 +125,8 @@ export function SectionHeader({
         <p
           className={cn(
             "mt-4 max-w-2xl text-base leading-relaxed md:text-[1.0625rem]",
-            dark ? "text-dark-section-text/72" : "text-text-secondary"
+            dark ? "text-dark-section-text/72" : "text-text-secondary",
+            centerOnMobile && "mx-auto lg:mx-0"
           )}
         >
           {subtitle}

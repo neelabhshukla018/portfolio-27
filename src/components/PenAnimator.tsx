@@ -228,7 +228,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
 
   return (
     <div className={className}>
-      <div className="relative w-full max-w-[750px] select-none">
+      <div className="relative mx-auto w-full max-w-[750px] select-none lg:mx-0">
         {/* Accessible text fallback for screen readers & SEO */}
         <span className="sr-only">Neelabh Shukla.</span>
 
@@ -292,7 +292,7 @@ export function PenAnimator({ className }: PenAnimatorProps) {
         {/* Animated 3D-styled Fountain Pen tracking the exact nib position */}
         <div
           ref={penWrapperRef}
-          className="pointer-events-none absolute z-20 hidden w-[clamp(4.25rem,8vw,6.25rem)] will-change-transform sm:block"
+          className="pointer-events-none absolute z-20 block w-[clamp(2.45rem,10.5vw,4rem)] will-change-transform sm:w-[clamp(4.25rem,8vw,6.25rem)]"
           style={{
             left: "97.5%",
             top: "84%",

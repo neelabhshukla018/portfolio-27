@@ -97,8 +97,8 @@ export function Hero() {
 
       <div className="studio-container relative z-10">
         {/* Top studio quote bar */}
-        <div className="relative mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5 sm:mb-14">
-          <p className="flex flex-wrap items-center gap-x-[0.32em] gap-y-1 font-serif text-base font-semibold italic tracking-[0.01em] text-foreground/90 sm:text-lg lg:text-[1.1875rem]">
+        <div className="relative mb-10 flex flex-col items-center gap-3.5 border-b border-border/80 pb-5 sm:mb-14 sm:gap-4 lg:flex-row lg:flex-wrap lg:justify-between">
+          <p className="flex flex-wrap items-center justify-center gap-x-[0.32em] gap-y-1 text-center font-serif text-[0.95rem] font-semibold italic tracking-[0.01em] text-foreground/90 sm:text-lg lg:justify-start lg:text-left lg:text-[1.1875rem]">
             {TOP_QUOTE_WORDS.map((word, index) => (
               <motion.span
                 key={`${word}-${index}`}
@@ -124,32 +124,34 @@ export function Hero() {
             ))}
           </p>
 
-          <motion.div
-            {...enterProps(0.14)}
-            aria-label="Current local time and date"
-            className="inline-flex shrink-0 items-baseline gap-4 font-sans text-base tracking-[0.01em] text-foreground tabular-nums sm:gap-5 sm:text-lg lg:text-[1.15rem]"
-          >
-            <span className="font-medium">
-              {liveClock ? liveClock.time : "--:--:--"}
-            </span>
-            <span className="text-accent/70 font-light" aria-hidden="true">
-              /
-            </span>
-            <span className="font-normal text-text-secondary">
-              {liveClock ? liveClock.date : ""}
-            </span>
-          </motion.div>
+          <div className="flex w-full items-center justify-between gap-2 sm:gap-4 lg:contents">
+            <motion.div
+              {...enterProps(0.14)}
+              aria-label="Current local time and date"
+              className="inline-flex shrink-0 items-baseline gap-2 font-sans text-xs tracking-[0.01em] text-foreground tabular-nums sm:gap-5 sm:text-lg lg:text-[1.15rem]"
+            >
+              <span className="font-medium">
+                {liveClock ? liveClock.time : "--:--:--"}
+              </span>
+              <span className="text-accent/70 font-light" aria-hidden="true">
+                /
+              </span>
+              <span className="font-normal text-text-secondary">
+                {liveClock ? liveClock.date : ""}
+              </span>
+            </motion.div>
 
-          <motion.a
-            href="/resume/Neelabh%27s_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...enterProps(0.18)}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold tracking-[0.04em] text-white shadow-[0_6px_16px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_22px_rgba(150,63,85,0.3)] sm:px-5 sm:py-2.5 sm:text-[13px]"
-          >
-            <span>Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </motion.a>
+            <motion.a
+              href="/resume/Neelabh%27s_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              {...enterProps(0.18)}
+              className="group ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-white shadow-[0_6px_16px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_22px_rgba(150,63,85,0.3)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px] lg:ml-0"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+          </div>
 
           {/* Animated accent hairline sweeping across the baseline */}
           <motion.span
@@ -193,7 +195,7 @@ export function Hero() {
         {/* Main Editorial Split */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Identity Column */}
-          <div className="lg:col-span-7">
+          <div className="text-center lg:col-span-7 lg:text-left">
             <motion.p
               {...enterProps(0.08)}
               className="font-hand text-accent mb-2 text-3xl leading-none font-semibold sm:text-4xl"
@@ -203,15 +205,15 @@ export function Hero() {
 
             <h1 className="sr-only">{SITE_CONFIG.name}</h1>
 
-            <div className="mt-1 mb-2">
+            <div className="mt-1 mb-2 pr-5 sm:pr-0">
               <PenAnimator />
             </div>
 
             <motion.div
               {...enterProps(0.2)}
-              className="mt-5 flex flex-wrap items-center gap-3"
+              className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 lg:justify-start lg:gap-3"
             >
-              <span className="bg-foreground inline-block h-[1.5px] w-8" aria-hidden="true" />
+              <span className="bg-foreground inline-block h-[1.5px] w-6 sm:w-8" aria-hidden="true" />
               <span className="font-serif text-lg font-bold italic tracking-[-0.01em] text-foreground sm:text-xl">
                 {SITE_CONFIG.role}
               </span>
@@ -225,14 +227,14 @@ export function Hero() {
 
             <motion.p
               {...enterProps(0.26)}
-              className="mt-7 max-w-xl font-serif text-xl leading-snug font-normal italic text-foreground/90 sm:text-2xl"
+              className="mx-auto mt-7 max-w-xl font-serif text-xl leading-snug font-normal italic text-foreground/90 sm:text-2xl lg:mx-0"
             >
               &ldquo;{SITE_CONFIG.tagline}&rdquo;
             </motion.p>
 
             <motion.p
               {...enterProps(0.32)}
-              className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary sm:text-[1.0625rem]"
+              className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-text-secondary sm:text-[1.0625rem] lg:mx-0"
             >
               {SITE_CONFIG.description}
             </motion.p>
@@ -240,21 +242,21 @@ export function Hero() {
             {/* Primary CTAs */}
             <motion.div
               {...enterProps(0.38)}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
+              className="mt-9 flex flex-nowrap items-center justify-center gap-2 sm:gap-3.5 lg:flex-wrap lg:justify-start"
             >
               <a
                 href="#projects"
-                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(184,92,112,0.26)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(150,63,85,0.32)]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3.5 py-2.5 text-[11.5px] font-semibold text-white shadow-[0_10px_24px_rgba(184,92,112,0.26)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(150,63,85,0.32)] min-[380px]:px-5 min-[380px]:text-[13px] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>Explore Projects</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
               </a>
 
               <a
                 href="#contact"
-                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-foreground/20 bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/50"
+                className="group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/20 bg-surface px-3.5 py-2.5 text-[11.5px] font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/50 min-[380px]:px-5 min-[380px]:text-[13px] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-sm"
               >
-                <GmailMark className="h-4 w-4" />
+                <GmailMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>Let&apos;s Connect</span>
               </a>
             </motion.div>
@@ -262,37 +264,37 @@ export function Hero() {
             {/* Social Links */}
             <motion.div
               {...enterProps(0.44)}
-              className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/80 pt-6"
+              className="mt-9 flex flex-nowrap items-center justify-between gap-2 border-t border-border/80 pt-6 sm:justify-center sm:gap-x-6 lg:flex-wrap lg:justify-start lg:gap-x-6 lg:gap-y-3"
             >
               <a
                 href={SITE_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+                className="editorial-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-text-secondary transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
               >
-                <GitHubMark className="h-4 w-4" />
+                <GitHubMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60 sm:h-3.5 sm:w-3.5" />
               </a>
               <a
                 href={SITE_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+                className="editorial-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-text-secondary transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
               >
-                <LinkedInMark className="h-4 w-4" />
+                <LinkedInMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60 sm:h-3.5 sm:w-3.5" />
               </a>
               <a
                 href={SITE_CONFIG.leetcodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
+                className="editorial-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-text-secondary transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
               >
-                <LeetCodeMark className="h-4 w-4" />
+                <LeetCodeMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>LeetCode</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-60 sm:h-3.5 sm:w-3.5" />
               </a>
             </motion.div>
           </div>

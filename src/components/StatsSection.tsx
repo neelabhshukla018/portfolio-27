@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CalendarCheck2,
@@ -44,6 +44,8 @@ function formatShortDate(isoDate: string): string {
 }
 
 function ContributionHeatmap({ days }: { days: GitHubContributionDay[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
   const { weeks, monthLabels } = useMemo(() => {
     const grouped: GitHubContributionDay[][] = [];
     for (let i = 0; i < days.length; i += 7) {
@@ -68,8 +70,17 @@ function ContributionHeatmap({ days }: { days: GitHubContributionDay[] }) {
     return { weeks: grouped, monthLabels: labels };
   }, [days]);
 
+  // Default scroll position to the latest contributions (right edge) on scrollable viewports
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || days.length === 0) return;
+    if (el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [days]);
+
   return (
-    <div className="heatmap-scroll w-full pb-2">
+    <div ref={scrollRef} className="heatmap-scroll w-full pb-2">
       <div className="min-w-[720px] lg:min-w-0">
         {/* Month Labels */}
         <div className="mb-2 flex items-end pl-9">
@@ -170,16 +181,16 @@ function StatBox({
   return (
     <div
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 sm:p-5",
+        "group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-3 transition-all duration-200 hover:-translate-y-0.5 sm:p-5",
         accent
           ? "border-accent/35 bg-[linear-gradient(155deg,rgba(233,198,204,0.34)_0%,rgba(248,240,237,0.92)_100%)] shadow-[0_8px_24px_-16px_rgba(184,92,112,0.4)] hover:border-accent/60 dark:border-accent/45 dark:bg-[linear-gradient(155deg,rgba(214,117,137,0.22)_0%,rgba(33,26,29,0.96)_100%)] dark:shadow-[0_10px_28px_-14px_rgba(214,117,137,0.28)]"
           : "border-border bg-background hover:border-accent/40 hover:shadow-[0_10px_24px_-18px_rgba(48,35,38,0.2)]"
       )}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-start justify-between gap-1.5 sm:items-center sm:gap-2">
         <span
           className={cn(
-            "font-mono text-[10px] font-medium tracking-[0.14em] uppercase",
+            "min-w-0 font-mono text-[9px] leading-tight font-medium tracking-[0.06em] uppercase sm:text-[10px] sm:tracking-[0.14em]",
             accent ? "text-text-muted dark:text-text-secondary" : "text-text-muted"
           )}
         >
@@ -187,7 +198,7 @@ function StatBox({
         </span>
         <span
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors",
+            "flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors sm:h-8 sm:w-8 sm:rounded-xl",
             accent
               ? "border-accent/30 bg-accent/12 text-accent-hover dark:border-accent/40 dark:bg-accent/20 dark:text-accent"
               : "border-border bg-surface text-text-secondary group-hover:border-accent/35 group-hover:text-accent"
@@ -197,17 +208,17 @@ function StatBox({
         </span>
       </div>
 
-      <div className="mt-4">
-        <div className="flex items-baseline gap-1.5">
-          <span className="font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-[1.9rem]">
+      <div className="mt-3 sm:mt-4">
+        <div className="flex items-baseline gap-1 sm:gap-1.5">
+          <span className="font-mono text-xl font-semibold tracking-tight text-foreground sm:text-[1.9rem]">
             {value}
           </span>
           {suffix && (
-            <span className="font-mono text-xs text-text-muted">{suffix}</span>
+            <span className="font-mono text-[10px] text-text-muted sm:text-xs">{suffix}</span>
           )}
         </div>
         {sublabel && (
-          <p className="mt-1 truncate font-mono text-[10px] text-text-secondary">
+          <p className="mt-1 truncate font-mono text-[9px] text-text-secondary sm:text-[10px]">
             {sublabel}
           </p>
         )}
@@ -269,13 +280,27 @@ export function StatsSection() {
           title="Contribution pulse"
           handNote="live from GitHub"
           subtitle="Real-time contributions and streaks pulled directly from my GitHub account."
-          className="mb-8 md:mb-12"
+          className="mb-5 md:mb-6 lg:mb-12"
+          centerOnMobile
         />
 
+        {/* Mobile & Tablet centered Open GitHub button below heading/subtitle */}
+        <div className="mb-8 flex justify-center lg:hidden">
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/btn inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-surface px-5 py-2.5 font-sans text-xs font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+          >
+            <span>Open GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </a>
+        </div>
+
         {/* Full-Width Warm Rose-Cream Card */}
-        <article className="relative w-full overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-[0_24px_60px_-32px_rgba(48,35,38,0.16)] sm:p-8 lg:p-10">
+        <article className="relative w-full overflow-hidden rounded-3xl border border-border bg-surface p-4 shadow-[0_24px_60px_-32px_rgba(48,35,38,0.16)] sm:p-8 lg:p-10">
           {/* Header Row */}
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-4 border-b border-border/80 pb-5 sm:mb-7 lg:justify-between">
             <div className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-background">
                 <GitHubMark className="h-5 w-5" />
@@ -291,7 +316,7 @@ export function StatsSection() {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 font-sans text-xs font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+              className="group/btn hidden items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 font-sans text-xs font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
             >
               <span>Open GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -303,7 +328,7 @@ export function StatsSection() {
           ) : github?.available ? (
             <div className="space-y-6">
               {/* 4 Clean Metric Boxes */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                 <StatBox
                   label="Total Contributions"
                   value={github.totalContributions?.toLocaleString() ?? "—"}

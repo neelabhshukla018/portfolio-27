@@ -23,6 +23,8 @@ export function Experience() {
           eyebrow="Experience"
           title="Shipping real-world work"
           handNote="hands-on impact"
+          titleClassName="max-lg:text-[clamp(1.6rem,6.8vw,2.35rem)] max-lg:leading-[1.14] max-lg:text-balance"
+          centerOnMobile
         />
 
         <div className="divide-y divide-border border-y border-border">
@@ -57,14 +59,20 @@ export function Experience() {
                   )}
                 </h3>
 
-                <div className="mt-3 flex flex-col gap-1.5 text-sm text-text-secondary">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs">
-                    <Calendar className="h-3.5 w-3.5 text-accent" />
-                    {item.duration}
+                <div
+                  className={
+                    item.id === "gssoc-2026"
+                      ? "mt-3 flex flex-col items-start gap-1.5 text-sm text-text-secondary"
+                      : "mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 text-sm text-text-secondary lg:flex lg:flex-col lg:items-start lg:justify-start lg:gap-1.5"
+                  }
+                >
+                  <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[11px] sm:gap-2 sm:text-xs lg:text-xs">
+                    <Calendar className="h-3.5 w-3.5 shrink-0 text-accent" />
+                    <span className="leading-snug">{item.duration}</span>
                   </span>
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 text-text-muted" />
-                    {item.location}
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] sm:gap-2 sm:text-sm">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-text-muted" />
+                    <span>{item.location}</span>
                   </span>
                 </div>
               </div>

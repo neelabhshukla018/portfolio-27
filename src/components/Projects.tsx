@@ -187,16 +187,16 @@ function StackedProjectCard({
               </ul>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 border-t border-border/75 pt-5">
+            <div className="flex flex-nowrap items-center gap-2 border-t border-border/75 pt-5 sm:gap-3 lg:flex-wrap">
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex min-h-[44px] items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 font-sans text-[13px] font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/60"
+                className="group/btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/20 bg-background px-3 py-2.5 font-sans text-[12px] font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/60 sm:flex-none sm:gap-2 sm:px-5 sm:text-[13px]"
               >
-                <GitHubMark className="h-4 w-4" />
+                <GitHubMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-65 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-65 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </a>
 
               {hasLiveUrl ? (
@@ -204,19 +204,19 @@ function StackedProjectCard({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-sans text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_12px_24px_rgba(150,63,85,0.32)]"
+                  className="group/btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 py-2.5 font-sans text-[12px] font-semibold text-white shadow-[0_8px_20px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_12px_24px_rgba(150,63,85,0.32)] sm:flex-none sm:gap-2 sm:px-5 sm:text-[13px]"
                 >
-                  <Globe className="h-3.5 w-3.5" />
+                  <Globe className="h-3.5 w-3.5 shrink-0" />
                   <span>Live Preview</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 </a>
               ) : (
                 <span
                   title="Live preview link coming soon"
                   aria-disabled="true"
-                  className="inline-flex min-h-[44px] cursor-default items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-5 py-2.5 font-sans text-[13px] font-semibold text-accent-hover/85"
+                  className="inline-flex min-h-[44px] flex-1 cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-accent/35 bg-accent/10 px-3 py-2.5 font-sans text-[12px] font-semibold text-accent-hover/85 sm:flex-none sm:gap-2 sm:px-5 sm:text-[13px]"
                 >
-                  <Globe className="h-3.5 w-3.5" />
+                  <Globe className="h-3.5 w-3.5 shrink-0" />
                   <span>Live Preview</span>
                   <span className="rounded-full bg-accent/15 px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.08em] uppercase">
                     Soon
@@ -270,6 +270,7 @@ export function Projects() {
             handNote="stacked one by one"
             subtitle="Scroll through each build — cards glide and stack one over another, featuring real previews, key highlights, tech logos, and links."
             className="mb-10 md:mb-12"
+            centerOnMobile
           />
         </motion.div>
 

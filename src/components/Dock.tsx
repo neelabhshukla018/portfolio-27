@@ -121,6 +121,8 @@ function buildInkBlotPolygon(
   return `polygon(${coords.join(", ")})`;
 }
 
+const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => item.id !== "education");
+
 export function Dock() {
   const activeSection = useActiveSection();
   const reducedMotion = useReducedMotion();
@@ -282,10 +284,10 @@ export function Dock() {
       {/* Mobile & Tablet — Floating Bottom Dock */}
       <nav
         aria-label="Primary mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-3 sm:pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] lg:hidden"
       >
-        <div className="flex w-full max-w-[430px] items-center justify-between rounded-2xl border border-border bg-surface/95 px-2 py-1.5 shadow-[0_12px_36px_rgba(37,37,37,0.12)] backdrop-blur-md">
-          {NAV_ITEMS.map((item) => {
+        <div className="flex w-full max-w-[430px] items-center justify-between gap-0.5 rounded-2xl border border-border bg-surface/95 px-1.5 py-1.5 shadow-[0_12px_36px_rgba(37,37,37,0.12)] backdrop-blur-md sm:gap-1 sm:px-2">
+          {MOBILE_NAV_ITEMS.map((item) => {
             const Icon = ICON_MAP[item.id];
             const isActive = activeSection === item.id;
             return (
@@ -296,14 +298,14 @@ export function Dock() {
                 aria-label={`Navigate to ${item.label}`}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-all duration-200 active:scale-95",
+                  "relative flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 transition-all duration-200 active:scale-95 sm:min-h-[46px] sm:px-1",
                   isActive
                     ? "bg-accent text-white shadow-[0_4px_12px_rgba(184,92,112,0.3)]"
                     : "text-text-secondary hover:bg-surface-secondary/70 hover:text-foreground"
                 )}
               >
-                <Icon className="h-[18px] w-[18px] stroke-[1.8]" />
-                <span className="font-sans text-[10px] font-medium leading-none tracking-[0.02em]">
+                <Icon className="h-[16px] w-[16px] shrink-0 stroke-[1.8] sm:h-[18px] sm:w-[18px]" />
+                <span className="truncate font-sans text-[9px] font-medium leading-none tracking-[0.01em] sm:text-[10px] sm:tracking-[0.02em]">
                   {item.label}
                 </span>
               </button>
@@ -316,7 +318,7 @@ export function Dock() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex min-h-[46px] shrink-0 items-center justify-center rounded-xl px-2.5 text-foreground transition-colors duration-200 hover:bg-surface-secondary/70 hover:text-accent active:scale-95"
+            className="flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-2 text-foreground transition-colors duration-200 hover:bg-surface-secondary/70 hover:text-accent active:scale-95 sm:min-h-[46px] sm:px-2.5"
           >
             <motion.span
               key={isDark ? "sun-mobile" : "moon-mobile"}

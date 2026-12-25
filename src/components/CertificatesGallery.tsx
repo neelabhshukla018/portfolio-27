@@ -170,6 +170,7 @@ export function CertificatesGallery({ certificates }: CertificatesGalleryProps) 
           title="Certificates & Achievements"
           handNote="framed milestones"
           subtitle="A curated wall of certifications, recognitions, and milestones earned along the way."
+          centerOnMobile
         />
 
         {hasTriptych && gssoc && smartly && lor ? (
