@@ -363,7 +363,7 @@ export function ContactForm() {
                 )}
               </AnimatePresence>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="submit"
                   disabled={isSubmitting}
