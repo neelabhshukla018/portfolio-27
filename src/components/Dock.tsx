@@ -110,9 +110,9 @@ function buildInkBlotPolygon(
     const wave =
       1 +
       wobble *
-        (0.48 * Math.sin(5 * angle + phase) +
-          0.32 * Math.cos(9 * angle - phase * 1.4) +
-          0.2 * Math.sin(13 * angle + phase * 0.7));
+      (0.48 * Math.sin(5 * angle + phase) +
+        0.32 * Math.cos(9 * angle - phase * 1.4) +
+        0.2 * Math.sin(13 * angle + phase * 0.7));
     const r = Math.max(0, radius * wave);
     const px = (cx + Math.cos(angle) * r).toFixed(1);
     const py = (cy + Math.sin(angle) * r).toFixed(1);
