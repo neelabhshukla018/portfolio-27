@@ -1,0 +1,214 @@
+/**
+ * Design Tokens — Neelabh Shukla Portfolio
+ * Extracted directly from:
+ *   - src/app/globals.css
+ *   - src/app/layout.tsx
+ *   - src/components/*.tsx
+ *
+ * NOTE: Every value below is verified from the source code.
+ * Do not modify original source files when consuming these tokens.
+ */
+
+:root {
+  /* ==========================================================================
+   * 1. Color System — Light Mode (Default)
+   * Source: src/app/globals.css (:root)
+   * ========================================================================== */
+  --background: #F8F0ED;            /* Warm blush-cream primary canvas */
+  --surface: #FFF9F6;               /* Crisp warm ivory surface / cards */
+  --surface-secondary: #F1E2DE;     /* Soft rose-tinted secondary surface */
+  --foreground: #302326;            /* Deep espresso-burgundy primary ink */
+  --secondary: #76646A;             /* Muted mauve-brown secondary text */
+  --text-secondary: #76646A;        /* Alias for --secondary */
+  --text-muted: #A18E93;            /* Soft dusty-taupe muted text */
+  --accent: #B85C70;                /* Signature dusty-rose primary accent */
+  --accent-hover: #963F55;          /* Deepened rose hover state */
+  --accent-soft: #E9C6CC;           /* Pale blush accent wash / highlight */
+  --border: #E8D5D3;                /* Warm rose-hairline border */
+  --dark-section: #302326;          /* Deep espresso dark contrast panel */
+  --dark-section-text: #FFF9F6;     /* Light ivory text on dark panels */
+  --success: #71836D;               /* Muted sage green success indicator */
+
+  /* Selection & Status Colors (Component-level exact values) */
+  --selection-bg: rgba(184, 92, 112, 0.22);
+  --error-text: #A93F2B;            /* Form validation error text (light) */
+  --error-border: rgba(199, 90, 68, 0.4);
+  --error-bg: rgba(199, 90, 68, 0.1);
+  --error-banner-text: #7E2D1D;
+  --success-banner-text: #2E4B33;
+
+  /* Stacked Project Card Tones (Light Mode) */
+  --project-card-tone-1: #FFF9F6;   /* bg-surface */
+  --project-card-tone-2: #FDF3F0;
+  --project-card-border-2: #E4C9C5;
+  --project-card-tone-3: #FAF0EC;
+  --project-card-border-3: #DEC1BD;
+  --project-card-tone-4: #FFF9F6;   /* bg-surface */
+
+  /* GitHub Heatmap Well & Ramp (Dark Well in StatsSection.tsx) */
+  --heatmap-well-start: #24191C;
+  --heatmap-well-end: #1A1214;
+  --heatmap-well-border: #3B2A2E;
+  --heatmap-level-0: rgba(255, 255, 255, 0.07);
+  --heatmap-level-1: #5E313D;
+  --heatmap-level-2: #8F4557;
+  --heatmap-level-3: #C46177;
+  --heatmap-level-4: #EE93A7;
+
+  /* Museum Certificate Frame (CertificatesGallery.tsx) */
+  --frame-wood-light: #523C40;
+  --frame-wood-mid: #342428;
+  --frame-wood-dark: #23181B;
+  --frame-brass-fillet: #CFAF9F;
+  --frame-mat-board: #FCF6F2;
+  --frame-window-border: #DFCECA;
+  --plaque-border: #D9C4BC;
+  --plaque-bg-top: #FFF9F6;
+  --plaque-bg-bottom: #F5EAE5;
+
+  /* ==========================================================================
+   * 2. Typography System
+   * Source: src/app/layout.tsx (next/font/google) & src/app/globals.css
+   * ========================================================================== */
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Fluid Type Scale Helpers */
+  --text-hero-name: clamp(2.65rem, 6.4vw, 5.75rem);
+  --leading-hero-name: 0.99;
+  --tracking-hero-name: -0.025em;
+
+  --text-section-title: clamp(2rem, 4vw, 3.35rem);
+  --leading-section-title: 1.06;
+  --tracking-section-title: -0.02em;
+
+  --text-about-lead: clamp(1.45rem, 2.6vw, 2.15rem);
+  --text-contact-cta: clamp(2rem, 3.6vw, 2.75rem);
+  --text-closing-title: clamp(1.4rem, 2.4vw, 1.85rem);
+
+  /* ==========================================================================
+   * 3. Layout, Container & Spacing
+   * Source: src/app/globals.css (.studio-container)
+   * ========================================================================== */
+  --container-max-width: 1440px;
+  --container-px-mobile: clamp(1.125rem, 4vw, 3.5rem);
+  --container-pl-desktop: clamp(6rem, 8.5vw, 7.75rem);
+  --container-pr-desktop: clamp(2.5rem, 5vw, 4.75rem);
+
+  --section-py-mobile: 5rem;        /* py-20 = 80px */
+  --section-py-desktop: 7rem;       /* md:py-28 = 112px */
+  --editorial-grid-size: 72px;
+  --paper-grain-size: 22px;
+
+  /* Safe-area dock offset */
+  --dock-safe-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+
+  /* ==========================================================================
+   * 4. Border Radius Scale
+   * ========================================================================== */
+  --radius-frame: 3px;              /* Museum certificate frame */
+  --radius-heatmap-cell: 3px;       /* GitHub contribution square */
+  --radius-tag: 6px;                /* rounded-md */
+  --radius-tooltip: 8px;            /* rounded-lg */
+  --radius-card-sm: 12px;           /* rounded-xl (inputs, pills, dock buttons) */
+  --radius-card-md: 16px;           /* rounded-2xl (education, stat boxes, dock) */
+  --radius-card-lg: 22px;           /* Lanyard ID badge card */
+  --radius-card-xl: 24px;           /* rounded-3xl (project cards, stats card) */
+  --radius-pill: 9999px;            /* rounded-full (CTAs, badges, mobile dock) */
+
+  /* ==========================================================================
+   * 5. Elevation & Shadows (Light Mode)
+   * ========================================================================== */
+  --shadow-dock-desktop: 0 14px 38px rgba(37, 37, 37, 0.08);
+  --shadow-dock-mobile: 0 14px 38px rgba(37, 37, 37, 0.16);
+  --shadow-cta-primary: 0 10px 24px rgba(184, 92, 112, 0.26);
+  --shadow-cta-primary-hover: 0 14px 28px rgba(150, 63, 85, 0.32);
+  --shadow-cta-sm: 0 6px 16px rgba(184, 92, 112, 0.24);
+  --shadow-dock-active: 0 6px 16px rgba(184, 92, 112, 0.28);
+  --shadow-card-education: 0 10px 30px rgba(48, 35, 38, 0.03);
+  --shadow-card-education-hover: 0 20px 44px rgba(48, 35, 38, 0.07);
+  --shadow-project-stack: 0 -10px 36px -18px rgba(48, 35, 38, 0.12), 0 26px 64px -26px rgba(48, 35, 38, 0.28);
+  --shadow-project-media: 0 18px 40px -22px rgba(48, 35, 38, 0.28);
+  --shadow-stats-card: 0 24px 60px -32px rgba(48, 35, 38, 0.16);
+  --shadow-form-card: 0 18px 46px rgba(37, 37, 37, 0.04);
+  --shadow-lanyard-card: 0 26px 54px -16px rgba(32, 20, 24, 0.34), 0 6px 18px -6px rgba(32, 20, 24, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-cert-frame: 0 22px 44px -14px rgba(48, 35, 38, 0.34), 0 8px 18px -8px rgba(48, 35, 38, 0.2), inset 0 1px 0 rgba(255, 246, 240, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --shadow-heatmap-well: inset 0 2px 18px rgba(0, 0, 0, 0.35), 0 16px 38px -22px rgba(32, 20, 24, 0.45);
+
+  /* ==========================================================================
+   * 6. Motion & Easing
+   * Source: src/lib/animations.ts, src/app/globals.css
+   * ========================================================================== */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-theme-wipe: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-link: 280ms;
+  --duration-theme-wipe: 1250ms;
+
+  /* ==========================================================================
+   * 7. Z-Index Layers
+   * ========================================================================== */
+  --z-base: 0;
+  --z-content: 10;
+  --z-lanyard-card: 20;
+  --z-lanyard-clasp: 30;
+  --z-dock: 40;
+  --z-modal: 50;
+  --z-cursor: 60;
+  --z-skip-link: 100;
+  --z-view-transition-new: 9999;
+
+  /* ==========================================================================
+   * 8. Breakpoints (Tailwind CSS v4 defaults + custom queries)
+   * ========================================================================== */
+  --bp-xs: 380px;                   /* min-[380px]: in Hero.tsx */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;                  /* Dock switches from bottom to left vertical */
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
+
+/* ============================================================================
+ * Dark Mode Overrides
+ * Source: src/app/globals.css (html.dark)
+ * ============================================================================ */
+html.dark {
+  --background: #171214;
+  --surface: #211A1D;
+  --surface-secondary: #2C2226;
+  --foreground: #F6ECEA;
+  --secondary: #C3B0B5;
+  --text-secondary: #C3B0B5;
+  --text-muted: #937E84;
+  --accent: #D67589;
+  --accent-hover: #E28B9D;
+  --accent-soft: #4B2C34;
+  --border: #382B30;
+  --dark-section: #120E10;
+  --dark-section-text: #F6ECEA;
+  --success: #86A381;
+
+  /* Status & Banner Overrides (Dark Mode) */
+  --error-text: #F09A89;
+  --error-banner-text: #F4ADA0;
+  --success-banner-text: #A9CBA7;
+
+  /* Stacked Project Card Tones (Dark Mode) */
+  --project-card-tone-1: #211A1D;   /* bg-surface */
+  --project-card-tone-2: #261D20;
+  --project-card-border-2: #423237;
+  --project-card-tone-3: #2A2024;
+  --project-card-border-3: #47353B;
+  --project-card-tone-4: #211A1D;   /* bg-surface */
+
+  /* Museum Plaque Overrides (Dark Mode) */
+  --plaque-bg-top: #2A2124;
+  --plaque-bg-bottom: #1F181B;
+
+  /* Elevation Overrides (Dark Mode) */
+  --shadow-lanyard-card: 0 28px 60px -14px rgba(0, 0, 0, 0.68), 0 8px 20px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
