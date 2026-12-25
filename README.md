@@ -1,313 +1,370 @@
-# Website Design System & Architecture Audit
+<div align="center">
 
-A complete, read-only reverse-engineering audit of the **Neelabh Shukla** portfolio website (`neelabh-shukla-portfolio`). This directory documents the verified frontend technology stack, light and dark design systems, typography, section-by-section UI/UX layout, component architecture, responsive behavior, visual assets, and ready-to-use **Google Stitch** recreation specifications.
+# Neelabh Shukla — Personal Portfolio
 
-![Next.js](https://img.shields.io/badge/Next.js-16.0.0-000000?style=flat-square&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=flat-square&logo=react&logoColor=111111)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.7-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.15.0-0055FF?style=flat-square&logo=framer&logoColor=white)
-![Anime.js](https://img.shields.io/badge/Anime.js-4.0.2-252423?style=flat-square)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-OpenNext_1.21.2-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+**Full Stack Developer | AI Engineer | Product Builder**
 
-> **Scope Note:** No application source code, assets, or generated audit documents were modified during the creation of this documentation. Every technical fact is grounded directly in the inspected repository files.
+A personal developer workspace engineered with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Cloudflare Workers — showcasing full-stack projects, engineering experience, open-source achievements, live GitHub activity, and an editorial stationery design system.
+
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-18.neelx.workers.dev-B85C70?style=for-the-badge&logo=cloudflare&logoColor=white)](https://18.neelx.workers.dev)
+[![GitHub](https://img.shields.io/badge/GitHub-neelabhshukla018-302326?style=for-the-badge&logo=github&logoColor=white)](https://github.com/neelabhshukla018)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Neelabh_Shukla-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/neelabh-shukla-45b88a2a5/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-neelabhshukla018-FFA116?style=for-the-badge&logo=leetcode&logoColor=111111)](https://leetcode.com/u/neelabhshukla018/)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat-square&logo=react&logoColor=111111)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.15-0055FF?style=flat-square&logo=framer&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-OpenNext-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+
+</div>
 
 ---
 
-## Original Website — Visual References
+## Preview
 
-The four unedited screenshots below capture the visual appearance, typography, spacing, and tactile craft identity of the original portfolio website in its default light theme.
+Snapshots of the portfolio in its default warm editorial light theme:
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="design-system-audit/references/media_1798207426064_eecda0fe.jpg" alt="Hero section featuring calligraphic signature with fountain pen, top quote bar, live clock, Resume CTA, floating left dock, and dual mobile app mockups" width="100%" />
-      <p align="center"><strong>1. Hero Section (<code>#home</code>)</strong><br /><sub>Drafting-grid canvas, top quote bar with live clock and Resume CTA, floating left vertical dock, animated fountain pen signature (<em>"Neelabh Shukla."</em>), primary/secondary pill CTAs, social links, and staggered mobile app mockups.</sub></p>
+      <img src="design-system-audit/references/media_1798207426064_eecda0fe.jpg" alt="Hero section featuring animated fountain pen signature, top quote bar, live clock, Resume CTA, floating left dock, and dual mobile showcase" width="100%" />
+      <p align="center"><strong>Hero Section (<code>#home</code>)</strong><br /><sub>Drafting-grid canvas, quote bar with live clock and Resume CTA, floating left dock, animated fountain pen signature, and staggered mobile app mockups.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="design-system-audit/references/media_1798207474079_aa9e996e.jpg" alt="Tools and craft skills section showing horizontal marquee rows for Languages, Frontend, and Backend and APIs" width="100%" />
-      <p align="center"><strong>2. Skills Section (<code>#skills</code> — "Tools &amp; craft")</strong><br /><sub>Editorial serif heading paired with tilted handwritten <em>"stack &amp; systems"</em> note, flourish underline, and edge-faded horizontal marquee rows for Languages (5), Frontend (7), and Backend &amp; APIs (6).</sub></p>
+      <img src="design-system-audit/references/media_1798207474079_aa9e996e.jpg" alt="Skills section showing edge-faded horizontal marquee rows for Languages, Frontend, and Backend and APIs" width="100%" />
+      <p align="center"><strong>Skills Section (<code>#skills</code>)</strong><br /><sub>Editorial serif header paired with handwritten annotation, pen-drawn flourish underline, and edge-faded horizontal marquee rows.</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="design-system-audit/references/media_1798207484711_bb638468.jpg" alt="SocialInt project showcase card with numbered highlights, 16:9 app preview, tech stack pills, and GitHub and Live Preview buttons" width="100%" />
-      <p align="center"><strong>3. Projects Deck (<code>#projects</code> — "SocialInt")</strong><br /><sub>Stacked project card with italic serif title, dusty-rose handwritten tagline, numbered highlights (<code>01</code>–<code>03</code>), clean 16:9 application preview, full-color tech stack pills, and GitHub / Live Preview CTAs.</sub></p>
+      <img src="design-system-audit/references/media_1798207484711_bb638468.jpg" alt="Projects showcase card for SocialInt with numbered highlights, 16:9 app preview, tech stack pills, and GitHub and Live Preview buttons" width="100%" />
+      <p align="center"><strong>Project Deck (<code>#projects</code> — SocialInt)</strong><br /><sub>Sticky stacked project card with italic serif title, numbered highlights, 16:9 application preview, tech stack pills, and GitHub / Live Preview actions.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="design-system-audit/references/media_1798207503885_61d70f4f.jpg" alt="Certificates and Achievements section with museum-framed GSSoC 2026 certificate and GS Labs Letter of Recognition" width="100%" />
-      <p align="center"><strong>4. Certificates &amp; Achievements (<code>#achievements</code>)</strong><br /><sub>Museum-wall presentation featuring the landscape GSSoC 2026 Certificate of Participation with riveted plaque on the left and the tall portrait GS Labs Letter of Recognition on the right, each hung with brass pins and wires.</sub></p>
+      <img src="design-system-audit/references/media_1798207503885_61d70f4f.jpg" alt="Certificates and Achievements section displaying museum-framed GSSoC 2026 certificate and Letter of Recognition" width="100%" />
+      <p align="center"><strong>Certificates &amp; Achievements (<code>#achievements</code>)</strong><br /><sub>Auto-discovered gallery displaying museum-framed certificates and Letter of Recognition from <code>public/certificates/</code>.</sub></p>
     </td>
   </tr>
 </table>
 
----
+<details>
+  <summary><strong>View full-page desktop screenshot</strong> (<code>public/certificates/18.neelx.workers.dev_.png</code>)</summary>
+  <br />
+  <p align="center">
+    <img src="public/certificates/18.neelx.workers.dev_.png" alt="Full-page desktop capture of Neelabh Shukla's live portfolio at 18.neelx.workers.dev" width="100%" />
+    <br />
+    <sub>Full-page desktop capture of the live site at <code>https://18.neelx.workers.dev</code>.</sub>
+  </p>
+</details>
 
-## Project Overview
-
-This audit provides a structured, developer- and designer-ready reference covering:
-
-- **Complete frontend technology stack** with verified versions, API endpoints, environment variables, and security headers.
-- **Color palette and design tokens** for both light mode (`:root`) and dark mode (`html.dark`), including component-level exact values.
-- **Typography and font hierarchy** across all four self-hosted Google Fonts (`Playfair Display`, `Manrope`, `Caveat`, `JetBrains Mono`).
-- **UI/UX design language** combining editorial magazine typography with tactile stationery craft.
-- **Page-by-page layout analysis** of the single-page portfolio from Hero (`#home`) through Contact (`#contact`).
-- **Component hierarchy** distinguishing active components from unused and empty files.
-- **Frontend architecture** covering the Next.js App Router, data flow, and Cloudflare Workers deployment.
-- **Responsive design** transformations from `360px` mobile viewports up to `1920px` ultrawide displays.
-- **Animation and interaction system** including SVG calligraphy, Verlet lanyard physics, sticky card stacking, marquees, and View Transition theme wipes.
-- **Asset inventory** documenting local images, PDFs, inline SVGs, Lucide icons, and external icon CDNs.
-- **Google Stitch recreation instructions** packaged as a ready-to-use prompt and token reference.
+<!-- TODO: Mobile screenshots can be added here once captured (e.g., docs/screenshots/mobile-home.png and docs/screenshots/mobile-projects.png). -->
 
 ---
 
-## Documentation Index
+## About the Project
 
-| File | Description |
-|---|---|
-| [TECH_STACK.md](design-system-audit/TECH_STACK.md) | Technologies, versions and dependencies |
-| [DESIGN_SYSTEM.md](design-system-audit/DESIGN_SYSTEM.md) | Colors, fonts, spacing and visual identity |
-| [UI_UX_AUDIT.md](design-system-audit/UI_UX_AUDIT.md) | Complete page and section analysis |
-| [COMPONENT_ARCHITECTURE.md](design-system-audit/COMPONENT_ARCHITECTURE.md) | Components and architecture |
-| [RESPONSIVE_AUDIT.md](design-system-audit/RESPONSIVE_AUDIT.md) | Responsive behavior and breakpoints |
-| [ASSET_INVENTORY.md](design-system-audit/ASSET_INVENTORY.md) | Images, icons, fonts and assets |
-| [STITCH_RECREATION_PROMPT.md](design-system-audit/STITCH_RECREATION_PROMPT.md) | Ready-to-use Google Stitch prompt |
-| [design-tokens.css](design-system-audit/design-tokens.css) | Extracted CSS variables |
-| [architecture-diagram.md](design-system-audit/architecture-diagram.md) | Mermaid architecture diagrams |
-| [AUDIT_SUMMARY.md](design-system-audit/AUDIT_SUMMARY.md) | Complete audit summary |
+This repository powers the personal portfolio website of **Neelabh Shukla**, live at [18.neelx.workers.dev](https://18.neelx.workers.dev).
 
----
+Rather than presenting a generic resume page, the site is designed as a single-page editorial product that helps recruiters, hiring managers, and fellow developers quickly evaluate:
 
-## Verified Technology Stack
+- **Who I am** — identity, engineering focus, and current learning direction.
+- **What I have built** — curated full-stack and AI projects with live demos, repositories, and technology stacks.
+- **Where I have contributed** — internships, client work, and verified open-source recognition (GSSoC '26 Top 50 AI Track).
+- **How actively I ship** — real-time GitHub contributions, streaks, and activity heatmap pulled directly from the GitHub API.
+- **How to reach me** — a validated, rate-limited contact form backed by Resend.
 
-All versions below are verified against `package.json` and source imports documented in [TECH_STACK.md](design-system-audit/TECH_STACK.md).
-
-### Active Technologies
-
-| Category | Technology | Version | Role |
-|---|---|---|---|
-| **Framework** | Next.js (App Router) | `^16.0.0` | SSR/SSG, routing, metadata, font optimization, API route handlers |
-| **UI Library** | React / React DOM | `^19.1.0` | Component rendering, hooks, refs, and client interactivity |
-| **Language** | TypeScript | `^5.8.3` | Static typing (`strict: true`, target `ES2022`) |
-| **Styling** | Tailwind CSS / `@tailwindcss/postcss` | `^4.1.7` | Utility-first CSS with `@theme inline` tokens |
-| **Animation (Primary)** | Framer Motion | `^12.15.0` | Scroll-linked transforms, dock magnification, reveals, and springs |
-| **Animation (SVG Draw)** | Anime.js | `^4.0.2` | Pen-drawn flourish underline in `SectionHeader.tsx` |
-| **Icons** | `lucide-react` | `^0.511.0` | Navigation, metadata, form status, and action icons |
-| **Forms** | `react-hook-form` | `^7.56.4` | Contact form state, submission, and accessibility attributes |
-| **Validation** | `zod` + `@hookform/resolvers` | `^3.25.28` / `^5.0.1` | Shared client and server schema validation |
-| **Email Delivery** | Resend | `^4.5.2` | Transactional contact form email via `/api/contact` |
-| **Adapter** | OpenNext (`@opennextjs/cloudflare`) | `^1.21.2` | Compiles Next.js app for Cloudflare Workers runtime |
-| **Deployment** | Cloudflare Workers (`wrangler`) | `^4.177.0` | Edge runtime configured in `wrangler.jsonc` (`IMAGES` & `ASSETS` bindings) |
-
-### Installed but Unused Dependencies
-
-| Package | Version | Status | Notes |
-|---|---|---|---|
-| `gsap` | `^3.13.0` | Installed (Unused) | Present in `package.json`; zero imports found in `src/` |
-| `@gsap/react` | `^2.1.2` | Installed (Unused) | Present in `package.json`; zero imports found in `src/` |
+**Design philosophy:** Warm editorial stationery meets tactile web engineering — pairing magazine-grade serif/sans typography with subtle paper grain, a drafting-grid hero, handwritten annotations, physics-driven interactions, and restrained motion that respects `prefers-reduced-motion`.
 
 ---
 
-## Design System Overview
+## Features
 
-The portfolio uses a **warm editorial stationery** identity — pairing magazine-style serif/sans typography with tactile craft elements such as handwritten annotations, a drafting-grid hero, wood-and-brass picture frames, and a physics-driven hanging ID badge.
+- **Adaptive Navigation Dock (`Dock.tsx`)** — Fixed left vertical dock with mouse-proximity magnification on desktop (`≥ 1024px`, 6 sections) and a bottom pill dock with touch magnification on mobile (`< 1024px`, 5 sections), plus an active-section indicator via `useActiveSection`.
+- **Light & Dark Mode** — Default warm blush-cream light theme (`#F8F0ED`) with a class-based dark theme (`#171214`) persisted in `localStorage`, initialized with an inline anti-FOUC script, and transitioned using a circular View Transition wipe (`::view-transition-new(root)`).
+- **Hero & Introduction (`Hero.tsx`)** — Animated stroke-by-stroke SVG fountain pen signature (`PenAnimator` + `FountainPenSvg`), top quote bar, live local clock, direct Resume PDF link, primary/secondary CTAs, social links, and a dual mobile app showcase.
+- **About Section (`About.tsx` & `LanyardCard.tsx`)** — Editorial introduction paired with an interactive, physics-driven hanging ID badge lanyard.
+- **Academics Timeline (`EducationTimeline.tsx`)** — Responsive education history rendering a vertical rail on mobile and a horizontal two-column timeline on tablet/desktop.
+- **Experience & Open Source (`Experience.tsx`)** — Structured ledger covering internships (Sira Fabrics Pvt. Limited, IITianCraft) and open-source recognition (GSSoC '26 Top 50 AI Track Contributor with verification link).
+- **Technical Skills (`Skills.tsx`)** — Seven categorized, edge-faded horizontal CSS marquees (Languages, Frontend, Backend & APIs, Database & ORM, AI & Agentic AI, Deployment & Cloud, Developer Tools) that pause on hover/focus.
+- **Project Showcase (`Projects.tsx`)** — Sticky stacked deck highlighting **SocialInt**, **DeSpire**, **ProjX**, and **SS Technology**, complete with numbered highlights, 16:9 previews, brand tech pills, GitHub links, and live URLs.
+- **Certificates & Achievements Gallery (`CertificatesGallery.tsx`)** — Server-side directory scan of `public/certificates/` (`src/lib/certificates.ts`) that automatically renders uploaded certificate images in museum-style frames with optional metadata overrides.
+- **Live GitHub Activity (`StatsSection.tsx` & `/api/stats/github`)** — Real-time metrics (total contributions, current streak, longest streak, active days, best day) and a full-width dark contribution heatmap fetched from the GitHub GraphQL API (when `GITHUB_TOKEN` is set) with automatic public REST API fallback. Displays no fabricated numbers if upstream data is unavailable.
+- **Contact Form (`ContactForm.tsx` & `/api/contact`)** — Client and server validation via React Hook Form + Zod, in-memory IP rate limiting (5 requests / 10 min), 16KB body cap, hidden honeypot spam trap, sanitized HTML + plain-text email templates with IST/UTC timestamps, and delivery through Resend.
+- **SEO & Accessibility** — Open Graph and Twitter Card metadata, JSON-LD `Person` structured data, dynamic `robots.txt` and `sitemap.xml`, skip-to-content link, semantic landmarks, `aria-*` attributes, keyboard focus rings, and `prefers-reduced-motion` support.
 
-### Color Palette Preview
-
-#### Light Mode (Default — `:root`)
-
-| Swatch | Role | Token | HEX | RGB |
-|---|---|---|---|---|
-| ![#F8F0ED](https://img.shields.io/badge/-%23F8F0ED-F8F0ED?style=flat-square) | Primary Background | `--background` | `#F8F0ED` | `rgb(248, 240, 237)` |
-| ![#FFF9F6](https://img.shields.io/badge/-%23FFF9F6-FFF9F6?style=flat-square) | Surface / Cards | `--surface` | `#FFF9F6` | `rgb(255, 249, 246)` |
-| ![#F1E2DE](https://img.shields.io/badge/-%23F1E2DE-F1E2DE?style=flat-square) | Secondary Surface | `--surface-secondary` | `#F1E2DE` | `rgb(241, 226, 222)` |
-| ![#302326](https://img.shields.io/badge/-%23302326-302326?style=flat-square) | Primary Ink / Headings | `--foreground` | `#302326` | `rgb(48, 35, 38)` |
-| ![#76646A](https://img.shields.io/badge/-%2376646A-76646A?style=flat-square) | Secondary Body Text | `--secondary` | `#76646A` | `rgb(118, 100, 106)` |
-| ![#A18E93](https://img.shields.io/badge/-%23A18E93-A18E93?style=flat-square) | Muted Metadata / Labels | `--text-muted` | `#A18E93` | `rgb(161, 142, 147)` |
-| ![#B85C70](https://img.shields.io/badge/-%23B85C70-B85C70?style=flat-square) | Primary Accent (Dusty Rose) | `--accent` | `#B85C70` | `rgb(184, 92, 112)` |
-| ![#963F55](https://img.shields.io/badge/-%23963F55-963F55?style=flat-square) | Accent Hover | `--accent-hover` | `#963F55` | `rgb(150, 63, 85)` |
-| ![#E9C6CC](https://img.shields.io/badge/-%23E9C6CC-E9C6CC?style=flat-square) | Soft Accent Wash | `--accent-soft` | `#E9C6CC` | `rgb(233, 198, 204)` |
-| ![#E8D5D3](https://img.shields.io/badge/-%23E8D5D3-E8D5D3?style=flat-square) | Hairline Border | `--border` | `#E8D5D3` | `rgb(232, 213, 211)` |
-| ![#71836D](https://img.shields.io/badge/-%2371836D-71836D?style=flat-square) | Success Indicator | `--success` | `#71836D` | `rgb(113, 131, 109)` |
-
-#### Dark Mode (`html.dark` Toggle)
-
-| Swatch | Role | Token | HEX |
-|---|---|---|---|
-| ![#171214](https://img.shields.io/badge/-%23171214-171214?style=flat-square) | Primary Background | `--background` | `#171214` |
-| ![#211A1D](https://img.shields.io/badge/-%23211A1D-211A1D?style=flat-square) | Surface / Cards | `--surface` | `#211A1D` |
-| ![#F6ECEA](https://img.shields.io/badge/-%23F6ECEA-F6ECEA?style=flat-square) | Primary Ink | `--foreground` | `#F6ECEA` |
-| ![#D67589](https://img.shields.io/badge/-%23D67589-D67589?style=flat-square) | Primary Accent | `--accent` | `#D67589` |
-| ![#382B30](https://img.shields.io/badge/-%23382B30-382B30?style=flat-square) | Hairline Border | `--border` | `#382B30` |
-
-### Typography
-
-All four families are loaded via `next/font/google` with `display: "swap"`:
-
-- **Display / Serif (`--font-serif`):** `Playfair Display` (`400, 500, 600, 700`, normal & italic) — section titles, project names, quote bar, editorial lead.
-- **UI / Body (`--font-sans`):** `Manrope` (`400, 500, 600, 700`) — body copy, buttons, chips, form inputs, live clock.
-- **Handwritten (`--font-hand`):** `Caveat` (`500, 600, 700`) — rose annotations, greetings, section side notes, lanyard vertical name.
-- **Monospace (`--font-mono`):** `JetBrains Mono` (`400, 500, 600`) — uppercase eyebrows, dates, tags, counters, tooltips, GitHub metrics.
-
-### Visual Identity & Tokens
-
-- **Background Theme:** Light mode default (`#F8F0ED` / `#FFF9F6` alternating bands) with class-based dark mode persisted in `localStorage` (`"theme"`). Hero adds a `72px` masked `.editorial-grid` and `.paper-grain` texture.
-- **Visual Style:** Editorial stationery minimalism with selective glassmorphism (`bg-surface/92 backdrop-blur-md`) applied strictly to the floating navigation dock. No neumorphism, brutalism, or neon gradients.
-- **Border Radius:** `3px` (museum frames & heatmap cells), `6px` (tags), `8px` (tooltips), `12px` (inputs, tech pills, dock buttons), `16px` (education cards, stat boxes, desktop dock), `22px` (lanyard card), `24px` (stacked project cards, stats container), `9999px` (pill CTAs, mobile dock, timeline dots).
-- **Shadows:** Warm espresso-tinted and dusty-rose diffused shadows (e.g., primary CTA `0 10px 24px rgba(184, 92, 112, 0.26)`, desktop dock `0 14px 38px rgba(37, 37, 37, 0.08)`).
-- **Spacing System:** Centered `.studio-container` (`max-width: 1440px`) with desktop left clearance for the dock (`clamp(6rem, 8.5vw, 7.75rem)`) and alternating section rhythm (`py-20 md:py-28`, `80px` / `112px`).
-- **Animation Philosophy:** Calm editorial easing (`cubic-bezier(0.22, 1, 0.36, 1)`) featuring stroke-by-stroke SVG calligraphy, Anime.js flourish underlines, alternating scroll slide reveals, Verlet rope lanyard physics, infinite CSS marquees, sticky stacked card scaling, and an ink-blot View Transition theme wipe (`1250ms`). Full `prefers-reduced-motion` support is implemented.
+> **Note on LeetCode integration:** Backend API routes (`/api/stats/leetcode` and `/api/leetcode`) and `src/lib/leetcode.ts` are already implemented, while the corresponding frontend UI components (`LeetCodeHeatmap.tsx` and `LeetCodeSection.tsx`) are currently unimplemented placeholders. See [Future Improvements](#future-improvements).
 
 ---
 
-## Architecture Overview
+## Technology Stack
 
-The application uses a **component-based architecture** built on the **Next.js 16 App Router**:
+Every entry below is verified against `package.json` and active imports in `src/`.
 
-- **Server Shell & Data Layer (`src/app/layout.tsx`, `src/app/page.tsx`, `src/lib/*`):** Handles font loading, SEO/OpenGraph metadata, JSON-LD `Person` schema, anti-FOUC dark theme script, static data modules (`data.ts`, `techStack.ts`), and server-side filesystem discovery for `public/certificates/`.
-- **Single-Page Route (`src/app/page.tsx`):** Composes 9 sequential sections (`#home`, `#about`, `#education`, `#experience`, `#skills`, `#projects`, `#achievements`, `#stats`, `#contact`) navigated via hash anchors from the shared `Dock` component.
-- **Shared Components:** `SectionHeader` (used across sections with Anime.js underline), `AlternatingSlideReveal` (wraps sections for directional scroll reveals), `SocialIcons`, and `TechIcons`.
-- **API Integration:** Four route handlers provide transactional email (`/api/contact`), live GitHub stats (`/api/stats/github`, `force-dynamic`), and LeetCode endpoints (`/api/stats/leetcode`, `/api/leetcode`).
-- **Contact Form Lifecycle:** Client validation with React Hook Form + Zod, JSON `POST` to `/api/contact`, IP rate limiting (5 req / 10 min, in-memory `Map`), 16KB body cap, server-side Zod re-validation, honeypot spam trap, and delivery via Resend.
-- **Deployment Architecture:** Built with OpenNext (`@opennextjs/cloudflare`) and deployed to **Cloudflare Workers** (`wrangler.jsonc` with `IMAGES` and `ASSETS` bindings).
-
-### High-Level Application Architecture
-
-Source: [architecture-diagram.md](design-system-audit/architecture-diagram.md)
-
-```mermaid
-flowchart TB
-    Browser["Browser Client"]
-    CF["Cloudflare Workers (OpenNext)"]
-
-    subgraph NextApp["Next.js 16 App Router"]
-        Layout["layout.tsx\n(Fonts, Metadata, JSON-LD, Theme Script)"]
-        Page["page.tsx\n(HomePage Server Component)"]
-        CertFS["lib/certificates.ts\n(fs scan public/certificates)"]
-        StaticData["lib/data.ts & lib/techStack.ts"]
-        ContactAPI["POST /api/contact\n(Rate Limit, Zod, Honeypot)"]
-        GitHubAPI["GET /api/stats/github\n(force-dynamic)"]
-        LeetCodeAPI["GET /api/stats/leetcode & /api/leetcode"]
-    end
-
-    subgraph External["External Services"]
-        Resend["Resend Email API"]
-        GitHubGQL["GitHub GraphQL / REST API\n+ Contributions Proxy"]
-        LeetCodeGQL["LeetCode GraphQL\n+ Public Mirror"]
-        IconCDN["Devicon & Simple Icons CDNs"]
-        GFonts["Google Fonts (next/font/google)"]
-    end
-
-    Browser --> CF --> Layout --> Page
-    Page --> CertFS
-    Page --> StaticData
-    Browser -.->|"fetch on mount"| GitHubAPI --> GitHubGQL
-    Browser -.->|"form POST"| ContactAPI --> Resend
-    LeetCodeAPI --> LeetCodeGQL
-    Browser -.->|"SVG icons"| IconCDN
-    Layout -.->|"self-hosted"| GFonts
-```
-
-### Contact Form Request Lifecycle
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant CF as ContactForm (Client)
-    participant API as POST /api/contact
-    participant R as Resend API
-
-    U->>CF: Fill name, email, subject, message
-    CF->>CF: Validate with Zod (contactFormSchema)
-    CF->>API: POST JSON payload
-    API->>API: Check IP rate limit (5 / 10 min)
-    API->>API: Enforce 16KB body limit
-    API->>API: Re-validate with Zod schema
-    API->>API: Check honeypot field (website)
-    alt Honeypot filled
-        API-->>CF: 200 OK (silent drop)
-    else Valid submission
-        API->>R: resend.emails.send(HTML + text)
-        R-->>API: Message ID / error
-        API-->>CF: 200 OK / 502 / 503
-        CF-->>U: Animated status banner (auto-dismiss 2.8s)
-    end
-```
-
-Additional Mermaid diagrams (including the active page section flow) are available in [architecture-diagram.md](design-system-audit/architecture-diagram.md).
-
----
-
-## Google Stitch Integration
-
-Use this audit package with **Google Stitch** to recreate the original visual design accurately without drifting into generic layouts or color palettes.
-
-### Recommended Workflow
-
-1. **Open Google Stitch** and start a new web design project.
-2. **Upload all four reference screenshots** from `design-system-audit/references/` to anchor visual fidelity.
-3. **Provide [STITCH_RECREATION_PROMPT.md](design-system-audit/STITCH_RECREATION_PROMPT.md)** as the primary prompt describing layout, sections, and strict constraints.
-4. **Provide [DESIGN_SYSTEM.md](design-system-audit/DESIGN_SYSTEM.md)** to enforce the exact typography hierarchy, spacing, elevation, and interaction language.
-5. **Provide [design-tokens.css](design-system-audit/design-tokens.css)** so exact HEX codes, font tokens, radii, and shadows are preserved.
-6. **Provide [UI_UX_AUDIT.md](design-system-audit/UI_UX_AUDIT.md)** for section-by-section structure and copy context.
-7. **Ask Stitch to recreate the existing visual design** verbatim without introducing new colors, fonts, or sections.
-8. **Export the generated design** for frontend implementation alongside the verified assets listed in [ASSET_INVENTORY.md](design-system-audit/ASSET_INVENTORY.md).
-
-**Primary Prompt:** [STITCH_RECREATION_PROMPT.md](design-system-audit/STITCH_RECREATION_PROMPT.md)
+| Category | Technology | Version | Purpose |
+| --- | --- | --- | --- |
+| **Framework** | Next.js (App Router) | `^16.0.0` | Server/client rendering, routing, API route handlers, metadata, and font loading |
+| **Frontend** | React / React DOM | `^19.1.0` | Component architecture, hooks, refs, and interactive UI state |
+| **Language** | TypeScript | `^5.8.3` | Strict static typing (`strict: true`, target `ES2022`) |
+| **Styling** | Tailwind CSS & `@tailwindcss/postcss` | `^4.1.7` | Utility-first styling with CSS custom properties via `@theme inline` |
+| **Class Utilities** | `clsx` & `tailwind-merge` | `^2.1.1` / `^3.3.0` | Conditional class merging via `src/lib/utils.ts` |
+| **Animation** | Framer Motion | `^12.15.0` | Scroll-linked transforms, dock magnification, reveals, springs, and transitions |
+| **SVG Animation** | Anime.js | `^4.0.2` | Pen-drawn underline flourish animations in `SectionHeader.tsx` |
+| **Icons** | `lucide-react` | `^0.511.0` | Consistent UI, navigation, metadata, and form status iconography |
+| **Form Management** | `react-hook-form` | `^7.56.4` | Performant contact form state, submission lifecycle, and accessibility wiring |
+| **Validation** | `zod` & `@hookform/resolvers` | `^3.25.28` / `^5.0.1` | Shared client- and server-side contact form schema validation |
+| **Email Integration** | Resend | `^4.5.2` | Transactional email delivery from `POST /api/contact` |
+| **Edge Adapter** | `@opennextjs/cloudflare` | `^1.21.2` | Compiles the Next.js App Router app for the Cloudflare Workers runtime |
+| **Deployment CLI** | Wrangler | `^4.177.0` | Local Workers preview, type generation, and deployment (`wrangler.jsonc`) |
 
 ---
 
 ## Project Structure
 
 ```text
-design-system-audit/
-├── references/
-│   ├── media_1798207426064_eecda0fe.jpg   # Hero section screenshot
-│   ├── media_1798207474079_aa9e996e.jpg   # Skills section screenshot
-│   ├── media_1798207484711_bb638468.jpg   # Projects (SocialInt) screenshot
-│   └── media_1798207503885_61d70f4f.jpg   # Certificates & Achievements screenshot
-├── architecture-diagram.md
-├── ASSET_INVENTORY.md
-├── AUDIT_SUMMARY.md
-├── COMPONENT_ARCHITECTURE.md
-├── design-tokens.css
-├── DESIGN_SYSTEM.md
-├── README.md
-├── RESPONSIVE_AUDIT.md
-├── STITCH_RECREATION_PROMPT.md
-├── TECH_STACK.md
-└── UI_UX_AUDIT.md
+portfolio-27/
+├── design-system-audit/         # Reverse-engineered design system, audits & reference screenshots
+│   ├── references/              # Desktop section screenshots used in this README
+│   ├── DESIGN_SYSTEM.md         # Colors, typography, radii, shadows & identity
+│   ├── COMPONENT_ARCHITECTURE.md
+│   ├── RESPONSIVE_AUDIT.md
+│   ├── TECH_STACK.md
+│   ├── UI_UX_AUDIT.md
+│   └── design-tokens.css        # Extracted CSS custom properties
+├── public/
+│   ├── _headers                 # Cloudflare static asset cache headers
+│   ├── certificates/            # Auto-discovered certificate images & full-page capture
+│   ├── images/                  # Hero, lanyard portrait, mobile mockups & LoR PDF
+│   ├── projects/                # Project showcase preview images
+│   ├── resume/                  # Resume PDF linked from the Hero CTA
+│   ├── og-image.jpg             # Open Graph social sharing preview (1200×630)
+│   └── og-image.png
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── contact/route.ts         # POST: Zod, rate limit, honeypot, Resend email
+│   │   │   ├── leetcode/route.ts        # GET: LeetCode stats with optional ?refresh=1
+│   │   │   └── stats/
+│   │   │       ├── github/route.ts      # GET: Live GitHub stats (force-dynamic)
+│   │   │       └── leetcode/route.ts    # GET: Cached LeetCode stats (revalidate = 3600)
+│   │   ├── globals.css          # Tailwind v4 theme tokens, dark mode, marquee & View Transitions
+│   │   ├── icon.svg             # Site favicon
+│   │   ├── layout.tsx           # Google Fonts, SEO metadata, JSON-LD, anti-FOUC theme script
+│   │   ├── page.tsx             # Single-page composition of all active portfolio sections
+│   │   ├── robots.ts            # Robots metadata route
+│   │   └── sitemap.ts           # Sitemap metadata route
+│   ├── components/
+│   │   ├── Hero.tsx, About.tsx, EducationTimeline.tsx, Experience.tsx
+│   │   ├── Skills.tsx, Projects.tsx, CertificatesGallery.tsx, StatsSection.tsx
+│   │   ├── ContactForm.tsx, Dock.tsx, LanyardCard.tsx, PenAnimator.tsx
+│   │   ├── FountainPenSvg.tsx, HeroImageShowcase.tsx, SectionHeader.tsx
+│   │   └── AlternatingSlideReveal.tsx, SocialIcons.tsx, TechIcons.tsx
+│   ├── hooks/
+│   │   ├── useActiveSection.ts  # IntersectionObserver active section tracker
+│   │   └── useReducedMotion.ts  # Respects prefers-reduced-motion media query
+│   └── lib/
+│       ├── animations.ts        # Shared easing & motion constants
+│       ├── certificates.ts      # Filesystem discovery for public/certificates/
+│       ├── data.ts              # Portfolio content, config, projects & certificate metadata
+│       ├── github.ts            # GitHub GraphQL + REST/contributions API client
+│       ├── leetcode.ts          # LeetCode GraphQL + public mirror client
+│       ├── resend.ts            # Resend client & sender configuration
+│       ├── techStack.ts         # Tech marquee & project technology definitions
+│       ├── utils.ts             # cn() class-merging helper
+│       └── validation.ts        # Zod contact form schema
+├── .env.example                 # Safe environment variable template
+├── next.config.ts               # Next.js config, image settings & security headers
+├── open-next.config.ts          # OpenNext Cloudflare adapter configuration
+├── postcss.config.mjs           # PostCSS Tailwind v4 plugin
+├── tsconfig.json                # TypeScript compiler configuration
+├── wrangler.jsonc               # Cloudflare Workers deployment config
+└── package.json                 # Dependencies and scripts
 ```
 
 ---
 
-## Audit Methodology
+## Getting Started
 
-This reverse-engineering audit was conducted strictly through static, read-only inspection of:
+### Prerequisites
 
-- **Source code** across `src/app/`, `src/components/`, `src/hooks/`, and `src/lib/`.
-- **Package dependencies** in `package.json`.
-- **Configuration files** (`next.config.ts`, `open-next.config.ts`, `wrangler.jsonc`, `postcss.config.mjs`, `tsconfig.json`, `.env.example`, `public/_headers`).
-- **Stylesheets** (`src/app/globals.css`) and component-level Tailwind v4 utility classes.
-- **Components** including active sections, shared primitives, unused files, and empty stubs.
-- **Assets** in `public/` (pixel dimensions, formats, file sizes) plus inline SVGs and CDN icon registries.
-- **Responsive CSS** across Tailwind breakpoints (`sm`, `md`, `lg`, `xl`), custom `min-[380px]:` queries, `clamp()` helpers, and safe-area rules.
-- **Animation implementations** across Framer Motion, Anime.js, CSS keyframes, `requestAnimationFrame` calligraphy, and Verlet physics.
-- **Deployment configuration** targeting Cloudflare Workers via OpenNext.
+- **Node.js** `20.x` LTS or newer (developed and verified locally with Node `v24.12.0`; `@types/node` targets `^22.15.21`)
+- **npm** `10+` (verified locally with npm `11.19.1`; lockfile is `package-lock.json`)
+- *(Optional)* A **Resend** API key to test contact form email delivery locally
+- *(Optional)* A **GitHub** personal access token for the official GraphQL contribution graph
 
-Throughout the documentation, **verified facts** (explicitly present in code, config, or assets) are distinguished from **inferred observations** (behaviors derived from CSS geometry and layout rules) and **unused dependencies** (listed in `package.json` but unimported in `src/`).
+### Installation
+
+```bash
+git clone https://github.com/neelabhshukla018/portfolio-27.git
+cd portfolio-27
+npm install
+```
+
+### Environment Variables
+
+Copy the example file and fill in only the values you need:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Purpose | Required |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Resend API key used by `POST /api/contact` to send contact form emails | Required for contact form delivery |
+| `CONTACT_FROM_EMAIL` | Verified sender email address in Resend (defaults to `onboarding@resend.dev` when unset) | Optional |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL for SEO metadata, `sitemap.xml`, `robots.txt`, and Open Graph tags (falls back to `https://18.neelx.workers.dev`) | Optional |
+| `GITHUB_TOKEN` | GitHub personal access token enabling the official GraphQL contribution graph in `/api/stats/github` (falls back to public REST API when unset) | Optional |
+| `GITHUB_USERNAME` | Overrides the GitHub username fetched by `/api/stats/github` (defaults to `neelabhshukla018`) | Optional |
+
+Example `.env.local` with safe placeholder values:
+
+```env
+RESEND_API_KEY=re_your_api_key_here
+CONTACT_FROM_EMAIL=portfolio@yourdomain.com
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+GITHUB_TOKEN=ghp_your_token_here
+GITHUB_USERNAME=neelabhshukla018
+```
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Build for Production
+
+```bash
+npm run build
+npm run start
+```
+
+To generate Cloudflare Worker types from `wrangler.jsonc`:
+
+```bash
+npm run cf-typegen
+```
 
 ---
 
-## Important Findings
+## Deployment
 
-Key verified observations from [AUDIT_SUMMARY.md](design-system-audit/AUDIT_SUMMARY.md):
+This portfolio is deployed to **Cloudflare Workers** using **OpenNext (`@opennextjs/cloudflare`)** and **Wrangler**.
 
-- **Frontend Architecture:** Single-page Next.js 16 App Router site (`/`) with hash-anchor navigation and 4 API route handlers (`/api/contact`, `/api/stats/github`, `/api/stats/leetcode`, `/api/leetcode`).
-- **Confirmed Stack:** React 19, TypeScript 5.8, Tailwind CSS 4.1, Framer Motion 12, Anime.js 4, Lucide React, React Hook Form, Zod, Resend, and OpenNext for Cloudflare Workers.
-- **Light & Dark Themes:** Default warm blush-cream light mode (`#F8F0ED` / `#FFF9F6` / `#B85C70`) with class-based dark mode (`#171214` / `#211A1D` / `#D67589`) persisted in `localStorage` and transitioned via an ink-blot `startViewTransition` wipe.
-- **Unused Dependencies:** `gsap` and `@gsap/react` are installed in `package.json` but are not imported anywhere in `src/`.
-- **Inactive Components:** Six files exist in `src/components/` without being mounted in the active page: `CompareSlider.tsx`, `MobileProjectsCarousel.tsx`, `DockIcons.tsx`, `Footer.tsx`, `ScrollButtons.tsx`, and `DotRingCursor.tsx`.
-- **Empty Component Files:** `LeetCodeHeatmap.tsx` and `LeetCodeSection.tsx` are `0`-byte empty stubs, even though `/api/stats/leetcode` and `/api/leetcode` routes exist.
-- **Database & Authentication Status:** Confirmed absent — there is no ORM, database driver, database configuration, or authentication system.
-- **Live Data Integrity:** GitHub contribution statistics are fetched live via GraphQL (when `GITHUB_TOKEN` is set) or a public REST fallback; no fabricated metrics are displayed when unavailable.
+- **Live URL:** [https://18.neelx.workers.dev](https://18.neelx.workers.dev)
+- **Worker Name:** `18` (`wrangler.jsonc`)
+- **Entry Point:** `.open-next/worker.js`
+- **Compatibility Flags:** `nodejs_compat`, `global_fetch_strictly_public`
+- **Bindings:**
+  - `ASSETS` — serves static assets from `.open-next/assets`
+  - `IMAGES` — Cloudflare Images binding configured in `wrangler.jsonc`
+  - `WORKER_SELF_REFERENCE` — self-reference service binding to worker `18`
+- **Adapter Config:** `open-next.config.ts` (uses default `defineCloudflareConfig`; R2 incremental caching is commented out and ready to enable if needed)
+- **Static Asset Headers:** `public/_headers` sets `Cache-Control: public,max-age=31536000,immutable` on `/_next/static/*`
+
+### Deployment Commands
+
+```bash
+# Build with OpenNext and preview locally inside the Cloudflare Workers runtime
+npm run preview
+
+# Build and deploy to Cloudflare Workers
+npm run deploy
+
+# Build and upload a new Worker version without immediately promoting traffic
+npm run upload
+```
+
+Configure production secrets (`RESEND_API_KEY`, `GITHUB_TOKEN`, etc.) using Cloudflare Workers Secrets / Wrangler rather than committing them to the repository.
+
+---
+
+## Design System
+
+The visual language is documented in detail inside [`design-system-audit/`](design-system-audit/README.md). Here is a quick overview:
+
+### Color Palette
+
+| Role | Light Mode (`:root`) | Dark Mode (`html.dark`) | Token |
+| --- | --- | --- | --- |
+| Background | `#F8F0ED` | `#171214` | `--background` |
+| Surface / Card | `#FFF9F6` | `#211A1D` | `--surface` |
+| Secondary Surface | `#F1E2DE` | `#2C2226` | `--surface-secondary` |
+| Foreground Ink | `#302326` | `#F6ECEA` | `--foreground` |
+| Secondary Text | `#76646A` | `#C3B0B5` | `--secondary` |
+| Muted Text | `#A18E93` | `#937E84` | `--text-muted` |
+| Accent (Dusty Rose) | `#B85C70` | `#D67589` | `--accent` |
+| Accent Hover | `#963F55` | `#E28B9D` | `--accent-hover` |
+| Border | `#E8D5D3` | `#382B30` | `--border` |
+| Success | `#71836D` | `#86A381` | `--success` |
+
+### Typography
+
+All four typefaces are loaded through `next/font/google` with `display: "swap"`:
+
+- **Serif Display (`--font-serif`):** `Playfair Display` (`400–700`, normal & italic) — headings, project titles, editorial quotes.
+- **Sans UI (`--font-sans`):** `Manrope` (`400–700`) — body copy, buttons, form controls, navigation.
+- **Handwritten (`--font-hand`):** `Caveat` (`500–700`) — greetings and side annotations.
+- **Monospace (`--font-mono`):** `JetBrains Mono` (`400–600`) — section indices, dates, tags, counters, and metrics.
+
+### Layout, Responsiveness & Motion
+
+- **Layout:** Centered `.studio-container` (`max-width: 1440px`) with desktop left clearance for the vertical dock (`clamp(6rem, 8.5vw, 7.75rem)`).
+- **Breakpoints:** Base (`< 380px`), `min-[380px]:`, `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`). Safe-area insets are handled with `viewportFit: "cover"` and `.pb-dock-safe`.
+- **Animation:** Editorial easing (`cubic-bezier(0.22, 1, 0.36, 1)`) using Framer Motion reveals/springs, Anime.js underline flourishes, CSS infinite marquees, and `startViewTransition` circular theme wipes.
+- **Reusable Primitives:** `SectionHeader`, `AlternatingSlideReveal`, `SocialIcons`, `TechIcons`, and `cn()`.
+
+For complete token definitions, layout specifications, and component breakdowns, see:
+- [`design-system-audit/DESIGN_SYSTEM.md`](design-system-audit/DESIGN_SYSTEM.md)
+- [`design-system-audit/design-tokens.css`](design-system-audit/design-tokens.css)
+- [`design-system-audit/RESPONSIVE_AUDIT.md`](design-system-audit/RESPONSIVE_AUDIT.md)
+- [`design-system-audit/COMPONENT_ARCHITECTURE.md`](design-system-audit/COMPONENT_ARCHITECTURE.md)
+
+---
+
+## SEO and Performance
+
+Verified optimizations implemented in the codebase:
+
+- **Metadata & Social Previews (`src/app/layout.tsx`):** Canonical URL, title templates, keywords, `robots` directives, Open Graph tags (`/og-image.jpg?v=2`, `1200×630`), and Twitter `summary_large_image` card.
+- **Structured Data:** Embedded JSON-LD `Person` schema referencing education (`Shri Ramswaroop Memorial University`), role, location, and `sameAs` social profiles.
+- **Crawling & Indexing:** Dynamic `robots.txt` (`src/app/robots.ts`) and `sitemap.xml` (`src/app/sitemap.ts`).
+- **Font Optimization:** Four Google Fonts self-hosted via `next/font/google` with `display: "swap"` and CSS variables.
+- **Security Headers (`next.config.ts`):** Sends `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy: strict-origin-when-cross-origin` on all routes.
+- **Edge Caching (`public/_headers`):** Immutable 1-year cache policy on `/_next/static/*`.
+- **Accessibility:** Skip-to-main-content link, semantic `<main>` / `<section>` landmarks with `aria-label`, `aria-current="location"` on the active dock item, high-contrast `:focus-visible` outlines, and `prefers-reduced-motion` support across CSS and JS animations.
+- **Image Configuration Note:** `next.config.ts` currently sets `images.unoptimized: true` (with `formats: ["image/avif", "image/webp"]`), while `wrangler.jsonc` provides the Cloudflare `IMAGES` binding.
+
+---
+
+## Developer
+
+**Neelabh Shukla**
+
+B.Tech Computer Science and Engineering student at **Shri Ramswaroop Memorial University** (Lucknow, UP — 2024–2028). Interested in full-stack development, AI engineering, building practical products, and open-source contributions.
+
+- **Portfolio:** [https://18.neelx.workers.dev](https://18.neelx.workers.dev)
+- **GitHub:** [https://github.com/neelabhshukla018](https://github.com/neelabhshukla018)
+- **LinkedIn:** [https://www.linkedin.com/in/neelabh-shukla-45b88a2a5/](https://www.linkedin.com/in/neelabh-shukla-45b88a2a5/)
+- **LeetCode:** [https://leetcode.com/u/neelabhshukla018/](https://leetcode.com/u/neelabhshukla018/)
+
+---
+
+## Future Improvements
+
+Planned or potential enhancements (not yet implemented):
+
+- Build and mount the **LeetCode stats UI** (`LeetCodeSection.tsx` and `LeetCodeHeatmap.tsx`) connected to the existing `/api/stats/leetcode` and `/api/leetcode` endpoints.
+- Add dedicated **mobile screenshots** to the Preview section.
+- Remove unused dependencies (`gsap`, `@gsap/react`) and inactive/stub component files documented in `design-system-audit/AUDIT_SUMMARY.md`.
+- Enable **R2 incremental caching** in `open-next.config.ts` for persistent ISR caching across Cloudflare edge locations.
+- Optimize large static assets (such as the full-page PNG capture under `public/certificates/`) by moving documentation-only screenshots out of `public/` or compressing them to WebP.
+
+---
+
+## License
+
+No `LICENSE` file is currently present in this repository. All rights are reserved by the author unless a license is explicitly added.
