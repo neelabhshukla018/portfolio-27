@@ -36,8 +36,17 @@ interface LeetCodeGraphQLResponse {
   };
 }
 
-export async function fetchLeetCodeStats(): Promise<LeetCodeStatsResponse> {
+export interface FetchLeetCodeOptions {
+  forceRefresh?: boolean;
+}
+
+export async function fetchLeetCodeStats(
+  options?: FetchLeetCodeOptions
+): Promise<LeetCodeStatsResponse> {
   const username = SITE_CONFIG.leetcodeUsername;
+  const forceRefresh = options?.forceRefresh === true;
+  const fetchCacheOptions: RequestInit & { next?: { revalidate: number } } =
+    forceRefresh ? { cache: "no-store" } : { next: { revalidate: 3600 } };
 
   const query = `
     query userPublicProfile($username: String!) {
@@ -72,7 +81,7 @@ export async function fetchLeetCodeStats(): Promise<LeetCodeStatsResponse> {
         "User-Agent": "neelabh-shukla-portfolio",
       },
       body: JSON.stringify({ query, variables: { username } }),
-      next: { revalidate: 3600 },
+      ...fetchCacheOptions,
       signal: AbortSignal.timeout(7000),
     });
 
@@ -114,7 +123,7 @@ export async function fetchLeetCodeStats(): Promise<LeetCodeStatsResponse> {
     const mirrorRes = await fetch(
       `https://leetcode-stats-api.herokuapp.com/${username}`,
       {
-        next: { revalidate: 3600 },
+        ...fetchCacheOptions,
         signal: AbortSignal.timeout(7000),
       }
     );
