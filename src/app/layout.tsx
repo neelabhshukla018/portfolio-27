@@ -67,11 +67,20 @@ export const metadata: Metadata = {
     title: "Neelabh Shukla — Full-Stack Developer",
     description: SITE_CONFIG.tagline,
     siteName: "Neelabh Shukla Portfolio",
+    images: [
+      {
+        url: "/images/og-preview.jpg",
+        width: 2000,
+        height: 1103,
+        alt: "Neelabh Shukla — Full-Stack Developer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Neelabh Shukla — Full-Stack Developer",
     description: SITE_CONFIG.tagline,
+    images: ["/images/og-preview.jpg"],
   },
   robots: {
     index: true,
