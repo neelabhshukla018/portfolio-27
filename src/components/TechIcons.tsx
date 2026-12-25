@@ -129,5 +129,16 @@ export function CustomTechIcon({ id, className }: CustomTechIconProps) {
           />
         </svg>
       );
+
+    case "groq":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className={className}>
+          <rect width="48" height="48" rx="12" fill="#F55036" />
+          <path
+            d="M24 12.5C17.65 12.5 12.5 17.65 12.5 24C12.5 30.35 17.65 35.5 24 35.5C30.35 35.5 35.5 30.35 35.5 24V22.5H24V27H30.7C29.55 29.4 27 31 24 31C20.13 31 17 27.87 17 24C17 20.13 20.13 17 24 17C26.1 17 28 17.92 29.28 19.38L32.65 16.2C30.52 13.92 27.43 12.5 24 12.5Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
   }
 }

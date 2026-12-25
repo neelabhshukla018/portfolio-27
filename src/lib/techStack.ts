@@ -3,7 +3,8 @@ export type CustomTechIconId =
   | "generative-ai"
   | "agentic-ai"
   | "antigravity"
-  | "aws";
+  | "aws"
+  | "groq";
 
 export interface TechItem {
   id: string;
@@ -148,4 +149,22 @@ export const TECH_STACK_ROWS: TechCategory[] = [
       { id: "antigravity", name: "Antigravity", customIcon: "antigravity" },
     ],
   },
+];
+
+/**
+ * Extra tech items used exclusively by the Projects section so we can display
+ * exact project technology labels without modifying the Skills marquee rows.
+ */
+export const PROJECT_TECH_ITEMS: TechItem[] = [
+  { id: "reactjs", name: "React.js", iconUrl: `${DEVICON}/react/react-original.svg` },
+  { id: "mongodb-atlas", name: "MongoDB Atlas", iconUrl: `${DEVICON}/mongodb/mongodb-original.svg` },
+  { id: "rest-apis", name: "REST APIs", customIcon: "rest-api" },
+  { id: "clerk", name: "Clerk", iconUrl: `${SIMPLE}/clerk/6C47FF` },
+  { id: "gemini", name: "Google Gemini API", iconUrl: `${SIMPLE}/googlegemini/8E75B2` },
+  { id: "apify", name: "Apify", iconUrl: `${SIMPLE}/apify/00A86B` },
+  { id: "groq", name: "Groq API", customIcon: "groq" },
+  { id: "razorpay", name: "Razorpay", iconUrl: `${SIMPLE}/razorpay/3395FF` },
+  { id: "pwa", name: "PWA", iconUrl: `${SIMPLE}/pwa/5A0FC8` },
+  { id: "jwt", name: "JWT", iconUrl: `${SIMPLE}/jsonwebtokens/D63AFF` },
+  { id: "supabase", name: "Supabase", iconUrl: `${DEVICON}/supabase/supabase-original.svg` },
 ];

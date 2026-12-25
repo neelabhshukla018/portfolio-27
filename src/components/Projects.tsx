@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight, Code2, Globe } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/lib/data";
-import { TECH_STACK_ROWS, type TechItem } from "@/lib/techStack";
+import { PROJECT_TECH_ITEMS, TECH_STACK_ROWS, type TechItem } from "@/lib/techStack";
 import { EDITORIAL_EASE } from "@/lib/animations";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CustomTechIcon } from "@/components/TechIcons";
@@ -23,11 +23,11 @@ function TechLogoChip({ item }: { item: TechItem }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <li className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-background/90 px-2.5 py-1 shadow-[0_2px_8px_rgba(48,35,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-surface hover:shadow-[0_8px_18px_rgba(48,35,38,0.06)] sm:gap-2 sm:px-3.5 sm:py-1.5">
+    <li className="inline-flex max-w-full items-center gap-1 rounded-full border border-border/90 bg-background/90 px-2 py-[3px] shadow-[0_2px_8px_rgba(48,35,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-surface hover:shadow-[0_8px_18px_rgba(48,35,38,0.06)] sm:gap-2 sm:px-3.5 sm:py-1.5">
       <span
         className={cn(
-          "flex h-3.5 shrink-0 items-center justify-center sm:h-[22px]",
-          item.wide ? "w-5 sm:w-9" : "w-3.5 sm:w-[22px]"
+          "flex h-3 shrink-0 items-center justify-center sm:h-[22px]",
+          item.wide ? "w-5 sm:w-9" : "w-3 sm:w-[22px]"
         )}
       >
         {item.customIcon ? (
@@ -47,10 +47,10 @@ function TechLogoChip({ item }: { item: TechItem }) {
             )}
           />
         ) : (
-          <Code2 className="h-3 w-3 text-accent sm:h-4 sm:w-4" aria-hidden="true" />
+          <Code2 className="h-2.5 w-2.5 text-accent sm:h-4 sm:w-4" aria-hidden="true" />
         )}
       </span>
-      <span className="whitespace-nowrap font-sans text-[11px] font-medium tracking-[0.005em] text-foreground sm:text-[13px]">
+      <span className="whitespace-nowrap font-sans text-[10px] leading-tight font-medium tracking-[0.005em] text-foreground sm:text-[13px] sm:leading-normal">
         {item.name}
       </span>
     </li>
@@ -106,7 +106,7 @@ function StackedProjectCard({
       <motion.article
         style={reducedMotion ? undefined : { scale, transformOrigin: "top center" }}
         className={cn(
-          "group relative overflow-hidden rounded-3xl border p-4 shadow-[0_-10px_36px_-18px_rgba(48,35,38,0.12),0_26px_64px_-26px_rgba(48,35,38,0.28)] will-change-transform sm:p-7 lg:px-9 lg:py-7",
+          "group relative overflow-hidden rounded-3xl border p-3.5 shadow-[0_-10px_36px_-18px_rgba(48,35,38,0.12),0_26px_64px_-26px_rgba(48,35,38,0.28)] will-change-transform sm:p-7 lg:px-9 lg:py-7",
           toneClass
         )}
       >
@@ -120,12 +120,12 @@ function StackedProjectCard({
         )}
 
         {/* 1. Stylish Heading with Project Name */}
-        <header className="mb-2.5 flex flex-wrap items-end justify-between gap-2 border-b border-border/75 pb-2 sm:mb-5 sm:gap-3 sm:pb-4">
+        <header className="mb-2 flex flex-wrap items-end justify-between gap-2 border-b border-border/75 pb-1.5 sm:mb-5 sm:gap-3 sm:pb-4">
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 sm:gap-x-3.5">
-            <h3 className="font-serif text-[1.5rem] leading-[1.02] font-semibold italic tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover:text-accent-hover sm:text-[2.45rem] lg:text-[2.75rem]">
+            <h3 className="font-serif text-[1.4rem] leading-[1.02] font-semibold italic tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover:text-accent-hover sm:text-[2.45rem] lg:text-[2.75rem]">
               {project.name}
             </h3>
-            <span className="font-hand -rotate-2 text-base font-semibold text-accent/90 sm:text-2xl">
+            <span className="font-hand -rotate-2 text-[0.95rem] font-semibold text-accent/90 sm:text-2xl">
               — {project.handTag}
             </span>
           </div>
@@ -134,17 +134,17 @@ function StackedProjectCard({
         {/* 2. Little Key Points */}
         <ul
           aria-label={`${project.name} key points`}
-          className="mb-4 grid gap-2.5 sm:mb-5 sm:gap-4 md:grid-cols-3"
+          className="mb-3.5 grid gap-3.5 sm:mb-5 sm:gap-4 md:grid-cols-3"
         >
           {project.keyPoints.map((point, idx) => (
             <li
               key={point}
-              className="flex flex-row items-baseline gap-2.5 border-l-2 border-accent/45 py-0.5 pl-2.5 transition-colors duration-200 group-hover:border-accent sm:flex-col sm:gap-0.5 sm:py-0 sm:pl-3"
+              className="flex flex-row items-baseline gap-2 border-l-2 border-accent/45 pl-2 transition-colors duration-200 group-hover:border-accent sm:flex-col sm:gap-0.5 sm:pl-3"
             >
               <span className="shrink-0 font-mono text-[9px] font-semibold tracking-[0.16em] text-accent uppercase">
                 0{idx + 1}
               </span>
-              <p className="font-sans text-[0.78rem] leading-[1.42] text-text-secondary sm:text-[0.875rem] sm:leading-[1.45]">
+              <p className="font-sans text-[0.7rem] leading-[1.3] text-text-secondary sm:text-[0.875rem] sm:leading-[1.45]">
                 {point}
               </p>
             </li>
@@ -152,7 +152,7 @@ function StackedProjectCard({
         </ul>
 
         {/* 3. Left: Clean Project Image | Right: Tech Stack + GitHub & Live Preview */}
-        <div className="grid items-stretch gap-3 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-stretch gap-2.5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left — Clean 16:9 Screenshot (no macOS chrome) */}
           <figure className="lg:col-span-7">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border/85 bg-background shadow-[0_18px_40px_-22px_rgba(48,35,38,0.28)] sm:rounded-2xl">
@@ -167,7 +167,7 @@ function StackedProjectCard({
           </figure>
 
           {/* Right — Tech Stack (Real Logos) + GitHub & Live Preview */}
-          <div className="flex flex-col justify-between gap-3 sm:gap-6 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-2.5 sm:gap-6 lg:col-span-5">
             <div>
               <p className="mb-1.5 flex items-center gap-2 font-mono text-[9px] font-medium tracking-[0.18em] text-text-muted uppercase sm:mb-3.5 sm:text-[10px]">
                 <span>Tech Stack</span>
@@ -175,7 +175,7 @@ function StackedProjectCard({
               </p>
               <ul
                 aria-label={`${project.name} tech stack`}
-                className="flex flex-wrap gap-1.5 sm:gap-2.5"
+                className="flex flex-wrap gap-1 sm:gap-2.5"
               >
                 {resolvedTech.map((tech) => (
                   <TechLogoChip key={tech.id} item={tech} />
@@ -183,12 +183,12 @@ function StackedProjectCard({
               </ul>
             </div>
 
-            <div className="flex flex-nowrap items-center gap-2 border-t border-border/75 pt-3 sm:gap-3 sm:pt-5 lg:flex-wrap">
+            <div className="flex flex-nowrap items-center gap-2 border-t border-border/75 pt-2.5 sm:gap-3 sm:pt-5 lg:flex-wrap">
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/20 bg-background px-3 py-2 font-sans text-[12px] font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/60 sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
+                className="group/btn inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/20 bg-background px-3 py-1.5 font-sans text-[12px] font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-surface-secondary/60 sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
               >
                 <GitHubMark className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>GitHub</span>
@@ -200,7 +200,7 @@ function StackedProjectCard({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 py-2 font-sans text-[12px] font-semibold text-white shadow-[0_8px_20px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_12px_24px_rgba(150,63,85,0.32)] sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
+                  className="group/btn inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 py-1.5 font-sans text-[12px] font-semibold text-white shadow-[0_8px_20px_rgba(184,92,112,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_12px_24px_rgba(150,63,85,0.32)] sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
                 >
                   <Globe className="h-3.5 w-3.5 shrink-0" />
                   <span>Live Preview</span>
@@ -210,7 +210,7 @@ function StackedProjectCard({
                 <span
                   title="Live preview link coming soon"
                   aria-disabled="true"
-                  className="inline-flex min-h-[38px] flex-1 cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-accent/35 bg-accent/10 px-3 py-2 font-sans text-[12px] font-semibold text-accent-hover/85 sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
+                  className="inline-flex min-h-[36px] flex-1 cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 font-sans text-[12px] font-semibold text-accent-hover/85 sm:min-h-[44px] sm:flex-none sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13px]"
                 >
                   <Globe className="h-3.5 w-3.5 shrink-0" />
                   <span>Live Preview</span>
@@ -242,6 +242,9 @@ export function Projects() {
       for (const item of row.items) {
         map.set(item.id, item);
       }
+    }
+    for (const item of PROJECT_TECH_ITEMS) {
+      map.set(item.id, item);
     }
     return map;
   }, []);
