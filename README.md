@@ -6,17 +6,6 @@
 
 A personal developer portfolio showcasing my projects, experience, skills, open-source work, and live GitHub activity.
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-18.neelx.workers.dev-B85C70?style=for-the-badge&logo=cloudflare&logoColor=white)](https://18.neelx.workers.dev)
-[![GitHub](https://img.shields.io/badge/GitHub-neelabhshukla018-302326?style=for-the-badge&logo=github&logoColor=white)](https://github.com/neelabhshukla018)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Neelabh_Shukla-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/neelabhshukla018/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-neelabhshukla018-FFA116?style=for-the-badge&logo=leetcode&logoColor=111111)](https://leetcode.com/u/neelabhshukla018/)
-
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat-square&logo=react&logoColor=111111)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-OpenNext-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-
 </div>
 
 ---
