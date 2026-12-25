@@ -247,7 +247,7 @@ export function LanyardCard({
       const targetAngle = reducedMotion
         ? 0
         : Math.atan2(end.x - prev.x, Math.max(4, end.y - prev.y)) * 0.82 -
-          Math.max(-0.22, Math.min(0.22, (end.x - end.oldX) * 0.012));
+        Math.max(-0.22, Math.min(0.22, (end.x - end.oldX) * 0.012));
 
       cardAngVel += (targetAngle - cardAngle) * 0.14;
       cardAngVel *= 0.86;

@@ -311,8 +311,8 @@ export function Hero() {
           {...enterProps(0.55)}
           className="mt-12 hidden items-center gap-3 lg:mt-16 lg:flex"
         >
-         
-        
+
+
         </motion.div>
       </div>
     </section>

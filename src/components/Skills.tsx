@@ -157,7 +157,7 @@ export function Skills() {
             className="mb-8 md:mb-10"
           />
 
-      
+
         </div>
 
         {/* Categorized Infinite Left-to-Right Technology Marquees */}
