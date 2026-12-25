@@ -71,6 +71,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.jpg?v=2",
+        secureUrl: "https://18.neelx.workers.dev/og-image.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "Neelabh Shukla — Full Stack Developer & AI Engineer",
