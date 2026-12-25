@@ -224,8 +224,13 @@ export function StatsSection() {
     let active = true;
     setLoading(true);
 
-    fetch("/api/stats/github")
-      .then((r) => r.json() as Promise<GitHubStatsResponse>)
+    fetch("/api/stats/github", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status}`);
+        }
+        return r.json() as Promise<GitHubStatsResponse>;
+      })
       .then((data) => {
         if (!active) return;
         setGithub(data);
