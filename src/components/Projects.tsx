@@ -129,10 +129,6 @@ function StackedProjectCard({
               — {project.handTag}
             </span>
           </div>
-
-          <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-text-muted uppercase sm:text-[11px]">
-            {project.category}
-          </span>
         </header>
 
         {/* 2. Little Key Points */}

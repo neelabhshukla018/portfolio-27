@@ -36,7 +36,6 @@ export interface ProjectItem {
   id: string;
   index: string;
   name: string;
-  category: string;
   handTag: string;
   image: string;
   keyPoints: string[];
@@ -209,7 +208,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "socialint",
     index: "01",
     name: "SocialInt",
-    category: "AI Platform · Social Analytics",
     handTag: "sentiment intelligence",
     image: "/projects/socialint.png",
     keyPoints: [
@@ -225,7 +223,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "despire",
     index: "02",
     name: "DeSpire",
-    category: "AI Publishing · Blogging Platform",
     handTag: "read, create, inspire",
     image: "/projects/despire.png",
     keyPoints: [
@@ -241,7 +238,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "projx",
     index: "03",
     name: "ProjX",
-    category: "Collaboration · Team Workspace",
     handTag: "engineering atelier",
     image: "/projects/projx.png",
     keyPoints: [
@@ -257,7 +253,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "sstechnology",
     index: "04",
     name: "SS Technology",
-    category: "Client Project · Lab & Industrial Systems",
     handTag: "built for a real client",
     image: "/projects/sstechnology.png",
     keyPoints: [
