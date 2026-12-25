@@ -29,18 +29,41 @@ function formatFilenameToTitle(fileName: string): string {
     .join(" ");
 }
 
+function buildCertificateItem(fileName: string): CertificateItem {
+  const meta = CERTIFICATE_META[fileName];
+  const slug = path
+    .parse(fileName)
+    .name.toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return {
+    id: slug || fileName,
+    fileName,
+    src: `/certificates/${encodeURIComponent(fileName)}`,
+    title: meta?.title ?? formatFilenameToTitle(fileName),
+    issuer: meta?.issuer,
+    date: meta?.date,
+    category: meta?.category,
+    note: meta?.note,
+  };
+}
+
+function getFallbackCertificates(): CertificateItem[] {
+  return Object.keys(CERTIFICATE_META).map(buildCertificateItem);
+}
+
 export function getCertificates(): CertificateItem[] {
   const certificatesDir = path.join(process.cwd(), "public", "certificates");
 
-  if (!fs.existsSync(certificatesDir)) {
-    return [];
-  }
-
   let entries: fs.Dirent[];
   try {
+    if (!fs.existsSync(certificatesDir)) {
+      return getFallbackCertificates();
+    }
     entries = fs.readdirSync(certificatesDir, { withFileTypes: true });
   } catch {
-    return [];
+    return getFallbackCertificates();
   }
 
   const metaOrder = Object.keys(CERTIFICATE_META);
@@ -51,26 +74,11 @@ export function getCertificates(): CertificateItem[] {
       const ext = path.extname(entry.name).toLowerCase();
       return SUPPORTED_EXTENSIONS.has(ext);
     })
-    .map((entry): CertificateItem => {
-      const fileName = entry.name;
-      const meta = CERTIFICATE_META[fileName];
-      const slug = path
-        .parse(fileName)
-        .name.toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
+    .map((entry) => buildCertificateItem(entry.name));
 
-      return {
-        id: slug || fileName,
-        fileName,
-        src: `/certificates/${encodeURIComponent(fileName)}`,
-        title: meta?.title ?? formatFilenameToTitle(fileName),
-        issuer: meta?.issuer,
-        date: meta?.date,
-        category: meta?.category,
-        note: meta?.note,
-      };
-    });
+  if (items.length === 0) {
+    return getFallbackCertificates();
+  }
 
   items.sort((a, b) => {
     const idxA = metaOrder.indexOf(a.fileName);
